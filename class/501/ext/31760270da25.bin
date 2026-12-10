@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no" data-theme="light" data-text-size="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate" />
+  <meta name="title" content="regex101">
+  <meta name="description" content="Build, test, debug and convert regex with live matches, railroad diagrams, explanations and AI assistance. Supports JavaScript, Python, Java, PCRE2 and more.">
+  <meta name="robots" content="index, follow">
+  <noscript><style>#app-loading { display: none !important; }</style></noscript>
+  <meta name="author" content="Firas Dib">
+
+  <link href="https://regex101.com" rel="home" />
+  <link href="https://regex101.com/" rel="canonical" />
+
+  
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="regex101: Online Regex Tester, Builder, Converter &amp; Debugger" />
+  <meta name="application-name" content="regex101: Online Regex Tester, Builder, Converter &amp; Debugger" />
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="theme-color" content="#2c5c97">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f2c48">
+
+  <link rel="manifest" href="/static/assets/manifest.webmanifest">
+
+  <link rel="icon" type="image/png" sizes="196x196" href="/static/assets/icons/favicon-196.png" />
+<link rel="apple-touch-icon" href="/static/assets/icons/apple-icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2048-2732.png"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2732-2048.png"
+  media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1668-2388.png"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2388-1668.png"
+  media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1536-2048.png"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2048-1536.png"
+  media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1640-2360.png"
+  media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2360-1640.png"
+  media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1668-2224.png"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2224-1668.png"
+  media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1620-2160.png"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2160-1620.png"
+  media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1488-2266.png"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2266-1488.png"
+  media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1320-2868.png"
+  media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2868-1320.png"
+  media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1206-2622.png"
+  media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2622-1206.png"
+  media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1260-2736.png"
+  media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2736-1260.png"
+  media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1290-2796.png"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2796-1290.png"
+  media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1179-2556.png"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2556-1179.png"
+  media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1170-2532.png"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2532-1170.png"
+  media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1284-2778.png"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2778-1284.png"
+  media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1125-2436.png"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2436-1125.png"
+  media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1242-2688.png"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2688-1242.png"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-828-1792.png"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1792-828.png"
+  media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1242-2208.png"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-2208-1242.png"
+  media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-750-1334.png"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1334-750.png"
+  media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-640-1136.png"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/light/apple-splash-1136-640.png"
+  media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2048-2732.png"
+  media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2732-2048.png"
+  media="(prefers-color-scheme: dark) and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1668-2388.png"
+  media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2388-1668.png"
+  media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1536-2048.png"
+  media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2048-1536.png"
+  media="(prefers-color-scheme: dark) and (device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1640-2360.png"
+  media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2360-1640.png"
+  media="(prefers-color-scheme: dark) and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1668-2224.png"
+  media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2224-1668.png"
+  media="(prefers-color-scheme: dark) and (device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1620-2160.png"
+  media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2160-1620.png"
+  media="(prefers-color-scheme: dark) and (device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1488-2266.png"
+  media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2266-1488.png"
+  media="(prefers-color-scheme: dark) and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1320-2868.png"
+  media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2868-1320.png"
+  media="(prefers-color-scheme: dark) and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1206-2622.png"
+  media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2622-1206.png"
+  media="(prefers-color-scheme: dark) and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1260-2736.png"
+  media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2736-1260.png"
+  media="(prefers-color-scheme: dark) and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1290-2796.png"
+  media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2796-1290.png"
+  media="(prefers-color-scheme: dark) and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1179-2556.png"
+  media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2556-1179.png"
+  media="(prefers-color-scheme: dark) and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1170-2532.png"
+  media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2532-1170.png"
+  media="(prefers-color-scheme: dark) and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1284-2778.png"
+  media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2778-1284.png"
+  media="(prefers-color-scheme: dark) and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1125-2436.png"
+  media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2436-1125.png"
+  media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1242-2688.png"
+  media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2688-1242.png"
+  media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-828-1792.png"
+  media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1792-828.png"
+  media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1242-2208.png"
+  media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-2208-1242.png"
+  media="(prefers-color-scheme: dark) and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-750-1334.png"
+  media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1334-750.png"
+  media="(prefers-color-scheme: dark) and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-640-1136.png"
+  media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+/>
+<link
+  rel="apple-touch-startup-image"
+  href="/static/assets/splash/dark/apple-splash-dark-1136-640.png"
+  media="(prefers-color-scheme: dark) and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
+/>
+
+
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="keywords" content="regex,regex tester,regular expression,debugger,pcre,php,golang,java,javascript,python,.net,c#,rust">
+
+  
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:site" content="@regex101">
+  <meta property="twitter:title" content="regex101: Online Regex Tester, Builder, Converter &amp; Debugger">
+  <meta property="twitter:description" content="Build, test, debug and convert regex with live matches, railroad diagrams, explanations and AI assistance. Supports JavaScript, Python, Java, PCRE2 and more.">
+  <meta property="twitter:creator" content="@regex101">
+  <meta property="twitter:image" content="https://regex101.com/preview/">
+  <meta property="twitter:domain" content="regex101.com">
+
+  <meta property="og:image" content="https://regex101.com/preview/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="regex101: Online Regex Tester, Builder, Converter &amp; Debugger">
+  <meta property="og:description" content="Build, test, debug and convert regex with live matches, railroad diagrams, explanations and AI assistance. Supports JavaScript, Python, Java, PCRE2 and more.">
+  <meta property="og:url" content="https://regex101.com/">
+  <meta property="og:site_name" content="regex101">
+  <meta property="og:type" content="website">
+
+
+  <script>
+    (function () {
+      var theme = 'auto'
+      var textSize = 'medium'
+
+      try {
+        var settings = JSON.parse(localStorage.getItem('persist:settings')) || {}
+        theme = JSON.parse(settings.theme || 'null') || theme
+        textSize = JSON.parse(settings.textSize || 'null') || textSize
+      } catch (error) {
+        console.error('Unable to read appearance settings', error)
+      }
+
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light'
+      }
+
+      document.documentElement.setAttribute('data-theme', theme)
+      document.documentElement.setAttribute('data-text-size', textSize)
+    })()
+  </script>
+
+  <script fetchpriority="low" defer data-domain="regex101.com" src="https://analytics.regex101.com/js/script.outbound-links.pageview-props.tagged-events.js"></script>
+
+  <title>regex101: Online Regex Tester, Builder, Converter &amp; Debugger</title>
+
+  <link rel="stylesheet" type="text/css" href="/static/6699.24be64ba38e70788a00f.css" class="regex101-style">
+
+  <link rel="preload" href="/static/8067.bd09d0071cf473f1b6e1.css" as="style" />
+<link rel="preload" href="/static/quickref.65eb36a95e99612ee54e.chunk.js" as="script" />
+<link rel="stylesheet" type="text/css" href="/static/3023.5540a452e296fe3f2c1d.css" class="regex101-style">
+<script src="/static/vendors-bundle-textPipelineDiff.a58a1b4a1ca2fe3a65a5.js" defer></script>
+<script src="/static/vendors-bundle.7a62be30ff88cbbbdbcc.js" defer></script>
+<script src="/static/bundle.ada89e9dc20c8d80156f.js" defer></script>
+</head>
+<body>
+<div id="app-loading" aria-hidden="false">
+  <noscript>
+    <a href="https://turnonjs.com">
+      Please enable JavaScript to use regex101
+    </a>
+  </noscript>
+  <div class="app-loading__expression" role="status" aria-label="Loading regex101">
+    <span style="--index: 0" data-token="delimiter" aria-hidden="true"><b>/</b><i></i></span>
+    <span style="--index: 1" data-token="meta" aria-hidden="true"><b>^</b><i></i></span>
+    <span style="--index: 2" aria-hidden="true"><b>r</b><i></i></span>
+    <span style="--index: 3" aria-hidden="true"><b>e</b><i></i></span>
+    <span style="--index: 4" aria-hidden="true"><b>g</b><i></i></span>
+    <span style="--index: 5" aria-hidden="true"><b>e</b><i></i></span>
+    <span style="--index: 6" aria-hidden="true"><b>x</b><i></i></span>
+    <span style="--index: 7" data-token="char-class" aria-hidden="true"><b>[</b><i></i></span>
+    <span style="--index: 8" data-token="char-class-escape" aria-hidden="true"><b>&#92;</b><i></i></span>
+    <span style="--index: 9" data-token="char-class-escape" aria-hidden="true"><b>-</b><i></i></span>
+    <span style="--index: 10" data-token="char-class" aria-hidden="true"><b>_</b><i></i></span>
+    <span style="--index: 11" data-token="char-class" aria-hidden="true"><b> </b><i></i></span>
+    <span style="--index: 12" data-token="char-class" aria-hidden="true"><b>]</b><i></i></span>
+    <span style="--index: 13" data-token="meta" aria-hidden="true"><b>?</b><i></i></span>
+    <span style="--index: 14" aria-hidden="true"><b>1</b><i></i></span>
+    <span style="--index: 15" aria-hidden="true"><b>0</b><i></i></span>
+    <span style="--index: 16" aria-hidden="true"><b>1</b><i></i></span>
+    <span style="--index: 17" data-token="meta" data-waiting aria-hidden="true"><b>$</b><i></i></span>
+    <span style="--index: 18" data-token="delimiter" data-waiting aria-hidden="true"><b>/</b><i></i></span>
+    <span style="--index: 19" data-token="modifier" data-waiting aria-hidden="true"><b>i</b><i></i></span>
+  </div>
+</div>
+<div id="regex-app"><div class="ubMhU"><header class="Mt50K pJyAj"><button type="button" tabindex="0" aria-pressed="true" aria-label="Collapse navigation panel" id="base-ui-_R_7igmm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j s_nse nbeZ1 hybaM"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></span></button><h1><a href="/" class="W6KiV JhGf4" rel="noopener" aria-label="regular expressions 101"><span class="aKIlx"><span class="FMl1u">Reg<span class="hOj1C">ular</span></span><span class="hOj1C"> </span><span class="f4WR9">Ex<span class="hOj1C">pressions</span></span><span class="hOj1C"> </span><span class="Tp_GT">101</span></span></a></h1><div class="McSFM"><button type="button" tabindex="0" aria-label="Upgrade to Pro" data-base-ui-click-trigger="" id="base-ui-_R_mgmm_" aria-haspopup="dialog" aria-expanded="false" data-base-ui-tooltip-trigger="" class="C6U5L hkevj yHEBi Oi2zP EFkRe"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"></path><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"></path><path d="M2 9h20"></path></svg><span class="MDYSF PM3QQ">Upgrade to Pro</span></button><button type="button" tabindex="0" aria-label="Enterprise" data-base-ui-click-trigger="" id="base-ui-_R_16gmm_" aria-haspopup="dialog" aria-expanded="false" data-base-ui-tooltip-trigger="" class="C6U5L hkevj yHEBi KQttJ EFkRe"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg><span class="MDYSF PM3QQ">Enterprise</span></button></div></header><div class="cl_J2"><nav aria-label="Application navigation" class="fQPgL iJQFh"><div class="Pwlzh"><a class="KMTIT" aria-label="Regex Editor" aria-current="page" id="base-ui-_R_fhb0mm_" data-base-ui-tooltip-trigger="" href="/" data-discover="true"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M17 3v10"></path><path d="m12.67 5.5 8.66 5"></path><path d="m12.67 10.5 8.66-5"></path><path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z"></path></svg></a><a class="KMTIT" aria-label="Text Pipeline" id="base-ui-_R_fib0mm_" data-base-ui-tooltip-trigger="" href="/pipeline" data-discover="true"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></a><div data-orientation="horizontal" role="separator" aria-orientation="horizontal" class="B2Nzi"></div><a class="KMTIT" aria-label="Library" id="base-ui-_R_fjb0mm_" data-base-ui-tooltip-trigger="" href="/library" data-discover="true"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></a><a class="KMTIT" aria-label="My workspaces" id="base-ui-_R_fkb0mm_" data-base-ui-tooltip-trigger="" href="/account/mine" data-discover="true"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg></a><a class="KMTIT" aria-label="Quiz" id="base-ui-_R_flb0mm_" data-base-ui-tooltip-trigger="" href="/quiz" data-discover="true"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></a></div><div class="Pwlzh"><button type="button" tabindex="0" aria-description="Unread release notes" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_1lj0mm_" aria-label="Help" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl qUIkn i7muD KMTIT"><span class="lC6kT"><svg class="bosqB" width="1em" height="1em" aria-hidden="true"><defs><mask id="_R_rtlj0mm_" x="0" y="0" width="100%" height="100%" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="white"></rect><circle class="uGucy" fill="black"></circle></mask></defs><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g mask="url(#_R_rtlj0mm_)"><svg width="100%" height="100%" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle></svg></g><svg width="100%" height="100%" viewBox="0 0 24 24"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></g><circle class="I1Vi1" fill="var(--new-indicator-dot-color)"></circle></svg></span></button><button type="button" tabindex="0" aria-label="Account" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_1tmj0mm_" data-base-ui-tooltip-trigger="" class="C6U5L KMTIT"><span aria-hidden="true" class="Y5Cyk"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span></button></div></nav><div class="lPvIQ YIlkl BQ04d"><aside aria-label="Navigation panel" class="cAgJZ" style="--sidebar-width:240px"><div class="_7EOv"><div class="MW8T1"><h2 class="tv8Jw daWRx P5jcu hdfIT"><span class="BtaMj">Manage Workspace</span></h2><div class="SUpas"><button type="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_6l59d0mm_" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg></span><span class="OvIG3 PM3QQ">Save &amp; Share</span><span class="IUVXm"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg></span></button><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-haspopup="dialog" id="base-ui-_R_7p59d0mm_" data-base-ui-tooltip-trigger="" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 13v8"></path><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="m8 17 4-4 4 4"></path></svg></span><span class="OvIG3 PM3QQ">Publish to Library</span></button></div></div><div class="MW8T1"><h2 class="tv8Jw daWRx P5jcu hdfIT"><span class="BtaMj">Editor</span></h2><div class="SUpas"><button type="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_db99d0mm_" class="C6U5L tEO7W HDxFb aZSvC U6RYF"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M17 3v10"></path><path d="m12.67 5.5 8.66 5"></path><path d="m12.67 10.5 8.66-5"></path><path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z"></path></svg></span><span class="OvIG3 PM3QQ"><span>Flavor: <strong class="VCR4b">PCRE2 (PHP)</strong></span></span><span class="IUVXm"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg></span></button><a class="tEO7W HDxFb aZSvC" aria-current="page" href="/" data-discover="true"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></span><span class="OvIG3 PM3QQ">Match</span><span class="IUVXm"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg></span></a><a class="tEO7W HDxFb aZSvC" href="/substitution" data-discover="true"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M14 4a1 1 0 0 1 1-1"></path><path d="M15 10a1 1 0 0 1-1-1"></path><path d="M21 4a1 1 0 0 0-1-1"></path><path d="M21 9a1 1 0 0 1-1 1"></path><path d="m3 7 3 3 3-3"></path><path d="M6 10V5a2 2 0 0 1 2-2h2"></path><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg></span><span class="OvIG3 PM3QQ">Substitution</span><span class="IUVXm"></span></a><a class="tEO7W HDxFb aZSvC" href="/extraction" data-discover="true"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"></path></svg></span><span class="OvIG3 PM3QQ">Extraction</span><span class="IUVXm"></span></a><a class="tEO7W HDxFb aZSvC" href="/unit-tests" data-discover="true"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M21 7 6.82 21.18a2.83 2.83 0 0 1-3.99-.01a2.83 2.83 0 0 1 0-4L17 3"></path><path d="m16 2 6 6"></path><path d="M12 16H4"></path></svg></span><span class="OvIG3 PM3QQ">Unit Tests</span><span class="IUVXm"></span></a></div></div><div class="MW8T1"><h2 class="tv8Jw daWRx P5jcu hdfIT"><span class="BtaMj">Tools</span></h2><div class="SUpas"><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-haspopup="dialog" id="base-ui-_R_7jd9d0mm_" data-base-ui-tooltip-trigger="" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"></path><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"></path></svg></span><span class="OvIG3 PM3QQ">Code Generator</span><span class="IUVXm"></span></button><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-haspopup="dialog" id="base-ui-_R_7ld9d0mm_" data-base-ui-tooltip-trigger="" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4.226 20.925A2 2 0 0 0 6 22h12a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.127"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="m5 11-3 3"></path><path d="m5 17-3-3h10"></path></svg></span><span class="OvIG3 PM3QQ">Export Matches</span><span class="IUVXm"></span></button><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-haspopup="dialog" id="base-ui-_R_7pd9d0mm_" data-base-ui-tooltip-trigger="" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg></span><span class="OvIG3 PM3QQ">Regex Debugger</span><span class="IUVXm"></span></button><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-haspopup="dialog" id="base-ui-_R_7rd9d0mm_" data-base-ui-tooltip-trigger="" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m16 3 4 4-4 4"></path><path d="M20 7H4"></path><path d="m8 21-4-4 4-4"></path><path d="M4 17h16"></path></svg></span><span class="OvIG3 PM3QQ">Regex Converter</span><span class="IUVXm"></span></button><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-haspopup="dialog" id="base-ui-_R_7td9d0mm_" data-base-ui-tooltip-trigger="" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M13 16a3 3 0 0 1 2.24 5"></path><path d="M18 12h.01"></path><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"></path><path d="M20 8.54V4a2 2 0 1 0-4 0v3"></path><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"></path></svg></span><span class="OvIG3 PM3QQ">Benchmark Regex</span><span class="IUVXm"><span class="DQOcp lSEhl">Pro</span></span></button><button type="button" data-disabled="" tabindex="0" aria-disabled="true" id="base-ui-_R_7vd9d0mm_" data-base-ui-tooltip-trigger="" class="C6U5L tEO7W HDxFb aZSvC"><span aria-hidden="true" class="ZzqCi"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"></path><path d="M11 3H9"></path></svg></span><span class="OvIG3 PM3QQ">Format Regex</span><span class="IUVXm"><span class="DQOcp lSEhl">Pro</span></span></button></div></div></div><section class="FRCYv" aria-label="Sponsors"></section><div aria-label="Resize navigation panel" aria-orientation="vertical" class="n4YC7 wKDUk" role="separator" tabindex="0"></div></aside><div class="CGFPs"><div class="Cicxv"><aside aria-label="Details panel" data-details-rail="expanded" class="ZtiXL RUY_n WnjPk"><div aria-label="Resize details panel" aria-orientation="vertical" class="n4YC7 y5BIK" role="separator" tabindex="0"></div><div class="h70K4 P67lm" style="--panel-count:3;--panel-rows:minmax(var(--panel-minimum), 1fr) var(--panel-gap) minmax(var(--panel-minimum), 1fr) var(--panel-gap) minmax(var(--panel-minimum), 1fr)"><div data-panel="explanation" class="NyUZB"><section class="Bespd _lDbY" aria-label="Explanation" data-section="explanation"><h2 class="tv8Jw daWRx X_MCI iPDGb" aria-label="Explanation"><span class="BtaMj fcKyf PM3QQ"><button type="button" tabindex="0" role="button" aria-disabled="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="Reorder Explanation" class="C6U5L QP15B gFwrv"><span class="OJgR8 PM3QQ">Explanation</span><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI BNTFj jLOGs" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button></span><div class="G9deL"><span class="DQOcp lSEhl yChdj">Pro</span><button type="button" data-disabled="" tabindex="0" aria-disabled="true" data-base-ui-click-trigger="" id="base-ui-_R_v6cmarl0mm_" aria-haspopup="dialog" aria-expanded="false" aria-label="Copy explanation" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl tK5iV nbeZ1"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></span></button><button type="button" tabindex="0" aria-label="Minimize Explanation" id="base-ui-_R_7qcmarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl nbeZ1"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg></span></button></div></h2><div class="POcmy"><div class="T7QyX p0ZgQ"><p>Understand your <button type="button" tabindex="0" aria-label="Change regex flavor: PCRE2 (PHP)" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_3b5kmarl0mm_" class="C6U5L hkevj dRDd2 KQttJ U6RYF"><span class="MDYSF PM3QQ">PCRE2 (PHP)</span></button> regular expression with explanations of its tokens, groups, quantifiers, and flags.</p><p>Visualize your pattern with interactive <a href="https://docs.regex101.com/application/regex101-pro/regex-diagram/" class="W6KiV" rel="noopener">regex railroad diagrams</a>. Follow branches and repetitions, select a part to read its explanation, and save diagrams as SVG or PNG.</p><p>Refine regexes faster with <button type="button" tabindex="0" aria-label="Open AI Assistant" class="C6U5L hkevj dRDd2 KQttJ"><span class="MDYSF PM3QQ">AI Assistant</span></button>. Turn examples into patterns, fix mismatches, and build tests to check your changes.</p><p class="xpKUu"><span class="Hk0yi">Supports:</span> <!-- -->PCRE2 (PHP), JavaScript, Python, Golang, Java, .NET 10.0 (C#), Rust, POSIX ERE, POSIX BRE (grep/sed), PCRE (Legacy)</p></div></div></section></div><div data-gutter="true" class="VAvoV"><div aria-label="Resize Explanation and Match Information" aria-orientation="horizontal" class="n4YC7 l1j45" role="separator" tabindex="0"></div></div><div data-panel="match-info" class="NyUZB"><section class="Bespd _lDbY" aria-label="Match Information" data-section="match-info"><h2 class="tv8Jw daWRx X_MCI iPDGb" aria-label="Match Information"><span class="BtaMj fcKyf PM3QQ"><button type="button" tabindex="0" role="button" aria-disabled="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="Reorder Match Information" class="C6U5L QP15B gFwrv"><span class="OJgR8 PM3QQ">Match Information</span><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI BNTFj jLOGs" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button></span><div class="G9deL"><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-haspopup="dialog" aria-label="Export Matches" id="base-ui-_R_7md6arl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl tK5iV nbeZ1"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4.226 20.925A2 2 0 0 0 6 22h12a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.127"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="m5 11-3 3"></path><path d="m5 17-3-3h10"></path></svg></span></button><button type="button" tabindex="0" aria-label="Minimize Match Information" id="base-ui-_R_7qd6arl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl nbeZ1"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg></span></button></div></h2><div class="POcmy"><div class="T7QyX NE8dw Ta0pA"><p>Test your regular expression against text and inspect every match, capture group, and named group. Reuse captured values in replacements and backreferences.</p><p><span>Trace unexpected PCRE2 matches and backtracking with the <a href="https://docs.regex101.com/application/regex101-pro/regex-debugger/" class="W6KiV" rel="noopener">regex debugger</a>.</span> <!-- -->Export your regex matches to JSON, JSON Lines, CSV, or Plain Text.</p><p>Use <a href="https://docs.regex101.com/application/regex101-pro/regex-converter/" class="W6KiV" rel="noopener">Regex Converter</a> to adapt patterns, flags, and replacements across regex flavors, with explanations of compatibility changes.</p></div></div></section></div><div data-gutter="true" class="VAvoV"><div aria-label="Resize Match Information and Quick Reference" aria-orientation="horizontal" class="n4YC7 l1j45" role="separator" tabindex="0"></div></div><div data-panel="quickref" class="NyUZB"><section class="Bespd _lDbY" aria-label="Quick Reference" data-section="quickref"><h2 class="tv8Jw daWRx X_MCI iPDGb" aria-label="Quick Reference"><span class="BtaMj fcKyf PM3QQ"><button type="button" tabindex="0" role="button" aria-disabled="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="Reorder Quick Reference" class="C6U5L QP15B gFwrv"><span class="OJgR8 PM3QQ">Quick Reference</span><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI BNTFj jLOGs" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button></span><div class="G9deL"><button type="button" tabindex="0" aria-expanded="false" aria-label="Search reference" id="base-ui-_R_7mdmarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl nbeZ1"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></span></button><button type="button" tabindex="0" aria-label="Minimize Quick Reference" id="base-ui-_R_7qdmarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl nbeZ1"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path></svg></span></button></div></h2><div class="POcmy"><!--$--><div class="Js8jV"><div class="NehNh"><button type="button" tabindex="0" id="base-ui-_R_5lmarl0mm_" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-label="Reference category" class="IDamd C6U5L xOgjl HGNHW QhzHN"><span class="dtlBr PM3QQ"><span class="IVh6c"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI lrRZw" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M10 2v7.751a.25.25 0 00.407.195l2.28-1.834a.5.5 0 01.627 0l2.28 1.834A.25.25 0 0016 9.751V2"></path><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20"></path></svg><span class="O4Rsu PM3QQ">Frequently Used Tokens</span></span></span><span aria-hidden="true" class="ZQwVd"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></span></button><input id="base-ui-_R_5lmarl0mm_-hidden-input" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0;padding:0;width:1px;height:1px;margin:0;position:fixed;top:0;left:0" tabindex="-1" aria-hidden="true" value="COMMON_TOKENS"/><span class="uJ68v" role="status">25 tokens</span></div><div class="MW8T1 Bbpyp"><div class="SUpas"><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">A single character of: a, b or c</span><span class="IUVXm"><code class="ZrcGj">[abc]</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_1almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">A character except: a, b or c</span><span class="IUVXm"><code class="ZrcGj">[^abc]</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_1qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">A character in the range: a-z</span><span class="IUVXm"><code class="ZrcGj">[a-z]</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_2almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">A character not in the range: a-z</span><span class="IUVXm"><code class="ZrcGj">[^a-z]</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_2qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">A character in the range: a-z or A-Z</span><span class="IUVXm"><code class="ZrcGj">[a-zA-Z]</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_3almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Any single character</span><span class="IUVXm"><code class="ZrcGj">.</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_3qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Alternate - match either a or b</span><span class="IUVXm"><code class="ZrcGj">a|b</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_4almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Any whitespace character</span><span class="IUVXm"><code class="ZrcGj">\s</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_4qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Any non-whitespace character</span><span class="IUVXm"><code class="ZrcGj">\S</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_5almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Any digit</span><span class="IUVXm"><code class="ZrcGj">\d</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_5qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Any non-digit</span><span class="IUVXm"><code class="ZrcGj">\D</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_6almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Any word character</span><span class="IUVXm"><code class="ZrcGj">\w</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_6qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Any non-word character</span><span class="IUVXm"><code class="ZrcGj">\W</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_7almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Non-capturing group</span><span class="IUVXm"><code class="ZrcGj">(?:...)</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_7qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Capturing Group</span><span class="IUVXm"><code class="ZrcGj">(...)</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_8almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Zero or one of a</span><span class="IUVXm"><code class="ZrcGj">a?</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_8qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Zero or more of a</span><span class="IUVXm"><code class="ZrcGj">a*</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_9almarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">One or more of a</span><span class="IUVXm"><code class="ZrcGj">a+</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_9qlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Exactly 3 of a</span><span class="IUVXm"><code class="ZrcGj">a{3}</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_aalmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">3 or more of a</span><span class="IUVXm"><code class="ZrcGj">a{3,}</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_aqlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Between 3 and 6 of a</span><span class="IUVXm"><code class="ZrcGj">a{3,6}</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_balmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Start of string</span><span class="IUVXm"><code class="ZrcGj">^</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_bqlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">End of string</span><span class="IUVXm"><code class="ZrcGj">$</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_calmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">A word boundary</span><span class="IUVXm"><code class="ZrcGj">\b</code></span></button><button type="button" tabindex="0" data-base-ui-click-trigger="" id="base-ui-_R_cqlmarl0mm_" aria-haspopup="dialog" aria-expanded="false" class="C6U5L tEO7W HDxFb aZSvC bUSFv"><span class="OvIG3 PM3QQ">Non-word boundary</span><span class="IUVXm"><code class="ZrcGj">\B</code></span></button></div></div></div><!--/$--></div></section></div></div><div class="PxQ_N iJQFh Pwlzh WnjPk" role="group" aria-label="Details sections"><button type="button" tabindex="0" role="button" aria-disabled="false" aria-pressed="true" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="Explanation" aria-busy="false" data-section="explanation" id="base-ui-_R_1sqarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L byMSi KMTIT _lDbY vv96O"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M8 5h13"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="M3 10a2 2 0 0 0 2 2h3"></path><path d="M3 5v12a2 2 0 0 0 2 2h3"></path></svg></button><button type="button" tabindex="0" role="button" aria-disabled="false" aria-pressed="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="Diagram" aria-busy="false" data-section="diagram" id="base-ui-_R_1taarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L byMSi KMTIT _lDbY vv96O"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M8 12h.5a3.5 3.5 0 013.5 3.5 3.5 3.5 0 003.5 3.5h.5"></path><path d="M8.5 12A3.5 3.5 0 0012 8.5 3.5 3.5 0 0115.5 5h.5"></path><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="16" y="2" width="6" height="6" rx="1"></rect><rect x="2" y="9" width="6" height="6" rx="1"></rect></svg></button><button type="button" tabindex="0" role="button" aria-disabled="false" aria-pressed="true" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="Match Information" aria-busy="false" data-section="match-info" id="base-ui-_R_1tqarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L byMSi KMTIT _lDbY vv96O"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg></button><button type="button" tabindex="0" role="button" aria-disabled="false" aria-pressed="true" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="Quick Reference" aria-busy="false" data-section="quickref" id="base-ui-_R_1uaarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L byMSi KMTIT _lDbY vv96O"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg></button><button type="button" tabindex="0" role="button" aria-disabled="false" aria-pressed="false" aria-roledescription="sortable" aria-describedby="DndDescribedBy-4815824" aria-label="AI Assistant" aria-busy="false" data-section="assistant" id="base-ui-_R_1uqarl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L byMSi KMTIT _lDbY vv96O"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg></button></div></aside><main class="lSMl4"><div class="rdT6t"><div class="h70K4 oR0KW" style="--panel-count:2;--panel-rows:var(--content-track) var(--panel-gap) minmax(var(--panel-minimum), 1fr)"><div data-panel="regex" class="NyUZB"><div class="JeE3Q"><h2 class="tv8Jw daWRx X_MCI"><span class="BtaMj fcKyf PM3QQ">Regular Expression</span><div class="eDIc6 abuLs n1Uzp"></div></h2><div class="V86qC D01Co iCccl wSxeZ VaTtc Dc0Vc" aria-disabled="false"><button type="button" tabindex="0" aria-label="Regex delimiter" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_1tkqcl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L rL38g"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI N3nky" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>/</button><textarea class="qwkiI" aria-label="Regular expression" placeholder="Insert your PCRE2 (PHP) regular expression here" wrap="soft" translate="no" dir="ltr" readOnly=""></textarea><button type="button" tabindex="0" aria-label="Regex options" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_1tlqcl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L iavBR">/<div class="gOGN8">gm</div></button><div class="hSBEQ"><button type="button" data-disabled="" tabindex="0" aria-disabled="true" aria-label="Copy to clipboard" id="base-ui-_R_1uacl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl tK5iV qUIkn w8AO0"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></span></button></div></div></div></div><div data-gutter="true" class="VAvoV"><div aria-label="Resize Regular Expression and Test Strings" aria-orientation="horizontal" class="n4YC7 l1j45" role="separator" tabindex="0"></div></div><div data-panel="input" class="NyUZB"><div class="iZ6ZD gIhot"><div data-orientation="horizontal" data-activation-direction="none" class="tBzAV"><div class="f92SH oTLAr"><div class="k1a11"><div data-orientation="horizontal" data-activation-direction="none" role="tablist" data-scroll-left="false" data-scroll-right="false" class="goMpm RUY_n"><div class="PVvBb _lDbY" data-sorting="false" style="-webkit-touch-callout:none"><button type="button" data-active="" data-orientation="horizontal" data-activation-direction="none" aria-disabled="false" tabindex="-1" role="tab" aria-selected="true" id="base-ui-_R_fdqlapkl0mm_" data-composite-item-active="" aria-label="Input 1" data-base-ui-tooltip-trigger="" class="C6U5L U19b9 csJDS"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" color="var(--color-text-dimmed)" aria-hidden="true" class="dxtjI" style="color:var(--color-text-dimmed)" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle></svg><span class="rKIXi PM3QQ">Input 1</span></button><button type="button" aria-disabled="false" aria-haspopup="menu" aria-expanded="false" id="base-ui-_R_6rfdqlapkl0mm_" tabindex="-1" aria-label="Tab actions" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j s_nse qUIkn f0GjI"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></span></button></div></div><div class="wPXc1"><div class="PD7pa"><button type="button" tabindex="0" aria-label="Add test string" id="base-ui-_R_7mapkl0mm_" data-base-ui-tooltip-trigger="" class="C6U5L Tbe4j OAVUl qUIkn"><span class="lC6kT"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="dxtjI" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span></button></div></div></div></div><div data-orientation="horizontal" data-activation-direction="none" id="base-ui-_R_4pkl0mm_" role="tabpanel" tabindex="0" data-index="-1" class="YLzN7"><div class="xwCUz"><div class="tpOIA D01Co iCccl wSxeZ VaTtc"><textarea class="MS5Bt" aria-label="Test String" placeholder="Insert your test string here, drop a file, or browse files. Add more test strings to try different cases." wrap="soft" translate="no" dir="ltr" readOnly=""></textarea></div></div></div></div></div></div></div></div></main></div></div></div></div></div><script>window.__staticRouterHydrationData = JSON.parse("{\"loaderData\":{\"0-0-11\":null},\"actionData\":null,\"errors\":null}");</script>
+</div>
+<script>
+  window.__INITIAL_STATE__ = {"api":{"queries":{},"provided":{"tags":{},"keys":{}}},"miscApi":{"queries":{},"provided":{"tags":{},"keys":{}}},"assistant":{"usage":{"day":null,"month":null,"disabled":false,"resetDay":null,"resetMonth":null},"cooldown":null,"selections":[],"messages":[],"conversation":null,"prompt":"","focusRequested":false,"activeRequest":null,"regex":{"suggestion":null,"attachments":{"tests":[],"testStrings":[]},"appliedRegex":null,"appliedReplacement":null,"selectedTests":[],"selectedTestStrings":[],"addedTests":null,"addedTestStrings":null},"pipeline":{"suggestion":null,"scope":null,"applied":null,"expectedOutput":null}},"view":{"leftSidebar":{"visible":true,"width":240},"rightSidebar":{"activeSubsection":"explanation","sectionOrder":["explanation","diagram","match-info","unit-test-summary","pipeline-summary","quickref","assistant"],"visibleSections":["explanation","match-info","unit-test-summary","pipeline-summary","quickref"],"width":null},"panelSizes":{"editor":{},"details":{}}},"regexEditor":{"routeLoadId":1,"selectedRegexTokenId":null,"flavor":"pcre2","flags":"gm","delimiter":"/","parserState":{"result":null,"isParsing":false,"hasParsed":false},"regex":"","testStrings":[{"key":"an0huctc1mm","name":null,"value":null,"disabled":false}],"selectedTestStringKey":"an0huctc1mm","substString":"","extractionString":""},"workspace":{"identity":"unsaved:regex:","editorMode":"match","persistedEditorMode":"match","libraryDetails":{"description":null,"author":null,"title":null},"userDetails":{"isOwner":false,"isFavorite":false},"permalinkDetails":{"isLibraryEntry":false,"isPrivate":false,"isLocked":false,"fragment":null,"version":null,"isEditable":false,"permalinkDeleteCode":null,"permalinkVersionDeleteCode":null,"tags":[],"title":null}},"textPipeline":{"initialInput":"","inputMetrics":null,"layers":[],"selectedLayerKey":null,"selectedRegexTokenId":null,"isDirty":false,"executionInputRevision":0,"executionRevision":null,"status":"not-run","results":{},"validation":{}},"settings":{"defaultFlavor":"pcre2","defaultFlags":"gm","defaultDelimiter":"/","maxExecutionTime":2000,"regexConversionMode":"loose","regexFlavorConversion":"ask","autoRunUnitTests":true,"autoRunTextPipeline":true,"theme":"auto","regexColorScheme":"default","matchColorScheme":"default","nonParticipatingGroups":false,"displayWhitespace":true,"colorizeSyntax":true,"wrapLines":true,"textSize":"medium","testAreaLineNumbers":false,"regexAreaLineNumbers":false,"language":"ENGLISH","editorTooltips":true,"intellisenseEnabled":true,"defaultFunction":"MATCH","showWarningUnsavedProgress":true,"confirmTabDeletion":true,"saveMode":"public","defaultCodeGenLanguage":"","copyExplanationStyle":"verbose","calculateRegexSteps":true,"defaultTabBehavior":true,"lineEnding":"auto","fileLoadingMode":"ask","disableKeyboardShortcuts":false,"textExplanationMode":"PLAIN_TEXT_BOTH","matchInfoPanel":true,"benchmarkDuration":10000,"formatRegexIndentationWidth":2,"formatRegexMaxLineWidth":80,"analyzeRedos":true,"redosAnalysisMinimumSeverity":"low","updatedAt":0},"unitTests":{"tests":[],"invalidatedTestKeys":[],"testResults":{},"runningTestKeys":[],"testFilter":"all","expandedTestKeys":[],"highlightedTest":null,"focusTestKey":null},"general":{"documentTitle":"Online Regex Tester, Builder, Converter & Debugger","metaDescription":"Build, test, debug and convert regex with live matches, railroad diagrams, explanations and AI assistance. Supports JavaScript, Python, Java, PCRE2 and more.","currentTheme":"light"},"user":{"signedIn":false,"userId":null,"accountName":null,"email":null,"avatarLabel":null,"avatarUrl":null,"serviceProvider":null,"isLibraryModerator":false,"userClass":"free","isProTrialEligible":false},"quiz":{"currentTaskData":{}},"sponsors":{"sponsorData":null,"sponsors":[],"adBlock":false,"isLoading":true,"hasRequestedCarbonAd":false},"config":{"featureAccess":{"tier":"free","supportedFeatures":["accounts","save-and-share","mcp","highlight-color-schemes","format-regex","benchmark-regex","unit-test-code-generator","unit-test-result-export","multiple-test-strings","text-pipeline","regex-debugger","regex-converter","regex-diagram","file-loading","ai-assistant","api-explain-regex"]},"forceOffline":false,"hostBlocked":false,"blockedHostname":null,"licenseInfo":{"exp":"2099-01-01T00:00:00.000Z","lastValidated":"2026-11-22T09:44:38.343Z","contactEmail":"firas@regex101.com","company":"regex101 ApS"},"isEmbedded":false,"minimalInterface":false,"allowAnonymousAssistantUsage":false}};
+</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<link rel="dns-prefetch" href="https://www.google-analytics.com">
+	<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+	<link href="https://www.google-analytics.com" rel="preconnect" crossorigin>
+	<link href="https://www.googletagmanager.com" rel="preconnect" crossorigin>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-17562404-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'UA-17562404-1');
+	</script>
+	<title>JacksonDunstan.com |   Definitive isNaN()</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta name="keywords" content="Unity Unity3D C# programming performance" />
+	<meta name="description" content="JacksonDunstan.com covers game programming" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://www.jacksondunstan.com/wp-content/themes/jacksondunstancom/style.css" type="text/css" />
+	<link rel="alternate" type="application/rss+xml" title="JacksonDunstan.com RSS Feed" href="https://www.jacksondunstan.com/feed" />
+	<link rel="alternate" type="application/atom+xml" title="JacksonDunstan.com Atom Feed" href="https://www.jacksondunstan.com/feed/atom" />
+	<link rel="pingback" href="https://www.jacksondunstan.com/xmlrpc.php" />
+	<link rel="shortcut icon" href="/favicon.ico" />
+			<style type="text/css">
+/**
+ * GeSHi Dynamically Generated Stylesheet
+ * --------------------------------------
+ * Dynamically generated stylesheet for actionscript3
+ * CSS class: , CSS id: 
+ * GeSHi (C) 2004 - 2007 Nigel McNie, 2007 - 2014 Benny Baumann
+ * (http://qbnz.com/highlighter/ and http://geshi.org/)
+ * --------------------------------------
+ */
+.actionscript3 .de1, .actionscript3 .de2 {}
+.actionscript3  {font-family:monospace;}
+.actionscript3 .imp {font-weight: bold; color: red;}
+.actionscript3 li, .actionscript3 .li1 {font-weight: normal; vertical-align:top;}
+.actionscript3 .ln {width:1px;text-align:right;margin:0;padding:0 2px;vertical-align:top;}
+.actionscript3 .li2 {font-weight: bold; vertical-align:top;}
+.actionscript3 .kw1 {color: #0033ff; font-weight: bold;}
+.actionscript3 .kw2 {color: #6699cc; font-weight: bold;}
+.actionscript3 .kw3 {color: #339966; font-weight: bold;}
+.actionscript3 .kw4 {color: #9900cc; font-weight: bold;}
+.actionscript3 .kw5 {color: #004993;}
+.actionscript3 .kw6 {color: #004993;}
+.actionscript3 .kw7 {color: #004993;}
+.actionscript3 .kw8 {color: #004993;}
+.actionscript3 .co1 {color: #009900; font-style: italic;}
+.actionscript3 .co2 {color: #009966; font-style: italic;}
+.actionscript3 .coMULTI {color: #3f5fbf;}
+.actionscript3 .br0 {color: #000000;}
+.actionscript3 .sy0 {color: #000066; font-weight: bold;}
+.actionscript3 .st0 {color: #990000;}
+.actionscript3 .nu0 {color: #000000; font-weight:bold;}
+.actionscript3 .me0 {color: #000000;}
+.actionscript3 .ln-xtra, .actionscript3 li.ln-xtra, .actionscript3 div.ln-xtra {background-color: #ffc;}
+.actionscript3 span.xtra { display:block; }
+</style>
+<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="JacksonDunstan.com &raquo; Definitive isNaN() Comments Feed" href="https://www.jacksondunstan.com/articles/983/feed" />
+<style id='wp-img-auto-sizes-contain-inline-css' type='text/css'>
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id='classic-theme-styles-inline-css' type='text/css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id='global-styles-inline-css' type='text/css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link rel='stylesheet' id='wpgeshi-wp-geshi-highlight-css' href='https://www.jacksondunstan.com/wp-content/themes/jacksondunstancom/wp-geshi-highlight.css?ver=6.9.12' type='text/css' media='all' />
+<link rel="canonical" href="https://www.jacksondunstan.com/articles/983" />
+</head>
+<body>
+	<div id="header">
+		<div id="pagetitle">
+			<h1><a href="https://www.jacksondunstan.com/" rel="me">JacksonDunstan.com</a></h1>
+		</div>
+		<div id="pagesubtitle">
+			<a href="https://www.jacksondunstan.com/about" rel="me">About</a> · <a href="https://www.jacksondunstan.com/tags" rel="me">Tags</a> · <a href="https://eepurl.com/dq2YH">Tip-of-the-Week</a> · <a href="/feed">RSS Feed</a> · <a href="/contact">Contact</a>
+		</div>
+		<form method="get" id="searchform" action="https://www.jacksondunstan.com/">
+			<label for="searchbox" id="searchboxprompt">Search</label>
+			<input type="text" name="s" id="searchbox" />
+			<input type="submit" value="Go" class="go" />
+		</form>
+	</div><div id="main">
+			<div class="post">
+			<h2>Definitive isNaN()</h2>
+			<p class="post-meta">
+				December 20, 2010				<span class="tags">Tags: <a href="https://www.jacksondunstan.com/articles/tag/isnan" rel="tag">isNaN</a>, <a href="https://www.jacksondunstan.com/articles/tag/nan" rel="tag">nan</a>, <a href="https://www.jacksondunstan.com/articles/tag/number" rel="tag">number</a>, <a href="https://www.jacksondunstan.com/articles/tag/performance" rel="tag">performance</a></span>			</p>
+			<div class="post-content">
+				<p>I wrote an article in November 2009 titled <a href="/articles/450">Faster isNaN()</a> and a followup to it titled <a href="/articles/815">Even Faster isNaN()</a> and continue to get comments on both, so today I&#8217;m doing a followup to bring together both articles and the many comments on them into one definitive article. <strong>(UPDATE: added Windows performance results)</strong></p>
+<p><span id="more-983"></span></p>
+<p>In the first article, I derived a method of testing a <code>Number</code> against <code>NaN</code> that made use of the fact that no comparison operator (e.g. <code>></code>, <code><</code>) will evaluate to <code>true</code> when one of the operands is <code>NaN</code>. Here is that version:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="sy0">!</span><span class="br0">&#40;</span>val <span class="sy0">&lt;</span>= <span class="nu0">0</span><span class="br0">&#41;</span> <span class="sy0">&amp;&amp;</span> <span class="sy0">!</span><span class="br0">&#40;</span>val <span class="sy0">&gt;</span> <span class="nu0">0</span><span class="br0">&#41;</span></pre></div></div></div></div></div></div></div>
+
+
+<p>For the rest of the article, I'll refer to the above algorithm as the <em>old algorithm</em>. The <em>new algorithm</em> is much more simple:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1">val <span class="sy0">!</span>= val</pre></div></div></div></div></div></div></div>
+
+
+<p>This version was pointed out in a <a href="/articles/450#comment-760">comment</a> by skyboy and I have since seen this elsewhere. I'll refer to this version as the <em>new algorithm</em>. The reason it works is that, as with the <em>old algorithm</em>, it exploits the fact that no comparison operator will evaluate to <code>true</code> when one of the operands is <code>NaN</code>. Since both operands to the <code>!=</code> operator are the same, there are only two cases: both <code>NaN</code> and neither <code>NaN</code>. So when <code>val</code> is <code>NaN</code>, this expression is true and we have therefore created another <code>isNaN</code> test.</a></p>
+<p>The reverse of this is pretty simple, as <a href="/articles/815/comment-page-1#comment-1972">pointed out</a> in the comments on the last article:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1">val == val</pre></div></div></div></div></div></div></div>
+
+
+<p>This works for exactly the same reason that the <code>isNaN</code> works. Since thee only two cases are both <code>NaN</code> and both <em>not</em> <code>NaN</code> and <code>NaN == NaN</code> is <code>false</code> because, again, <em>any</em> operator will be false when one of its operands is <code>NaN</code>.</p>
+<p>Next is another variant, also <a href="/articles/815/comment-page-1#comment-2231">pointed out</a> by skyboy, that will test for <code>NaN</code> or <code>Infinity</code>. The built-in <code>isNaN</code> does not check for <code>Infinity</code>, so this is an extra feature.</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="br0">&#40;</span>n <span class="sy0">*</span> <span class="nu0">0</span><span class="br0">&#41;</span> <span class="sy0">!</span>= <span class="nu0">0</span></pre></div></div></div></div></div></div></div>
+
+
+<p>You can also take the reverse of this:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="br0">&#40;</span>n <span class="sy0">*</span> <span class="nu0">0</span><span class="br0">&#41;</span> == <span class="nu0">0</span></pre></div></div></div></div></div></div></div>
+
+
+<p>For the purposes of making utility functions (that you may inline with a tool like <a href="http://code.google.com/p/apparat/">Apparat</a>), you'll probably want to create both a <code>isNaN</code> and <code>isNaNOrInfinity</code> as well as a <code>isNotNaN</code> and <code>isNotNaNOrInfinity</code> so you can avoid the extra <code>!</code> operator that you'd get by effectively writing <code>!(val != val)</code> or <code>!((n * 0) != 0)</code>. So, here are the utility functions you need:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="kw3">function</span> <span class="kw7">isNaN</span><span class="br0">&#40;</span>val<span class="sy0">:</span><span class="kw5">Number</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw5">Boolean</span>
+<span class="br0">&#123;</span>
+    <span class="kw1">return</span> val <span class="sy0">!</span>= val<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="kw3">function</span> isNotNaN<span class="br0">&#40;</span>val<span class="sy0">:</span><span class="kw5">Number</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw5">Boolean</span>
+<span class="br0">&#123;</span>
+    <span class="kw1">return</span> val == val<span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="kw3">function</span> isNaNOrInfinity<span class="br0">&#40;</span>val<span class="sy0">:</span><span class="kw5">Number</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw5">Boolean</span>
+<span class="br0">&#123;</span>
+    <span class="kw1">return</span> <span class="br0">&#40;</span>val <span class="sy0">*</span> <span class="nu0">0</span><span class="br0">&#41;</span> <span class="sy0">!</span>= <span class="nu0">0</span><span class="sy0">;</span>
+<span class="br0">&#125;</span>
+<span class="kw3">function</span> isNotNaNOrInfinity<span class="br0">&#40;</span>val<span class="sy0">:</span><span class="kw5">Number</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw5">Boolean</span>
+<span class="br0">&#123;</span>
+    <span class="kw1">return</span> <span class="br0">&#40;</span>val <span class="sy0">*</span> <span class="nu0">0</span><span class="br0">&#41;</span> == <span class="nu0">0</span><span class="sy0">;</span>
+<span class="br0">&#125;</span></pre></div></div></div></div></div></div></div>
+
+
+<p>Now let's do a test to take a look at the performance of the <em>new algorithm</em> in comparison with the <em>old algorithm</em> and the built-in <em>isNaN</em>:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="kw4">package</span>
+<span class="br0">&#123;</span>
+	<span class="kw1">import</span> <span class="kw6">flash.display</span><span class="sy0">.*;</span>
+	<span class="kw1">import</span> <span class="kw6">flash.utils</span><span class="sy0">.*;</span>
+	<span class="kw1">import</span> <span class="kw6">flash.text</span><span class="sy0">.*;</span>
+&nbsp;
+	<span class="kw1">public</span> <span class="kw4">class</span> EvenFasterIsNaN <span class="kw1">extends</span> <span class="kw5">Sprite</span>
+	<span class="br0">&#123;</span>
+		<span class="kw1">private</span> <span class="kw2">var</span> __logger<span class="sy0">:</span><span class="kw5">TextField</span> = <span class="kw1">new</span> <span class="kw5">TextField</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+		<span class="kw1">private</span> <span class="kw3">function</span> <span class="kw7">log</span><span class="br0">&#40;</span>msg<span class="sy0">:*</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw1">void</span> <span class="br0">&#123;</span> __logger<span class="sy0">.</span><span class="kw7">appendText</span><span class="br0">&#40;</span>msg <span class="sy0">+</span> <span class="st0">&quot;<span class="es0">\n</span>&quot;</span><span class="br0">&#41;</span><span class="sy0">;</span> <span class="br0">&#125;</span>
+&nbsp;
+		<span class="kw1">public</span> <span class="kw3">function</span> EvenFasterIsNaN<span class="br0">&#40;</span><span class="br0">&#41;</span>
+		<span class="br0">&#123;</span>
+			__logger<span class="sy0">.</span><span class="kw7">autoSize</span> = <span class="kw5">TextFieldAutoSize</span><span class="sy0">.</span><span class="kw8">LEFT</span><span class="sy0">;</span>
+			<span class="kw7">addChild</span><span class="br0">&#40;</span>__logger<span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			const NUM_ITERATIONS<span class="sy0">:</span><span class="kw5">int</span> = <span class="nu0">100000000</span><span class="sy0">;</span>
+			<span class="kw2">var</span> i<span class="sy0">:</span><span class="kw5">int</span><span class="sy0">;</span>
+			<span class="kw2">var</span> beforeTime<span class="sy0">:</span><span class="kw5">int</span><span class="sy0">;</span>
+			<span class="kw2">var</span> local33<span class="sy0">:</span><span class="kw5">Number</span> = <span class="nu0">33</span><span class="sy0">;</span>
+			<span class="kw2">var</span> localNaN<span class="sy0">:</span><span class="kw5">Number</span> = <span class="kw8">NaN</span><span class="sy0">;</span>
+&nbsp;
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;Math.isNaN&quot;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				<span class="kw7">isNaN</span><span class="br0">&#40;</span>local33<span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>33: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				<span class="kw7">isNaN</span><span class="br0">&#40;</span>localNaN<span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>NaN: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;Old Algorithm:&quot;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				myOldIsNaN<span class="br0">&#40;</span>local33<span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>function call 33: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				myOldIsNaN<span class="br0">&#40;</span>localNaN<span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>function call NaN: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				<span class="sy0">!</span><span class="br0">&#40;</span>local33 <span class="sy0">&lt;</span>= <span class="nu0">0</span><span class="br0">&#41;</span> <span class="sy0">&amp;&amp;</span> <span class="sy0">!</span><span class="br0">&#40;</span>local33 <span class="sy0">&gt;</span> <span class="nu0">0</span><span class="br0">&#41;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>inline 33: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				<span class="sy0">!</span><span class="br0">&#40;</span>localNaN <span class="sy0">&lt;</span>= <span class="nu0">0</span><span class="br0">&#41;</span> <span class="sy0">&amp;&amp;</span> <span class="sy0">!</span><span class="br0">&#40;</span>localNaN <span class="sy0">&gt;</span> <span class="nu0">0</span><span class="br0">&#41;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>inline NaN: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;New Algorithm:&quot;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				myNewIsNaN<span class="br0">&#40;</span>local33<span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>function call 33: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				myNewIsNaN<span class="br0">&#40;</span>localNaN<span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>function call NaN: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				local33 <span class="sy0">!</span>= local33<span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>inline 33: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+&nbsp;
+			beforeTime = <span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+			<span class="kw1">for</span> <span class="br0">&#40;</span>i = <span class="nu0">0</span><span class="sy0">;</span> i <span class="sy0">&lt;</span> NUM_ITERATIONS<span class="sy0">;</span> <span class="sy0">++</span>i<span class="br0">&#41;</span>
+			<span class="br0">&#123;</span>
+				localNaN <span class="sy0">!</span>= localNaN<span class="sy0">;</span>
+			<span class="br0">&#125;</span>
+			<span class="kw7">log</span><span class="br0">&#40;</span><span class="st0">&quot;<span class="es0">\t</span>inline NaN: &quot;</span> <span class="sy0">+</span> <span class="br0">&#40;</span><span class="kw7">getTimer</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">-</span>beforeTime<span class="br0">&#41;</span><span class="br0">&#41;</span><span class="sy0">;</span>
+		<span class="br0">&#125;</span>
+&nbsp;
+		<span class="kw1">private</span> <span class="kw3">function</span> myOldIsNaN<span class="br0">&#40;</span>val<span class="sy0">:</span><span class="kw5">Number</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw5">Boolean</span>
+		<span class="br0">&#123;</span>
+			<span class="kw1">return</span> <span class="sy0">!</span><span class="br0">&#40;</span>val <span class="sy0">&lt;</span>= <span class="nu0">0</span><span class="br0">&#41;</span> <span class="sy0">&amp;&amp;</span> <span class="sy0">!</span><span class="br0">&#40;</span>val <span class="sy0">&gt;</span> <span class="nu0">0</span><span class="br0">&#41;</span><span class="sy0">;</span>
+		<span class="br0">&#125;</span>
+&nbsp;
+		<span class="kw1">private</span> <span class="kw3">function</span> myNewIsNaN<span class="br0">&#40;</span>val<span class="sy0">:</span><span class="kw5">Number</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw5">Boolean</span>
+		<span class="br0">&#123;</span>
+			<span class="kw1">return</span> val <span class="sy0">!</span>= val<span class="sy0">;</span>
+		<span class="br0">&#125;</span>
+	<span class="br0">&#125;</span>
+<span class="br0">&#125;</span></pre></div></div></div></div></div></div></div>
+
+
+<p>The results I get on a 2.4 Ghz Intel Core i5 running Flash Player 10.1.102.64 on Mac OS X 10.6 are:</p>
+<table>
+<tr>
+<th>Algorithm</th>
+<th colspan="2">Function Call</th>
+<th colspan="2">Inline</th>
+</tr>
+<tr>
+<td>isNaN</td>
+<td>1993</td>
+<td>1994</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Old Algorithm</td>
+<td>950</td>
+<td>944</td>
+<td>218</td>
+<td>210</td>
+</tr>
+<td>New Algorithm</td>
+<td>735</td>
+<td>736</td>
+<td>218</td>
+<td>218</td>
+</tr>
+</table>
+<p>And here are the results I get on a 2.8 Ghz Intel Xeon W3530 running Flash Player 10.1.102.64 on Windows 7:</p>
+<table>
+<tr>
+<th>Algorithm</th>
+<th colspan="2">Function Call</th>
+<th colspan="2">Inline</th>
+</tr>
+<tr>
+<td>isNaN</td>
+<td>1519</td>
+<td>1516</td>
+<td>n/a</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Old Algorithm</td>
+<td>893</td>
+<td>889</td>
+<td>203</td>
+<td>206</td>
+</tr>
+<td>New Algorithm</td>
+<td>787</td>
+<td>781</td>
+<td>207</td>
+<td>209</td>
+</tr>
+</table>
+<p>As you can see, the <em>new algorithm</em> is indeed quicker in its function call form. However, these speed gains are eliminated when the test is inlined. Still, the simplicity of the <em>new algorithm</em> is a nice improvement to have. If you're keeping your <code>isNaN</code> replacement in a function though, you should really go with the <em>new algorithm</em> as it is nearly 3x faster than the built-in <code>isNaN</code>. This is, as the title of this article states, even faster than the 2x speedup we got with the <em>old algorithm</em>.</p>
+<p>One final note regarding a <a href="/articles/450#comment-379">comment</a> on the first article: the <em>new algorithm</em> does work with untyped variables:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="kw2">var</span> a<span class="sy0">:*</span> = <span class="nu0">33</span><span class="sy0">;</span>
+<span class="kw2">var</span> <span class="kw7">b</span><span class="sy0">:*</span> = <span class="kw8">NaN</span><span class="sy0">;</span>
+<span class="kw7">log</span><span class="br0">&#40;</span>a <span class="sy0">!</span>= a<span class="br0">&#41;</span><span class="sy0">;</span> <span class="co1">// false</span>
+<span class="kw7">log</span><span class="br0">&#40;</span><span class="kw7">b</span> <span class="sy0">!</span>= <span class="kw7">b</span><span class="br0">&#41;</span><span class="sy0">;</span> <span class="co1">// true</span></pre></div></div></div></div></div></div></div>
+
+
+			</div>
+	</div>
+		
+	<h3 class="comments-header">
+		Comments
+	</h3>
+	
+	<ul id="comments">
+    	  <li class="comment even thread-even depth-1" id="comment-2237">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-2237">#1</a> by <a id="commentauthor-2237" href="http://hannesstruss.de">Hannes</a> on December 20th, 2010         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-2237">
+                 <p>doesn&#8217;t this break when there are getters with side effects involved?</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="kw1">private</span> <span class="kw2">var</span> _x<span class="sy0">:</span><span class="kw5">Number</span> = <span class="nu0">0</span><span class="sy0">;</span>
+&nbsp;
+<span class="kw1">private</span> <span class="kw3">function</span> <span class="kw1">get</span> <span class="kw7">x</span><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">:</span><span class="kw5">Number</span> <span class="br0">&#123;</span>
+    <span class="kw1">return</span> _x<span class="sy0">++;</span>
+<span class="br0">&#125;</span>
+&nbsp;
+<span class="co1">//...later:</span>
+&nbsp;
+<span class="kw1">if</span> <span class="br0">&#40;</span><span class="kw7">x</span> <span class="sy0">!</span>= <span class="kw7">x</span><span class="br0">&#41;</span> <span class="br0">&#123;</span> <span class="co1">//...</span></pre></div></div></div></div></div></div></div>
+
+
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+<ul class="children">
+  <li class="comment byuser comment-author-jackson bypostauthor odd alt depth-2" id="comment-2242">
+   <div class="comment-mask admincomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-2242">#2</a> by <a id="commentauthor-2242" href="http://jacksondunstan.com">jackson</a> on December 20th, 2010         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-2242">
+                 <p>It&#8217;s not the <code class="preserve-code-formatting">isNaN</code> that&#8217;s broken, it&#8217;s any kind of macro expansion in that case. For example, a simple function to double the input value would be broken:</p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="kw3">function</span> double<span class="br0">&#40;</span>val<span class="sy0">:</span><span class="kw5">Number</span><span class="br0">&#41;</span><span class="sy0">:</span> <span class="kw5">Number</span>
+<span class="br0">&#123;</span>
+    <span class="kw1">return</span> val <span class="sy0">+</span> val<span class="sy0">;</span>
+<span class="br0">&#125;</span></pre></div></div></div></div></div></div></div>
+
+
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+  <li class="comment even thread-odd thread-alt depth-1" id="comment-2239">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-2239">#3</a> by <b id="commentauthor-2239">Henke37</b> on December 20th, 2010         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-2239">
+                 <p>Yes, yes it does, if you use the inline variant.</p>
+<p>But it was broken to begin with. Getters should not have side effects.</p>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+</li><!-- #comment-## -->
+  <li class="comment odd alt thread-even depth-1" id="comment-2245">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-2245">#4</a> by <a id="commentauthor-2245" href="http://www.skyript.com/">skyboy</a> on December 20th, 2010         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-2245">
+                 <p>Per the source code of the AVM, <code class="preserve-code-formatting">(n * 0) == 0</code> is actually a replacement for isFinite rather than isNaN:<br />
+<a href="http://hg.mozilla.org/tamarin-central/file/fbecf6c8a86f/core/Toplevel.cpp#l858" rel="nofollow ugc">http://hg.mozilla.org/tamarin-central/file/fbecf6c8a86f/core/Toplevel.cpp#l858</a></p>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+</li><!-- #comment-## -->
+  <li class="comment even thread-odd thread-alt depth-1" id="comment-5182">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-5182">#5</a> by <b id="commentauthor-5182">erik</b> on April 8th, 2011         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-5182">
+                 <p>I think the code for two functions under &#8220;So, here are the utility functions you need:&#8221; need &#8220;n&#8221; changed to &#8220;val&#8221;?</p>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+<ul class="children">
+  <li class="comment byuser comment-author-jackson bypostauthor odd alt depth-2" id="comment-5183">
+   <div class="comment-mask admincomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-5183">#6</a> by <a id="commentauthor-5183" href="http://jacksondunstan.com">jackson</a> on April 8th, 2011         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-5183">
+                 <p>Good catch! I&#8217;ve updated the article.</p>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+  <li class="comment even thread-even depth-1" id="comment-13785">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-13785">#7</a> by <a id="commentauthor-13785" href="http://www.skyript.com/">skyboy</a> on October 8th, 2011         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-13785">
+                 <p>I optimized the old variant with bitwise operators and int conversions to get this; doubled up on the results, same algo behind them:</p>
+<p><pre class="preserve-code-formatting">isNaN
+&nbsp;&nbsp;33: 188
+&nbsp;&nbsp;NaN: 189
+&nbsp;&nbsp;33: 191
+&nbsp;&nbsp;NaN: 188
+Old Algorithm:
+&nbsp;&nbsp;inline 33: 267
+&nbsp;&nbsp;inline NaN: 264
+&nbsp;&nbsp;inline 33: 269
+&nbsp;&nbsp;inline NaN: 248
+Old New Algorithm:
+&nbsp;&nbsp;inline 33: 188
+&nbsp;&nbsp;inline NaN: 191
+&nbsp;&nbsp;inline 33: 188
+&nbsp;&nbsp;inline NaN: 188
+New Algorithm:
+&nbsp;&nbsp;inline 33: 187
+&nbsp;&nbsp;inline NaN: 188
+&nbsp;&nbsp;inline 33: 186
+&nbsp;&nbsp;inline NaN: 187
+isFinite algo: (n * 0) == 0
+&nbsp;&nbsp;inline 33: 188
+&nbsp;&nbsp;inline NaN: 186
+&nbsp;&nbsp;inline 33: 188
+&nbsp;&nbsp;inline NaN: 189</pre></p>
+
+
+<div class="wp-geshi-highlight-wrap5"><div class="wp-geshi-highlight-wrap4"><div class="wp-geshi-highlight-wrap3"><div class="wp-geshi-highlight-wrap2"><div class="wp-geshi-highlight-wrap"><div class="wp-geshi-highlight"><div class="actionscript3"><pre class="de1"><span class="kw5">int</span><span class="br0">&#40;</span><span class="sy0">!</span><span class="br0">&#40;</span>val  <span class="nu0">0</span><span class="br0">&#41;</span><span class="br0">&#41;</span> <span class="co1">// isNaN</span>
+<span class="kw5">int</span><span class="br0">&#40;</span>val  <span class="nu0">0</span><span class="br0">&#41;</span> <span class="co1">// isNotNaN</span></pre></div></div></div></div></div></div></div>
+
+
+<p>1ms per 100,000,000 over != and isNaN<br />
+~27% improvement over &amp;&amp; on older machines</p>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+<ul class="children">
+  <li class="comment odd alt depth-2" id="comment-13786">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-13786">#8</a> by <a id="commentauthor-13786" href="http://www.skyript.com/">skyboy</a> on October 8th, 2011         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-13786">
+                 <p><pre class="preserve-code-formatting">int(!(val LTE 0)) &amp;amp; int(!(val GT 0)) // isNaN
+int(val LTE 0) | int(val GT 0) // isNotNaN</pre></p>
+<p>(I hate that anti-HTML filter.)</p>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+  <li class="comment even thread-odd thread-alt depth-1" id="comment-17631">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-17631">#9</a> by <b id="commentauthor-17631">Daniel Sigurdsson</b> on December 13th, 2011         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-17631">
+                 <p>This also works for the inverse of isNaN<br />
+In cases where it is very slow to get the value of val (e.g. in cases of getter functions) this should be an even faster approach.</p>
+<pre lang="actionscript3">
+if (val &lt;= Infinity)
+{
+    //do something
+}
+</pre>
+<pre>
+
+Then of course... isNaN would be
+
+</pre>
+<pre lang="actionscript3">
+if ( !(val &lt;= Infinity) )
+{
+    //do something
+}
+</pre>
+<pre></pre>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+</li><!-- #comment-## -->
+  <li class="comment odd alt thread-even depth-1" id="comment-252788">
+   <div class="comment-mask regularcomment">
+    <div class="comment-main">
+     <div class="comment-wrap1">
+      <div class="comment-wrap2">
+       <div class="comment-head">
+        <p>
+          <a href="#comment-252788">#10</a> by <b id="commentauthor-252788">Frank</b> on December 3rd, 2013         </p>
+          </div>
+         <div class="comment-body clearfix" id="comment-body-252788">
+                 <p>These results are still valid for AIR 3.9. Just stumbled across this very easy performance optimisation and gained a whopping 10% throughout our application. Pretty significant improvement for such a small thing. Thanks you very much for this!</p>
+      </div>
+	 </div>
+    </div>
+  </div>
+</div>
+</li><!-- #comment-## -->
+	</ul>
+
+	<div class="clear"></div>
+
+	    
+    
+			<p>Comments are closed.</p>
+		</div>
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/jacksondunstancom/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="text/javascript" src="https://www.jacksondunstan.com/wp-includes/js/comment-reply.min.js?ver=6.9.12" id="comment-reply-js" async="async" data-wp-strategy="async" fetchpriority="low"></script>
+</body>
+</html>

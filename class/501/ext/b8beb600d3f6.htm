@@ -1,0 +1,291 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml/"><!-- InstanceBegin template="/Templates/mathsGeometry.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" --> 
+<title>Maths - Quaternion to AxisAngle - Martin Baker</title>
+<!-- InstanceEndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!-- InstanceBeginEditable name="keywords" -->
+<meta name="Keywords" content="maths math axisangle quaternion rotation conversion" />
+<!-- InstanceEndEditable -->
+<link href="../../../../../navigation.css" rel="stylesheet" type="text/css" />
+<!-- InstanceParam name="books" type="boolean" value="true" -->
+</head>
+<body>
+<nav>
+<table width="644" border="0" cellspacing="0" id="nav">
+  <tr id="nav">
+  <td id="algebraNav"><a href="../../../../algebra/index.htm" title="algebra" target="_top">algebra</a></td>
+  <td id="geomNavx"><a href="../../../index.htm" title="geometry" target="_top">geometry</a></td>
+  <td id="topoNav"><a href="../../../../topology/index.htm" title="topology" target="_top">topology</a></td>
+  <td id="abstNav"><a href="../../../../discrete/index.htm" title="abstract maths" target="_top">abstract</a></td>
+  <td id="mathNav"><a href="../../../../proof/index.htm" title="mathematical proofs" target="_top">proofs</a></td>
+  <td id="softwareNav"><a href="../../../../../software/index.htm" title="computing mathematical structures" target="_top">computing</a></td>
+  <td id="artNav"><a href="../../../../../applications/index.htm" title="related topics" target="_top">applications</a></td>
+  <td id="copyrightNav"><a href="../../../../../site/index.htm" title="about site" target="_top">about site</a></td>
+  </tr>
+</table>
+<!-- InstanceBeginEditable name="banner" --><pre id=nav><img id="nav" src="../../../../../b/banner25.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+  <td rowspan="2" id="geomNav"><a href="../../../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../space/index.htm" title="spaces" target="_top"><br />space</a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../elements/index.htm" title="elements of geometry" target="_top"><br />
+    elements</a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../algGeom/index.htm" title="algebraic geometry" target="_top">algebraic<br />geometry</a></td>
+  <td colspan="3" id="geomNav"><a href="../../../transform/index.htm">transformations</a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../trig/index.htm" title="trigonometry" target="_top"><br />
+    trigonometry</a></td>
+</tr>
+<tr id="nav">
+<td id="geomNavx"><a href="../../../rotations/index.htm" title="rotation transforms" target="_top">rotation</a></td>
+<td id="geomNav"><a href="../../../affine/index.htm" title="affine transforms" target="_top">affine</a></td>
+<td id="geomNav"><a href="../../../transform/index.htm" title="theory of transforms" target="_top">theory</a></td>
+</tr>
+</table><pre id=nav><img id="nav" src="../../../../../b/banner56.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="geomNav"><a href="../../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="geomNav"><a href="../../angles/index.htm" title="angles" target="_top"><br />
+  angles</a></td>
+<td id="geomNav"><a href="../../euler/index.htm" title="euler" target="_top"><br />
+  euler</a></td>
+<td id="geomNav"><a href="../../axisAngle/index.htm" title="axis angle" target="_top"><br />
+  axis angle</a></td>
+<td id="geomNav"><a href="../../directionCosines/index.htm" title="direction cosines" target="_top">direction cosines</a></td>
+<td id="geomNavx"><a href="../../conversions/index.htm" title="convertions" target="_top"><br />
+  convertions</a></td>
+<td id="geomNav"><a href="../../for/index.htm" title="frame-of-reference" target="_top">frame-of-<br />reference</a></td>
+<td id="geomNav"><a href="../../theory/index.htm" title="theory" target="_top">theory</a></td>
+</tr>
+</table><pre id=nav><img id="nav" src="../../../../../b/banner63.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="geomNav"><a href="../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="geomNav"><a href="../angleToMatrix/index.htm" title="axis angle to matrix" target="_top">axis angle to matrix</a></td>
+<td id="geomNav"><a href="../angleToQuaternion/index.htm" title="axis angle to quaternion" target="_top">axis angle to quaternion</a></td>
+<td id="geomNav"><a href="../eulerToMatrix/index.htm" title="euler to matrix" target="_top">euler to matrix</a></td>
+<td id="geomNav"><a href="../eulerToQuaternion/index.htm" title="euler to quaternion" target="_top">euler to quaternion</a></td>
+<td id="geomNav"><a href="../matrixToQuaternion/index.htm" title="matrix to quaternion" target="_top">matrix to quaternion</a></td>
+<td id="geomNav"><a href="../eulerToAngle/index.htm" title="euler to axis angle" target="_top">euler to axis angle</a></td>
+<td id="geomNave">&nbsp;</td>
+</tr><tr id="nav">
+<td id="geomNave">&nbsp;</td>
+<td id="geomNav"><a href="../matrixToAngle/index.htm" title="matrix to axis angle" target="_top">matrix to axis angle</a></td>
+<td id="geomNavx"><a href="../quaternionToAngle/index.htm" title="quaternion to axis angle" target="_top">quaternion to axis angle</a></td>
+<td id="geomNav"><a href="../matrixToEuler/index.htm" title="matrix to euler" target="_top">matrix to euler</a></td>
+<td id="geomNav"><a href="../quaternionToEuler/index.htm" title="quaternion to euler" target="_top">quaternion to euler</a></td>
+<td id="geomNav"><a href="../quaternionToMatrix/index.htm" title="quaternion to matrix" target="_top">quaternion to matrix</a></td>
+<td id="geomNav"><a href="../angleToEuler/index.htm" title="axis angle to euler" target="_top">axis angle to euler</a></td>
+<td id="geomNave">&nbsp;</td>
+</tr>
+</table>
+<!-- InstanceEndEditable -->
+</nav>
+<h1><!-- InstanceBeginEditable name="title" -->Maths - Quaternion to AxisAngle<!-- InstanceEndEditable --></h1>
+<div id="topContent">
+<!-- InstanceBeginEditable name="contents" -->
+<div id="main">
+<ul>
+  <li><a href="program/index.htm">Quaternion to AxisAngle Calculator.</a></li>
+</ul>
+<h2>Prerequisites</h2>
+<p>Definition of terms:</p>
+<ul>
+  <li><a href="../../axisAngle/index.htm">Axis Angle</a></li>
+  <li><a href="../../../../algebra/realNormedAlgebra/quaternions/index.htm">Quaternions</a></li>
+</ul>
+<h2>Equations</h2>
+<p>angle = 2 * acos(qw)<br />
+  x = qx / sqrt(1-qw*qw)<br />
+  y = qy / sqrt(1-qw*qw)<br />
+z = qz / sqrt(1-qw*qw)</p>
+<h2>Singularities</h2>
+<p>Axis angle has two singularities at angle = 0 degrees and angle = 180 degrees, 
+  so I think that it is a good precaution to check that that the above formula 
+  works in these cases. At 0 degrees the axis is arbitrary (any axis will produce 
+  the same result), at 180 degrees the axis is still relevant so we have to calculate 
+  it.</p>
+<h2></h2>
+<p>As explained here the formula for quaternoin in terms of axis angle is:</p>
+<p>q = cos(angle/2) + i ( x * sin(angle/2)) + j (y * sin(angle/2)) + k ( z * sin(angle/2))</p>
+<h3>at angle = 0 degrees</h3>
+<p>q = 1 + i 0 + j 0 + k 0</p>
+<p>so working back from above equation qw = 1 so :</p>
+<p>angle = 2 * acos(qw) = 0<br />
+  x = qx / sqrt(1-qw*qw) = divide by zero = infinity<br />
+  y = qy / sqrt(1-qw*qw) = divide by zero = infinity<br />
+z = qz / sqrt(1-qw*qw) = divide by zero = infinity</p>
+<p>So we have to test for divide by zero, but this is not a problem since the 
+  axis can be set to any arbitary value provided that it is normalised.</p>
+<h2></h2>
+<h3>at angle = 180 degrees</h3>
+<p>q = 0 + i x + j y + k z</p>
+<p>so working back from above equation qw = 0 so :</p>
+<p>angle = 2 * acos(qw) = 2 * 90 degrees = 180 degrees (or -180 degrees which 
+  is equivalent)<br />
+  x = qx / sqrt(1-qw*qw) = qx<br />
+  y = qy / sqrt(1-qw*qw) = qy<br />
+z = qz / sqrt(1-qw*qw) = qw</p>
+<p>Which is correct so the formula works properly in this case. Although some 
+  axis angle calculations can jump suddenly around 180 degrees, this quaternion 
+  to axis-angle translation seems quite smooth at this region.</p>
+</div>
+<h2>Code</h2>
+<p>Java code to do conversion:</p>
+<pre> public void set(Quat4d q1) {
+   if (q1.w &gt; 1) q1.normalise(); // if w&gt;1 acos and sqrt will produce errors, this cant happen if quaternion is normalised
+   angle = 2 * Math.acos(q1.w);
+   double s = Math.sqrt(1-q1.w*q1.w); // assuming quaternion normalised then w is less than 1, so term always positive.
+   if (s &lt; 0.001) { // test to avoid divide by zero, s is always positive due to sqrt
+     // if s close to zero then direction of axis not important
+     x = q1.x; // if it is important that axis is normalised then replace with x=1; y=z=0;
+     y = q1.y;
+     z = q1.z;
+   } else {
+     x = q1.x / s; // normalise axis
+     y = q1.y / s;
+     z = q1.z / s;
+   }
+}</pre>
+<h2>Derivation of Equations</h2>
+<p>from <a href="../angleToQuaternion/index.htm">AxisAngle to Quaternion</a> page 
+  we have: </p>
+<ol>
+  <li> --- q1.x = a1.x * Math.sin(a1.angle/2)</li>
+  <li> --- q1.y = a1.y * Math.sin(a1.angle/2)</li>
+  <li> --- q1.z = a1.z * Math.sin(a1.angle/2)</li>
+  <li> --- q1.w = Math.cos(a1.angle/2) </li>
+</ol>
+<p>therefore from 4.</p>
+<p> a1.angle/2 = Math.acos(q1.w)</p>
+<p>5. --- a1.angle = 2 * Math.acos(q1.w)</p>
+<p>and from 1.</p>
+<p>a1.x = q1.x / Math.sin(a1.angle/2)</p>
+<p>substituting from 5 gives:</p>
+<p>a1.x = q1.x / Math.sin(Math.acos(q1.w))</p>
+<p><img src="../sinacos.gif" width="366" height="185" /></p>
+<p>from above diagram this gives:</p>
+<p>a1.x = q1.x / Math.sqrt(1-q1.w*q1.w)</p>
+<p>simarly for y and z:</p>
+<p>a1.y = q1.y / Math.sqrt(1-q1.w*q1.w)</p>
+<p>a1.z = q1.z / Math.sqrt(1-q1.w*q1.w)</p>
+<h2>Issues</h2>
+<ul>
+  <li>For issues concerning acos <a href="../../../trig/inverse/index.htm">see 
+    here</a>.</li>
+  <li>Most trig functions (except <a href="../../../../../threed/rendering/opengl/index.htm">openGL</a>) 
+    use <a href="../../angles/index.htm">radians not degrees</a>.</li>
+</ul>
+<h2>Example</h2>
+<table width="100%">
+  <tr> 
+    <td>we take the 90 degree rotation from this:</td>
+    <td><img src="../../sampleRotations/rightUp.gif" width="123" height="26" /></td>
+    <td>to this:</td>
+    <td><img src="../../sampleRotations/rightForward.gif" width="123" height="74" /></td>
+  </tr>
+</table>
+<p>As <a href="../../../../algebra/realNormedAlgebra/quaternions/transforms/index.htm">shown 
+  here</a> the quaternion for this rotation is: (0.7071+ i 0.7071)</p>
+<p>So using the above result:</p>
+angle = 2 * acos(qw) = 2 * acos(0.7071) = 90 degrees<br />
+s = sqrt(1-qw*qw) = sqrt(0.5) = 0.7071<br />
+x = qx / s = 0.7071 / 0.7071 = 1<br />
+y = qy / s = 0<br />
+z = qz / s = 0 
+<p>this gives the axis angle:</p>
+<p><font color="#009900">angle = 90 degrees<br />
+axis = 1,0,0</font></p>
+<p> which agrees with the result <a href="../../axisAngle/index.htm">shown here</a></p>
+<p>Note:</p>
+<ul>
+  <li>Most maths libraries use <a href="../../angles/index.htm">radians</a> instead 
+    of degrees (apart from OpenGL).</li>
+</ul>
+<h2>Angle Calculator and Further examples </h2>
+<p>I have put a <a href="program/index.htm">java applet here</a> which allows the values to be entered and the converted values shown along with a graphical representation of the orientation. </p>
+<p>Also further examples in 90 degree steps <a href="examples/index.htm">here</a></p>
+<!-- InstanceEndEditable -->
+<!-- InstanceBeginEditable name="sidebar" -->
+  <div id="sidebar">
+<h3><a href="https://www.euclideanspace.com/" alt="home" target="_top">EuclideanSpace</a></h3>
+  <p><a href="https://www.euclideanspace.com/" target="_top" class="style2" alt="home">home</a></p>
+  <p><a href="../../../../discrete/groups/lie/spinor/index.htm"><img src="../../../../discrete/groups/lie/spinor/logo150.jpg" width="216" height="150" border="0" /></a>    </p>
+  <p>
+  <!-- #BeginLibraryItem "/Library/bobMathStandards.lbi" -->
+	<h2 class="bobMathHeader">Standards </h2>
+<aside>
+	<div class="sidebarBlock"> 
+	  <p>There are a lot of choices we need to make in mathematics, for example, </p>
+	  <ul>
+	    <li>Left or right handed coordinate systems.</li>
+	    <li>Vector shown as row or column.</li>
+	    <li>Matrix order.</li>
+	    <li>Direction of x,y and z coordinates.</li>
+	    <li>Euler angle order</li>
+	    <li>Direction of positive angles</li>
+	    <li>Choice of basis for bivectors</li>
+	    <li>Etc. etc.</li>
+      </ul>
+	  <p>A lot of these choices are arbitrary as long as we are consistent about it, different authors tend to make different choices and this leads to a lot of confusion. Where standards exist I have tried to follow them (for example x3d and MathML) otherwise I have at least tried to be consistent across the site. I have documented the choices I have made <a href="../../../../standards/index.htm">on this page</a>. </p>
+    </div>
+</aside><!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/bobMathGoogleAd.lbi" --> <!-- #EndLibraryItem --></div>
+<!-- InstanceEndEditable -->
+</div>
+
+<hr />
+<table width="100%" border="0">
+  <tr bgcolor="#FFCC00"> 
+    <td colspan="2"> 
+      <div align="center"><b>metadata block</b></div>    </td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td colspan="2"></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>see also:</b></td>
+    <td> <!-- InstanceBeginEditable name="also" --> 
+      <ul>
+        <li><a href="../index.htm">other convertions</a></li>
+        <li><a href="../../euler/index.htm">Euler Angles</a></li>
+        <li><a href="../../../../algebra/matrix/index.htm">Matrix</a></li>
+        <li><a href="../../index.htm">Rotations</a></li>
+      </ul>
+      <p>&nbsp;</p>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>Correspondence about this page</b></td>
+    <td><!-- InstanceBeginEditable name="corr" -->
+      <ul>
+        <li><a href="../krylloan.htm">krylloan</a></li>
+        <li><a href="alexis.htm">Alexis</a></li>
+        <li><a href="wayne.htm">Wayne</a></li>
+        <li><a href="../../../../../threed/games/examples/helpForNewProgrammer.htm">help for new programmer</a></li>
+      </ul>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td> 
+      <p><b>Book Shop - <!-- InstanceBeginEditable name="fread" --><a href="books.htm" target="_top">Further reading</a><!-- InstanceEndEditable -->.</b></p>
+      <p>Where I can, I have put links to Amazon for books that are relevant to 
+        the subject, click on the appropriate country flag to get more details 
+        of the book or to buy it from them.</p>    </td>
+    <td><!-- InstanceBeginEditable name="books" --> 
+      <p><!-- #BeginLibraryItem "/Library/maths3dPrimer.lbi" --><a href="https://www.amazon.com/exec/obidos/ASIN/1556229119/martinb-20" target="_top"><img src="../../../../../Library/1556229119.02.TZZZZZZZ.jpg" border="0" alt="cover" hspace="3" vspace="3" width="74" height="90" /></a> 
+<a href="https://www.amazon.com/exec/obidos/ASIN/1556229119/martinb-20" target="_top"><img src="../../../../../Library/us50.gif" width="30" height="19" border="0" /></a> 
+<a href="https://www.amazon.co.uk/exec/obidos/ASIN/1556229119/martinb-21" target="_top"><img src="../../../../../Library/amazon-uk-flag-small.gif" width="30" height="19" border="0" /></a> 
+<a href="https://www.amazon.de/exec/obidos/ASIN/1556229119/martinb0b-21" target="_top"><img src="../../../../../Library/amazon-de-flag-small.gif" width="30" height="19" border="0" /></a> 
+<a href="https://www.amazon.co.jp/exec/obidos/ASIN/1556229119/martinb-22" target="_top"><img src="../../../../../Library/amazon-jp-flag-small.gif" width="30" height="19" border="0" /></a> 
+<a href="https://www.amazon.fr/exec/obidos/ASIN/1556229119/martinb06-21" target="_top"><img src="../../../../../Library/amazon-fr-flag-small.gif" width="30" height="19" border="0" /></a> 
+<a href="https://www.amazon.ca/exec/obidos/ASIN/1556229119/martinb0e-20"><img src="../../../../../Library/ca-flag.gif" width="30" height="19" border="0" /></a> 
+3D Math Primer - Aimed at complete beginners to vector and matrix algebra.<!-- #EndLibraryItem --></p>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+</table>
+<p>This site may have errors. Don't use for critical systems.</p>
+<p>Copyright (c) 1998-2026 Martin John Baker - All rights reserved - <a href="../../../../../site/privacy/index.htm">privacy policy</a>.</p>
+
+</body>
+<!-- InstanceEnd --></html>

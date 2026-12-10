@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml/"><!-- InstanceBegin template="/Templates/mathsAlgebra.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" --> 
+<title>Maths - Quaternion Code - Martin Baker</title>
+<!-- InstanceEndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!-- InstanceBeginEditable name="keywords" -->
+<meta name="Keywords" content="maths maths quaternion code java" />
+<!-- InstanceEndEditable -->
+<link href="../../../../../navigation.css" rel="stylesheet" type="text/css" />
+<!-- InstanceParam name="books" type="boolean" value="true" -->
+<style type="text/css">
+<!--
+.style1 {font-weight: bold}
+-->
+</style>
+
+</head>
+<body>
+<nav>
+<table width="644" border="0" cellspacing="0" id="nav">
+  <tr id="nav">
+  <td id="algebraNavx"><a href="../../../index.htm" title="algebra" target="_top">algebra</a></td>
+  <td id="geomNav"><a href="../../../../geometry/index.htm" title="geometry" target="_top">geometry</a></td>
+  <td id="topoNav"><a href="../../../../topology/index.htm" title="topology" target="_top">topology</a></td>
+  <td id="abstNav"><a href="../../../../discrete/index.htm" title="abstract maths" target="_top">abstract</a></td>
+  <td id="mathNav"><a href="../../../../proof/index.htm" title="mathematical proofs" target="_top">proofs</a></td>
+  <td id="softwareNav"><a href="../../../../../software/index.htm" title="computing mathematical structures" target="_top">computing</a></td>
+  <td id="artNav"><a href="../../../../../applications/index.htm" title="related topics" target="_top">applications</a></td>
+  <td id="copyrightNav"><a href="../../../../../site/index.htm" title="about site" target="_top">about site</a></td>
+  </tr>
+</table>
+<!-- InstanceBeginEditable name="banner" -->
+<pre id=nav><img id="nav" src="../../../../../b/banner16.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="algebraNav"><a href="../../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="algebraNav"><a href="../../../equations/index.htm" title="equations" target="_top">equations</a></td>
+<td id="algebraNav"><a href="../../../multidimensional/index.htm" title="multi-dimensional algebra" target="_top">multi-dim</a></td>
+<td id="algebraNav"><a href="../../../vectors/index.htm" title="vector algbra" target="_top">vector</a></td>
+<td id="algebraNav"><a href="../../../matrix/index.htm" title="matrix algbra" target="_top">matrix</a></td>
+<td id="algebraNavx"><a href="../../../realNormedAlgebra/index.htm" title="complex numbers and quaternions" target="_top">complex</a></td>
+<td id="algebraNav"><a href="../../../clifford/index.htm" title="clifford / goemetric algebra" target="_top">clifford</a></td>
+<td id="algebraNav"><a href="../../../universal/index.htm" title="universal algebra" target="_top">universal</a></td>
+</table>
+<pre id=nav><img id="nav" src="../../../../../b/banner63.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="algebraNav"><a href="../../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="algebraNav"><a href="../../complex/index.htm" title="complex numbers" target="_top">complex</a></td>
+<td id="algebraNavx"><a href="../../quaternions/index.htm" title="quaternions" target="_top">quaternions</a></td>
+<td id="algebraNav"><a href="../../octonion/index.htm" title="octonion" target="_top">octonion</a></td>
+<td id="algebraNav"><a href="../../other/index.htm" title="other algebras related to complex numbers" target="_top">other</a></td>
+<td id="algebraNav"><a href="../../hypercomplex/index.htm" title="generating hypercomplex algebras" target="_top">hypercomplex</a></td>
+<td id="algebraNave">&nbsp;</td>
+<td id="algebraNave">&nbsp;</td>
+</tr>
+</table><pre id=nav><img id="nav" src="../../../../../b/banner37.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="algebraNav"><a href="../index.htm" title="index" target="_top"><br /><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="algebraNav"><a href="../transforms/index.htm" title="transforms" target="_top"><br />transforms</a></td>
+<td id="algebraNav"><a href="../arithmetic/index.htm" title="quaternion arithmetic" target="_top"><br />arithmetic</a></td>
+<td id="algebraNav"><a href="../functions/index.htm" title="functions" target="_top"><br />functions</a></td>
+<td id="algebraNav"><a href="../geometric/index.htm" title="geometric properties" target="_top"><br />geometric</a></td>
+<td id="algebraNav"><a href="../slerp/index.htm" title="SLERP" target="_top"><br />SLERP</a></td>
+<td id="algebraNavx"><a href="../code/index.htm" title="code" target="_top"><br />code</a></td>
+<td id="algebraNav"><a href="../notations/index.htm" title="alternative notations" target="_top">alternative notations</a></td>
+</tr>
+</table><!-- InstanceEndEditable -->
+</nav>
+<h1><!-- InstanceBeginEditable name="title" -->Maths - Quaternion Code<!-- InstanceEndEditable --></h1>
+<div id="topContent">
+<!-- InstanceBeginEditable name="contents" -->
+<div id="main"> 
+<h2>individual methods</h2>
+<ul>
+  <li><a href="#conjugate">conjugate</a></li>
+  <li><a href="#normalise">normalise</a></li>
+  <li><a href="#scale">scale</a></li>
+  <li><a href="#mul">mul</a></li>
+  <li><a href="#add">add</a></li>
+</ul>
+<h2>complete sfrotation class</h2>
+<p>This class can represent a 3D rotation. The class has 4 double numbers which 
+  represent the rotation as either quaternion, axis-angle or euler number depending 
+  on the cde int/enum<br />
+  <br />
+  The class has methods to combine with other rotations. Also many other methods, 
+including the ability to load and save to from VRML and x3d </p>
+<p>There are 3 versions available depending on language:</p>
+<ul>
+  <li><a href="sfrotation_java.htm">sfrotation Java</a></li>
+  <li><a href="sfrotation_csharp.htm">sfrotation C#</a></li>
+  <li><a href="sfrotation_cpp.htm">sfrotation C++</a></li>
+</ul>
+<p>See also the following related classes</p>
+<ul>
+  <li><a href="../../../vectors/code/sfvec2f.htm">sfvec2f</a></li>
+  <li><a href="../../../vectors/code/index.htm">sfvec3f</a></li>
+  <li>sfrotation</li>
+  <li><a href="../../../matrix/resources/code/index.htm">sftranslation</a></li>
+  <li><a href="../../../clifford/algebra/code/index.htm">sfmulti3d</a></li>
+</ul>
+<p>The full source code is available on Sourceforge here:</p>
+<ul>
+  <li><a href="http://sourceforge.net/project/showfiles.php?group_id=39341&amp;release_id=80843">Full 
+    source code for program</a></li>
+</ul>
+<h2>Conjugate</h2>
+<pre>public final void conjugate<a name="conjugate" id="conjugate"></a>(Quat4d q1) {<br />    x = -q1.x;<br />    y = -q1.y;<br />    z = -q1.z;<br />    w = q1.w;<br />  }<br /></pre>
+<h2> Normalising Quaternions</h2>
+<pre><a name="normalise" id="normalise"></a>
+public final void normalise() {<br />    double n = Math.sqrt(x*x + y*y + z*z + w*w);<br />    x /= n;<br />    y /= n;<br />    z /= n;<br />    w /= n;<br />}<br /></pre>
+<h2>Quaternion Scalar Multiplication</h2>
+<pre>
+<br /><a name="scale" id="scale"></a>public final void scale(double s){<br />    x *= s;<br />    y *= s;<br />    z *= s;<br />    w *= s;<br />}<br />  </pre>
+</div>
+<h2>Quaternion Multiplication</h2>
+<pre><a name="mul" id="mul"></a>public final void mul(Quat4d q1,Quat4d q2) {<br />    x =  q1.x * q2.w + q1.y * q2.z - q1.z * q2.y + q1.w * q2.x;<br />    y = -q1.x * q2.z + q1.y * q2.w + q1.z * q2.x + q1.w * q2.y;<br />    z =  q1.x * q2.y - q1.y * q2.x + q1.z * q2.w + q1.w * q2.z;<br />    w = -q1.x * q2.x - q1.y * q2.y - q1.z * q2.z + q1.w * q2.w;<br />}
+</pre>
+<a href="../geometric/orthogonal/index.htm">Information about the equivalence of quaternion 
+multiplication and orthogonal matrix multiplication.</a> 
+<h2>Quaternion Add </h2>
+<pre><a name="add" id="add"></a>public final void add(Quat4d q1,Quat4d q2) {<br />    x = q1.x + q2.x;<br />    y = q1.y + q2.y;<br />    z = q1.z + q2.z;<br />    w = q1.w + q2.w;<br />}</pre>
+<!-- InstanceEndEditable -->
+<!-- InstanceBeginEditable name="sidebar" -->
+  <div id="sidebar">
+<h3><a href="https://www.euclideanspace.com/" alt="home" target="_top">EuclideanSpace</a></h3>
+  <p><a href="https://www.euclideanspace.com/" target="_top" class="style2" alt="home">home</a></p><!-- #BeginLibraryItem "/Library/bobProblemSolving.lbi" -->
+	<h2 class="bobThinkHeader">Problem Solving</h2>
+<aside>
+	<div class="sidebarBlock"> 
+	  <p>If a problem is difficult, don't panic, try these ideas: </p>
+	  <ul>
+        <li>Find a similar problem. Can you apply to your own problem?</li>
+	    <li>Simplify the issue by removing some variables or dimensions.</li>
+	    <li>When one approach fails, try the opposite.</li>
+	    <li>Dream: fantasies about a situation such as assuming that all restrictions have been removed.</li>
+	    <li>Establish sub-goals: break the problem into a number of smaller ones.</li>
+	    <li>List the assumptions you have made about solving the problem and challenge them.</li>
+	    <li>Try working through the situation from the way things are to the way you want them to be.</li>
+	    <li>Choose other words to describe the problem. An alternative definition can yield new possibilities.</li>
+      </ul>
+	  <p>There are more ideas on <a href="../../../../../thinking/problemSolving/index.htm">This page</a>.</p>
+	</div>
+</aside><!-- #EndLibraryItem --><p><a href="../../../../discrete/groups/lie/spinor/index.htm"><img src="../../../../discrete/groups/lie/spinor/logo150.jpg" width="216" height="150" border="0" /></a></p>
+</div>
+<!-- InstanceEndEditable -->
+</div>
+
+<hr />
+<table width="100%" border="0">
+  <tr bgcolor="#FFCC00"> 
+    <td colspan="2"> 
+      <div align="center"><b>metadata block</b></div>    </td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td colspan="2"></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>see also:</b></td>
+    <td> <!-- InstanceBeginEditable name="also" --> 
+      <ul>
+        <li><a href="../../../../../physics/kinematics/joints/index.htm">Kinematics</a></li>
+        <li><a href="../../../../../physics/dynamics/index.htm">Dynamics</a></li>
+      </ul>
+      <p>&nbsp;</p>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>Correspondence about this page</b></td>
+    <td><!-- InstanceBeginEditable name="corr" -->
+      <ul>
+        <li><a href="blue.htm">blue</a></li>
+      </ul>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td> 
+      <p><b>Book Shop - <!-- InstanceBeginEditable name="fread" --><a href="books.htm" target="_top">Further reading</a><!-- InstanceEndEditable -->.</b></p>
+      <p>Where I can, I have put links to Amazon for books that are relevant to 
+        the subject, click on the appropriate country flag to get more details 
+        of the book or to buy it from them.</p>    </td>
+    <td><!-- InstanceBeginEditable name="books" --> 
+      <p>&nbsp;</p>
+      <!-- #BeginLibraryItem "/Library/quaternionsandrotationsequences.lbi" --> 
+<p><a href="https://www.amazon.com/exec/obidos/ASIN/0691058725/martinb-20" target="_top"><img src="../../../../../Library/0691058725.02.TZZZZZZZ.jpg" border="0" alt="cover" hspace="3" vspace="3" width="69" height="90" /></a> 
+  <a href="https://www.amazon.com/exec/obidos/ASIN/0691058725/martinb-20" target="_top"><img src="../../../../../Library/us50.gif" alt="us" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.co.uk/exec/obidos/ASIN/0691058725/martinb-21" target="_top"><img src="../../../../../Library/amazon-uk-flag-small.gif" alt="uk" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.de/exec/obidos/ASIN/0691058725/martinb0b-21" target="_top"><img src="../../../../../Library/amazon-de-flag-small.gif" alt="de" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.co.jp/exec/obidos/ASIN/0691058725/martinb-22" target="_top"><img src="../../../../../Library/amazon-jp-flag-small.gif" alt="jp" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.fr/exec/obidos/ASIN/0691058725/martinb06-21" target="_top"><img src="../../../../../Library/amazon-fr-flag-small.gif" alt="fr" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.ca/exec/obidos/ASIN/0691058725/martinb0e-20"><img src="../../../../../Library/ca-flag.gif" alt="ca" width="30" height="19" border="0" /></a> 
+  Quaternions and Rotation Sequences. </p>
+
+<!-- #EndLibraryItem --><!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td> 
+      <p><span class="style1"><a href="../../../../standards/notation/index.htm">Terminology</a> and <a href="../../../../standards/notation/index.htm">Notation</a></span></p>
+      <p>Specific to this page here:</p>    </td>
+    <td> <!-- InstanceBeginEditable name="terminolgy" --> 
+      <p>&nbsp;</p>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+</table>
+<p>This site may have errors. Don't use for critical systems.</p>
+<p>Copyright (c) 1998-2026 Martin John Baker - All rights reserved - <a href="../../../../../site/privacy/index.htm">privacy policy</a>.</p>
+</body>
+<!-- InstanceEnd --></html>

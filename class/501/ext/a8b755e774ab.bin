@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<!-- comment -->
+<html lang="en" xml:lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<!-- node ideone-www2 -->
+		<title>NoEbVM - Online C++ Compiler & Debugging Tool - Ideone.com</title>
+		<meta name="description" content="Compile various programming languages online. Add input stream, save output, add notes and tags." />	
+		<meta name="keywords" content="online compiler, online ide, learn programming online, programming online, run code online, snippet, snippets, pastebin, online debugging tool, online interpreter, run your code online, run code, execute code, C++, Java, Python" />
+	<meta property="og:site_name" content="Ideone.com"/>
+	<meta property="og:image" content="http://profile.ak.fbcdn.net/hprofile-ak-prn1/50232_245768360841_3377786_q.jpg"/>
+	<meta property="og:description" content="Ideone is something more than a pastebin; it's an online compiler and debugging tool which allows to compile and run code online in more than 40 programming languages."/>
+	<meta property="og:title" content="Ideone.com"/>
+	<link rel="shortcut icon" type="image/png" href="//d2c5ubcnqbm27w.cloudfront.net/gfx2/img/favicon.png" />
+							<link href="//d2c5ubcnqbm27w.cloudfront.net/gfx2/libs/bootstrap/css/bootstrap-with-responsive-1200-only.min.css" rel="stylesheet" media="all"/>
+				
+		 
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<!-- , initial-scale=0.25 -->
+		
+		
+		
+	<link rel="preconnect" href="https://www.google-analytics.com">
+	<link rel="preconnect" href="https://srv.carbonads.net">
+	<link rel="preconnect" href="https://srv.buysellads.com">
+	<link rel="preconnect" href="https://vc.hotjar.io">
+	<link rel="preconnect" href="https://vars.hotjar.com">
+	
+	
+	<style>
+	[class^="icon-"], [class*=" icon-"] {
+		display: inline;
+		width: auto;
+		height: auto;
+		/*line-height: normal;*/
+		vertical-align: baseline;
+		background-image: none;
+		background-position: 0% 0%;
+		background-repeat: repeat;
+		margin-top: 0;
+	}
+	a [class^="icon-"], a [class*=" icon-"] {
+		display: inline;
+	}
+	</style>
+	
+	
+	<link href="//d2c5ubcnqbm27w.cloudfront.net/gfx2/libs/fontello-8f7d2dfe/css/fontello.css?3" rel="stylesheet"/>
+	<!--[if IE 7]>
+		<link rel="stylesheet" href="//d2c5ubcnqbm27w.cloudfront.net/gfx2/libs/fontello-8f7d2dfe/css/fontello-ie7.min.css?3">
+	<![endif]-->
+	
+	
+	<link href="//d2c5ubcnqbm27w.cloudfront.net/themes/smoothness/jquery-ui-1.10.1.custom.min.css" type="text/css" rel="stylesheet"/> <!-- jak sie wrzuci do bundle to nie dziala -->
+	<!-- <link href="/gfx2/css/jquery-ui-bootstrap/jquery-ui-1.10.0.custom.css" type="text/css" rel="stylesheet" /> --> <!-- mozna ew wlaczyc zamiast tego powyzej -->
+		
+	<!-- 2013-02-07 by wiele: na czas develu wyrzucam to z bundle zeby moc latwiej debugowac w firebugu -->
+				<link href="//d2c5ubcnqbm27w.cloudfront.net/gfx2/css/ideone-bundle.css?3" rel="stylesheet"/>
+	<!-- end of rzeczy przeniesione tymczasowo z bundle -->
+	
+		
+		
+	<script type="text/javascript">
+(function (window) {
+	var pending = [];
+	var seen = {};
+	var bot = (window.navigator.userAgent || '').match(/baiduspider|googlebot|bingbot|yandexbot|duckduckbot|applebot|petalbot|bytespider|(?:[a-z0-9_-]*crawler)|(?:[a-z0-9_-]*spider)/i);
+
+	window.ideoneFlushScriptErrors = function () {
+		if (!window.Sentry || typeof window.Sentry.captureEvent !== 'function') {
+			return;
+		}
+		while (pending.length) {
+			window.Sentry.captureEvent(pending.shift());
+		}
+	};
+
+	window.addEventListener('error', function (event) {
+		var script = event.target;
+		if (!script || script.tagName !== 'SCRIPT') {
+			return;
+		}
+		var name = script.getAttribute('data-ideone-script');
+		if (!name || seen[name]) {
+			return;
+		}
+		seen[name] = true;
+		pending.push({
+			message: 'Failed to load Ideone script: ' + name,
+			level: 'error',
+			fingerprint: ['ideone-script-load-failed', name],
+			tags: {script_name: name, resource_type: 'script'},
+			extra: {script_url: script.src}
+		});
+		window.ideoneFlushScriptErrors();
+	}, true);
+
+	// User-Agent classification is a hint, not verified bot identity. Keep all events.
+	window.ideoneConfigureSentry = function () {
+		if (window.Sentry && typeof window.Sentry.configureScope === 'function') {
+			window.Sentry.configureScope(function (scope) {
+				scope.setTag('is_bot', bot ? 'true' : 'false');
+				if (bot) {
+					scope.setTag('bot_name', bot[0].toLowerCase());
+				}
+			});
+		}
+		window.ideoneFlushScriptErrors();
+	};
+})(window);
+</script>
+<script src="https://sentry2.sphere-research.com/js-sdk-loader/521256c075c8543be62ed54469fffe42.min.js" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// The loader queues configureScope/captureEvent until the full SDK is ready.
+window.ideoneConfigureSentry();
+</script>
+
+	<script type="text/javascript">
+			var cookie_name = 'settings';
+		var cookie_time = 15552000;
+		var is_mobile = 0;
+		
+						var ace_options = {
+				theme: '',
+				keyboard_handler: '',
+				font_size: '12px',
+				tab_size: 4,
+				print_margin: true,
+				print_margin_column: '80',
+				highligth_gutter_line: true,
+				highlight_selected_word: true,
+				highlight_active_line: true,
+				show_fold_widgets: true,
+				use_wrap_mode: false,
+				show_gutter: true,
+				show_invisibles: false		};
+			</script>
+	
+	<!-- 2013-02-07 by wiele: na czas develu wyrzucam to z bundle zeby moc latwiej debugowac w firebugu -->
+		
+					<script type="text/javascript" src="/gfx2/js/ideone-libs-bundle.js?2" crossorigin="anonymous" data-ideone-script="libs"></script>
+	<script type="text/javascript" src="/gfx2/libs/ace-2017-06/ace.js?1" crossorigin="anonymous" data-ideone-script="ace" data-ace-base="/gfx2/libs/ace-2017-06"></script>
+	<script type="text/javascript" src="/gfx2/js/ideone-common.js?13" crossorigin="anonymous" data-ideone-script="common"></script>
+	<!-- end of rzeczy przeniesione tymczasowo z bundle -->
+
+	
+	
+	<script type="text/javascript">
+	(function(){
+		var bsa_optimize=document.createElement('script');
+		bsa_optimize.type='text/javascript';
+		bsa_optimize.async=true;
+		bsa_optimize.src='https://cdn4.buysellads.net/pub/ideone.js?'+(new Date()-new Date()%600000);
+		(document.getElementsByTagName('head')[0]||document.getElementsByTagName('body')[0]).appendChild(bsa_optimize);
+	})();
+	</script>
+	
+</head>
+
+<body class="  not-responsive">
+	<div id="_container">
+<noscript><div id="js_required" class="alert alert-error" style="margin-bottom: 0px">Ideone.com requires JavaScript to work.</div></noscript>
+<div class="navbar " id="primary-navigation">
+	<div class="navbar-inner">
+		<div class="container">
+			<a class="btn btn-navbar collapsed" data-toggle="collapse" data-target=".nav-collapse">
+				<span class="icon-bar"></span> 
+				<span class="icon-bar"></span> 
+				<span class="icon-bar"></span> 
+			</a>
+						<a href="/" class="brand scroll-page"><span></span></a>
+						<div class="nav-collapse collapse " style="height: 0px;">
+				
+				<ul class="nav pull-right">
+										<li class=""><a href="/"  class="scroll-page"><i class="icon-home"></i> new code</a></li>
+										<li class=""><a href="/samples"  class="scroll-page"><i class="icon-lightbulb"></i> samples</a></li>
+					<li class=""><a href="/recent"  class="scroll-page"><i class="icon-cloud"></i> recent codes</a></li>
+															<li class="dropdown">
+						<a href="#"  class="dropdown-toggle btn-singin-wnd-open" data-toggle="dropdown"><i class="icon-signin"></i> sign in</a>
+						<ul class="dropdown-menu dropdown-form" id="signin-dropdown">
+                        <li class="dropdown-caret right">
+                          <span class="caret-outer"></span>
+                          <span class="caret-inner"></span>
+                        </li>
+                        <li>
+                          <div class="modal-body">
+					    	<form action="//ideone.com/account/login" method="post">
+												    		<div style="margin-bottom: 20px;">
+									New user? <a class="normal-link"  href="/account/register">Sign up</a>
+								</div>
+																
+								<div class="control-group">
+									<div class="controls">
+										<div class="input-prepend" style="margin-bottom: 0px">
+											<span class="add-on rel-tooltip" title="Username or e-mail"><i class="icon-user"></i></span>
+											<input type="text" class="span2" id="username" name="username" value="" placeholder="Username or e-mail" />
+										</div>
+									</div>
+								</div>
+					    		
+					    		<div class="control-group" style="margin-bottom: 0px">
+					    			<div class="controls">
+					    				<div class="input-prepend">
+					    					<span class="add-on rel-tooltip" title="Password"><i class="icon-key"></i></span>
+					    					<input type="password" class="span2" id="password" name="password" value="" placeholder="Password" />			
+					    				</div>
+					    			</div>
+					    		</div>
+					
+								<input type="hidden" name="remember" value="yes"/>
+								<input type="hidden" name="next" value="L05vRWJWTQ=="/>
+								
+								<div class="control-group">
+									<div class="controls">
+										<button type="submit" class="btn"><i class="icon-signin"></i> Sign in</button>
+									</div>
+								</div>
+								
+								<div>
+									<a class="normal-link" href="/account/forgot">Can&#039;t sign in?</a>
+								</div>
+								
+																<hr class="clear" style="margin: 0px; margin-bottom: 10px"/>
+								<a class="btn facebook-login-button" href="https://www.facebook.com/dialog/oauth?client_id=347515280067&redirect_uri=https://ideone.com/account/registerfb/&scope=email,user_location,user_hometown">Log in with Facebook</a>
+															</form>
+					  </div>
+                	</li>
+                      </ul>
+					</li>
+															
+					<li class=" dropdown-hover">
+					
+					</li>
+					
+									</ul>
+			</div>
+			<!-- /.nav-collapse --> 
+		</div>
+		<!-- /.container --> 
+	</div>
+	<!-- /.navbar-inner --> 
+</div>
+
+<div class="container" style="padding: 0; margin-top: 0; margin-bottom: 0;">
+</div>
+
+<script type="text/javascript" src="/gfx2/js/ideone-view.js?9" crossorigin="anonymous" data-ideone-script="view"></script>
+
+<div class="container page-view">
+	<div class="row">
+		<div class="span8">
+			
+		</div>
+	</div>
+	<div class="row">
+	
+		<!-- left column -->
+		<div class="span8">
+		
+					
+			<!-- ad -->
+						
+<!-- Ideone_S2S_Leaderboard_ROS_ATF -->
+<div id="bsa-zone_1620919776507-0_123456"></div>
+
+												
+			<!-- ********************** -->
+			<!-- source code + commands -->
+			<div id="code" class="view_box">
+	
+				<!-- source commands -->
+								<legend class="submenu1">
+					
+										<span class="inline_info">
+						<a href="/fork/NoEbVM" title="This code was forked 38 times" class="rel-tooltip">
+							<i class="icon-fork"></i> fork<span style="font-size: 90%; position: relative; top: -1px; margin-left: 2px">(38)</span>						</a>
+					</span>
+					<span class="inline_info"><a href="/plain/NoEbVM"><i class="icon-download"></i> download</a></span>
+					
+					
+															
+					<span class="inline_info pull-right" id="view_set_visibility_loader_1" style="display: none;">
+						<img src="//d2c5ubcnqbm27w.cloudfront.net/gfx/loader.gif" style="width: 14px; height: 14px;" alt="loading..."/>
+					</span>
+					
+											<div class="pull-right">
+							<input type="hidden" value="#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+
+using namespace std;
+
+struct CubicPoly
+{
+	float c0, c1, c2, c3;
+	
+	float eval(float t)
+	{
+		float t2 = t*t;
+		float t3 = t2 * t;
+		return c0 + c1*t + c2*t2 + c3*t3;
+	}
+};
+
+/*
+ * Compute coefficients for a cubic polynomial
+ *   p(s) = c0 + c1*s + c2*s^2 + c3*s^3
+ * such that
+ *   p(0) = x0, p(1) = x1
+ *  and
+ *   p&#039;(0) = t0, p&#039;(1) = t1.
+ */
+void InitCubicPoly(float x0, float x1, float t0, float t1, CubicPoly &amp;p)
+{
+    p.c0 = x0;
+    p.c1 = t0;
+    p.c2 = -3*x0 + 3*x1 - 2*t0 - t1;
+    p.c3 = 2*x0 - 2*x1 + t0 + t1;
+}
+
+// standard Catmull-Rom spline: interpolate between x1 and x2 with previous/following points x1/x4
+// (we don&#039;t need this here, but it&#039;s for illustration)
+void InitCatmullRom(float x0, float x1, float x2, float x3, CubicPoly &amp;p)
+{
+	// Catmull-Rom with tension 0.5
+    InitCubicPoly(x1, x2, 0.5f*(x2-x0), 0.5f*(x3-x1), p);
+}
+
+// compute coefficients for a nonuniform Catmull-Rom spline
+void InitNonuniformCatmullRom(float x0, float x1, float x2, float x3, float dt0, float dt1, float dt2, CubicPoly &amp;p)
+{
+    // compute tangents when parameterized in [t1,t2]
+    float t1 = (x1 - x0) / dt0 - (x2 - x0) / (dt0 + dt1) + (x2 - x1) / dt1;
+    float t2 = (x2 - x1) / dt1 - (x3 - x1) / (dt1 + dt2) + (x3 - x2) / dt2;
+
+    // rescale tangents for parametrization in [0,1]
+    t1 *= dt1;
+    t2 *= dt1;
+
+    InitCubicPoly(x1, x2, t1, t2, p);
+}
+
+struct Vec2D
+{
+	Vec2D(float _x, float _y) : x(_x), y(_y) {}
+	float x, y;
+};
+
+float VecDistSquared(const Vec2D&amp; p, const Vec2D&amp; q)
+{
+	float dx = q.x - p.x;
+	float dy = q.y - p.y;
+	return dx*dx + dy*dy;
+}
+
+void InitCentripetalCR(const Vec2D&amp; p0, const Vec2D&amp; p1, const Vec2D&amp; p2, const Vec2D&amp; p3,
+	CubicPoly &amp;px, CubicPoly &amp;py)
+{
+    float dt0 = powf(VecDistSquared(p0, p1), 0.25f);
+    float dt1 = powf(VecDistSquared(p1, p2), 0.25f);
+    float dt2 = powf(VecDistSquared(p2, p3), 0.25f);
+
+	// safety check for repeated points
+    if (dt1 &lt; 1e-4f)    dt1 = 1.0f;
+    if (dt0 &lt; 1e-4f)    dt0 = dt1;
+    if (dt2 &lt; 1e-4f)    dt2 = dt1;
+
+	InitNonuniformCatmullRom(p0.x, p1.x, p2.x, p3.x, dt0, dt1, dt2, px);
+	InitNonuniformCatmullRom(p0.y, p1.y, p2.y, p3.y, dt0, dt1, dt2, py);
+}
+
+
+int main()
+{
+	Vec2D p0(0,0), p1(1,1), p2(1.1,1), p3(2,0);
+	CubicPoly px, py;
+	InitCentripetalCR(p0, p1, p2, p3, px, py);
+	for (int i = 0; i &lt;= 10; ++i)
+		cout &lt;&lt; px.eval(0.1f*i) &lt;&lt; &quot; &quot; &lt;&lt; py.eval(0.1f*i) &lt;&lt; endl;
+}" class="code-to-copy" />
+							<span class="inline_info"><a id="view_copy" class="clipboard-copy-hidden-input" data-copy-from=".code-to-copy" style="cursor: pointer;"><i class="icon-docs"></i> copy</a></span>
+						</div>
+									</legend>
+				<legend class="submenu2 hidden">
+									</legend>
+				
+				<!-- source code -->
+				<pre class="source" id="source" style="margin-bottom: 0px"><style type='text/css'><!--/**
+ * GeSHi (C) 2004 - 2007 Nigel McNie, 2007 - 2008 Benny Baumann
+ * (http://qbnz.com/highlighter/ and http://geshi.org/)
+ */
+.cpp  {font-family:monospace;color: #000066;}
+.cpp a:link {color: #000060;}
+.cpp a:hover {background-color: #f0f000;}
+.cpp .head {font-family: Verdana, Arial, sans-serif; color: #808080; font-size: 70%; font-weight: bold;  padding: 2px;}
+.cpp .imp {font-weight: bold; color: red;}
+.cpp .kw1 {color: #0000ff;}
+.cpp .kw2 {color: #0000ff;}
+.cpp .kw3 {color: #0000dd;}
+.cpp .kw4 {color: #0000ff;}
+.cpp .co1 {color: #666666;}
+.cpp .co2 {color: #339900;}
+.cpp .coMULTI {color: #ff0000; font-style: italic;}
+.cpp .es0 {color: #000099; font-weight: bold;}
+.cpp .es1 {color: #000099; font-weight: bold;}
+.cpp .es2 {color: #660099; font-weight: bold;}
+.cpp .es3 {color: #660099; font-weight: bold;}
+.cpp .es4 {color: #660099; font-weight: bold;}
+.cpp .es5 {color: #006699; font-weight: bold;}
+.cpp .br0 {color: #008000;}
+.cpp .sy0 {color: #008000;}
+.cpp .sy1 {color: #000080;}
+.cpp .sy2 {color: #000040;}
+.cpp .sy3 {color: #000040;}
+.cpp .sy4 {color: #008080;}
+.cpp .st0 {color: #FF0000;}
+.cpp .nu0 {color: #0000dd;}
+.cpp .nu6 {color: #208080;}
+.cpp .nu8 {color: #208080;}
+.cpp .nu12 {color: #208080;}
+.cpp .nu16 {color:#800080;}
+.cpp .nu17 {color:#800080;}
+.cpp .nu18 {color:#800080;}
+.cpp .nu19 {color:#800080;}
+.cpp .me1 {color: #007788;}
+.cpp .me2 {color: #007788;}
+.cpp span.xtra { display:block; }
+.ln, .ln{ vertical-align: top; }
+.coMULTI, .cpp span{ line-height:13px !important;}
+--></style><pre class="cpp"><ol><li class="li1"><div class="de1"><span class="co2">#include &lt;iostream&gt;</span></div></li><li class="li1"><div class="de1"><span class="co2">#include &lt;cmath&gt;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="kw2">using</span> <span class="kw2">namespace</span> std<span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="kw4">struct</span> CubicPoly</div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">	<span class="kw4">float</span> c0, c1, c2, c3<span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1">	<span class="kw4">float</span> eval<span class="br0">&#40;</span><span class="kw4">float</span> t<span class="br0">&#41;</span></div></li><li class="li1"><div class="de1">	<span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">		<span class="kw4">float</span> t2 <span class="sy1">=</span> t<span class="sy2">*</span>t<span class="sy4">;</span></div></li><li class="li1"><div class="de1">		<span class="kw4">float</span> t3 <span class="sy1">=</span> t2 <span class="sy2">*</span> t<span class="sy4">;</span></div></li><li class="li1"><div class="de1">		<span class="kw1">return</span> c0 <span class="sy2">+</span> c1<span class="sy2">*</span>t <span class="sy2">+</span> c2<span class="sy2">*</span>t2 <span class="sy2">+</span> c3<span class="sy2">*</span>t3<span class="sy4">;</span></div></li><li class="li1"><div class="de1">	<span class="br0">&#125;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="coMULTI">/*</span></div></li><li class="li1"><div class="de1"><span class="coMULTI">&nbsp;* Compute coefficients for a cubic polynomial</span></div></li><li class="li1"><div class="de1"><span class="coMULTI">&nbsp;*   p(s) = c0 + c1*s + c2*s^2 + c3*s^3</span></div></li><li class="li1"><div class="de1"><span class="coMULTI">&nbsp;* such that</span></div></li><li class="li1"><div class="de1"><span class="coMULTI">&nbsp;*   p(0) = x0, p(1) = x1</span></div></li><li class="li1"><div class="de1"><span class="coMULTI">&nbsp;*  and</span></div></li><li class="li1"><div class="de1"><span class="coMULTI">&nbsp;*   p'(0) = t0, p'(1) = t1.</span></div></li><li class="li1"><div class="de1"><span class="coMULTI">&nbsp;*/</span></div></li><li class="li1"><div class="de1"><span class="kw4">void</span> InitCubicPoly<span class="br0">&#40;</span><span class="kw4">float</span> x0, <span class="kw4">float</span> x1, <span class="kw4">float</span> t0, <span class="kw4">float</span> t1, CubicPoly <span class="sy3">&amp;</span>p<span class="br0">&#41;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">    p.<span class="me1">c0</span> <span class="sy1">=</span> x0<span class="sy4">;</span></div></li><li class="li1"><div class="de1">    p.<span class="me1">c1</span> <span class="sy1">=</span> t0<span class="sy4">;</span></div></li><li class="li1"><div class="de1">    p.<span class="me1">c2</span> <span class="sy1">=</span> <span class="sy2">-</span><span class="nu0">3</span><span class="sy2">*</span>x0 <span class="sy2">+</span> <span class="nu0">3</span><span class="sy2">*</span>x1 <span class="sy2">-</span> <span class="nu0">2</span><span class="sy2">*</span>t0 <span class="sy2">-</span> t1<span class="sy4">;</span></div></li><li class="li1"><div class="de1">    p.<span class="me1">c3</span> <span class="sy1">=</span> <span class="nu0">2</span><span class="sy2">*</span>x0 <span class="sy2">-</span> <span class="nu0">2</span><span class="sy2">*</span>x1 <span class="sy2">+</span> t0 <span class="sy2">+</span> t1<span class="sy4">;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="co1">// standard Catmull-Rom spline: interpolate between x1 and x2 with previous/following points x1/x4</span></div></li><li class="li1"><div class="de1"><span class="co1">// (we don't need this here, but it's for illustration)</span></div></li><li class="li1"><div class="de1"><span class="kw4">void</span> InitCatmullRom<span class="br0">&#40;</span><span class="kw4">float</span> x0, <span class="kw4">float</span> x1, <span class="kw4">float</span> x2, <span class="kw4">float</span> x3, CubicPoly <span class="sy3">&amp;</span>p<span class="br0">&#41;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">	<span class="co1">// Catmull-Rom with tension 0.5</span></div></li><li class="li1"><div class="de1">    InitCubicPoly<span class="br0">&#40;</span>x1, x2, <span class="nu17">0.5f</span><span class="sy2">*</span><span class="br0">&#40;</span>x2<span class="sy2">-</span>x0<span class="br0">&#41;</span>, <span class="nu17">0.5f</span><span class="sy2">*</span><span class="br0">&#40;</span>x3<span class="sy2">-</span>x1<span class="br0">&#41;</span>, p<span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="co1">// compute coefficients for a nonuniform Catmull-Rom spline</span></div></li><li class="li1"><div class="de1"><span class="kw4">void</span> InitNonuniformCatmullRom<span class="br0">&#40;</span><span class="kw4">float</span> x0, <span class="kw4">float</span> x1, <span class="kw4">float</span> x2, <span class="kw4">float</span> x3, <span class="kw4">float</span> dt0, <span class="kw4">float</span> dt1, <span class="kw4">float</span> dt2, CubicPoly <span class="sy3">&amp;</span>p<span class="br0">&#41;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">    <span class="co1">// compute tangents when parameterized in [t1,t2]</span></div></li><li class="li1"><div class="de1">    <span class="kw4">float</span> t1 <span class="sy1">=</span> <span class="br0">&#40;</span>x1 <span class="sy2">-</span> x0<span class="br0">&#41;</span> <span class="sy2">/</span> dt0 <span class="sy2">-</span> <span class="br0">&#40;</span>x2 <span class="sy2">-</span> x0<span class="br0">&#41;</span> <span class="sy2">/</span> <span class="br0">&#40;</span>dt0 <span class="sy2">+</span> dt1<span class="br0">&#41;</span> <span class="sy2">+</span> <span class="br0">&#40;</span>x2 <span class="sy2">-</span> x1<span class="br0">&#41;</span> <span class="sy2">/</span> dt1<span class="sy4">;</span></div></li><li class="li1"><div class="de1">    <span class="kw4">float</span> t2 <span class="sy1">=</span> <span class="br0">&#40;</span>x2 <span class="sy2">-</span> x1<span class="br0">&#41;</span> <span class="sy2">/</span> dt1 <span class="sy2">-</span> <span class="br0">&#40;</span>x3 <span class="sy2">-</span> x1<span class="br0">&#41;</span> <span class="sy2">/</span> <span class="br0">&#40;</span>dt1 <span class="sy2">+</span> dt2<span class="br0">&#41;</span> <span class="sy2">+</span> <span class="br0">&#40;</span>x3 <span class="sy2">-</span> x2<span class="br0">&#41;</span> <span class="sy2">/</span> dt2<span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1">    <span class="co1">// rescale tangents for parametrization in [0,1]</span></div></li><li class="li1"><div class="de1">    t1 <span class="sy2">*</span><span class="sy1">=</span> dt1<span class="sy4">;</span></div></li><li class="li1"><div class="de1">    t2 <span class="sy2">*</span><span class="sy1">=</span> dt1<span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1">    InitCubicPoly<span class="br0">&#40;</span>x1, x2, t1, t2, p<span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="kw4">struct</span> Vec2D</div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">	Vec2D<span class="br0">&#40;</span><span class="kw4">float</span> _x, <span class="kw4">float</span> _y<span class="br0">&#41;</span> <span class="sy4">:</span> x<span class="br0">&#40;</span>_x<span class="br0">&#41;</span>, y<span class="br0">&#40;</span>_y<span class="br0">&#41;</span> <span class="br0">&#123;</span><span class="br0">&#125;</span></div></li><li class="li1"><div class="de1">	<span class="kw4">float</span> x, y<span class="sy4">;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="kw4">float</span> VecDistSquared<span class="br0">&#40;</span><span class="kw4">const</span> Vec2D<span class="sy3">&amp;</span> p, <span class="kw4">const</span> Vec2D<span class="sy3">&amp;</span> q<span class="br0">&#41;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">	<span class="kw4">float</span> dx <span class="sy1">=</span> q.<span class="me1">x</span> <span class="sy2">-</span> p.<span class="me1">x</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">	<span class="kw4">float</span> dy <span class="sy1">=</span> q.<span class="me1">y</span> <span class="sy2">-</span> p.<span class="me1">y</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">	<span class="kw1">return</span> dx<span class="sy2">*</span>dx <span class="sy2">+</span> dy<span class="sy2">*</span>dy<span class="sy4">;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="kw4">void</span> InitCentripetalCR<span class="br0">&#40;</span><span class="kw4">const</span> Vec2D<span class="sy3">&amp;</span> p0, <span class="kw4">const</span> Vec2D<span class="sy3">&amp;</span> p1, <span class="kw4">const</span> Vec2D<span class="sy3">&amp;</span> p2, <span class="kw4">const</span> Vec2D<span class="sy3">&amp;</span> p3,</div></li><li class="li1"><div class="de1">	CubicPoly <span class="sy3">&amp;</span>px, CubicPoly <span class="sy3">&amp;</span>py<span class="br0">&#41;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">    <span class="kw4">float</span> dt0 <span class="sy1">=</span> powf<span class="br0">&#40;</span>VecDistSquared<span class="br0">&#40;</span>p0, p1<span class="br0">&#41;</span>, <span class="nu17">0.25f</span><span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">    <span class="kw4">float</span> dt1 <span class="sy1">=</span> powf<span class="br0">&#40;</span>VecDistSquared<span class="br0">&#40;</span>p1, p2<span class="br0">&#41;</span>, <span class="nu17">0.25f</span><span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">    <span class="kw4">float</span> dt2 <span class="sy1">=</span> powf<span class="br0">&#40;</span>VecDistSquared<span class="br0">&#40;</span>p2, p3<span class="br0">&#41;</span>, <span class="nu17">0.25f</span><span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1">	<span class="co1">// safety check for repeated points</span></div></li><li class="li1"><div class="de1">    <span class="kw1">if</span> <span class="br0">&#40;</span>dt1 <span class="sy1">&lt;</span> 1e<span class="sy2">-</span>4f<span class="br0">&#41;</span>    dt1 <span class="sy1">=</span> <span class="nu17">1.0f</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">    <span class="kw1">if</span> <span class="br0">&#40;</span>dt0 <span class="sy1">&lt;</span> 1e<span class="sy2">-</span>4f<span class="br0">&#41;</span>    dt0 <span class="sy1">=</span> dt1<span class="sy4">;</span></div></li><li class="li1"><div class="de1">    <span class="kw1">if</span> <span class="br0">&#40;</span>dt2 <span class="sy1">&lt;</span> 1e<span class="sy2">-</span>4f<span class="br0">&#41;</span>    dt2 <span class="sy1">=</span> dt1<span class="sy4">;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1">	InitNonuniformCatmullRom<span class="br0">&#40;</span>p0.<span class="me1">x</span>, p1.<span class="me1">x</span>, p2.<span class="me1">x</span>, p3.<span class="me1">x</span>, dt0, dt1, dt2, px<span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">	InitNonuniformCatmullRom<span class="br0">&#40;</span>p0.<span class="me1">y</span>, p1.<span class="me1">y</span>, p2.<span class="me1">y</span>, p3.<span class="me1">y</span>, dt0, dt1, dt2, py<span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span></div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1">&nbsp;</div></li><li class="li1"><div class="de1"><span class="kw4">int</span> main<span class="br0">&#40;</span><span class="br0">&#41;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#123;</span></div></li><li class="li1"><div class="de1">	Vec2D p0<span class="br0">&#40;</span><span class="nu0">0</span>,<span class="nu0">0</span><span class="br0">&#41;</span>, p1<span class="br0">&#40;</span><span class="nu0">1</span>,<span class="nu0">1</span><span class="br0">&#41;</span>, p2<span class="br0">&#40;</span><span class="nu16">1.1</span>,<span class="nu0">1</span><span class="br0">&#41;</span>, p3<span class="br0">&#40;</span><span class="nu0">2</span>,<span class="nu0">0</span><span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">	CubicPoly px, py<span class="sy4">;</span></div></li><li class="li1"><div class="de1">	InitCentripetalCR<span class="br0">&#40;</span>p0, p1, p2, p3, px, py<span class="br0">&#41;</span><span class="sy4">;</span></div></li><li class="li1"><div class="de1">	<span class="kw1">for</span> <span class="br0">&#40;</span><span class="kw4">int</span> i <span class="sy1">=</span> <span class="nu0">0</span><span class="sy4">;</span> i <span class="sy1">&lt;=</span> <span class="nu0">10</span><span class="sy4">;</span> <span class="sy2">++</span>i<span class="br0">&#41;</span></div></li><li class="li1"><div class="de1">		<span class="kw3">cout</span> <span class="sy1">&lt;&lt;</span> px.<span class="me1">eval</span><span class="br0">&#40;</span><span class="nu17">0.1f</span><span class="sy2">*</span>i<span class="br0">&#41;</span> <span class="sy1">&lt;&lt;</span> <span class="st0">&quot; &quot;</span> <span class="sy1">&lt;&lt;</span> py.<span class="me1">eval</span><span class="br0">&#40;</span><span class="nu17">0.1f</span><span class="sy2">*</span>i<span class="br0">&#41;</span> <span class="sy1">&lt;&lt;</span> endl<span class="sy4">;</span></div></li><li class="li1"><div class="de1"><span class="br0">&#125;</span></div></li></ol></pre></pre>
+				<div id="source-text" class="hidden">I2luY2x1ZGUgPGlvc3RyZWFtPgojaW5jbHVkZSA8Y21hdGg+Cgp1c2luZyBuYW1lc3BhY2Ugc3RkOwoKc3RydWN0IEN1YmljUG9seQp7CglmbG9hdCBjMCwgYzEsIGMyLCBjMzsKCQoJZmxvYXQgZXZhbChmbG9hdCB0KQoJewoJCWZsb2F0IHQyID0gdCp0OwoJCWZsb2F0IHQzID0gdDIgKiB0OwoJCXJldHVybiBjMCArIGMxKnQgKyBjMip0MiArIGMzKnQzOwoJfQp9OwoKLyoKICogQ29tcHV0ZSBjb2VmZmljaWVudHMgZm9yIGEgY3ViaWMgcG9seW5vbWlhbAogKiAgIHAocykgPSBjMCArIGMxKnMgKyBjMipzXjIgKyBjMypzXjMKICogc3VjaCB0aGF0CiAqICAgcCgwKSA9IHgwLCBwKDEpID0geDEKICogIGFuZAogKiAgIHAnKDApID0gdDAsIHAnKDEpID0gdDEuCiAqLwp2b2lkIEluaXRDdWJpY1BvbHkoZmxvYXQgeDAsIGZsb2F0IHgxLCBmbG9hdCB0MCwgZmxvYXQgdDEsIEN1YmljUG9seSAmcCkKewogICAgcC5jMCA9IHgwOwogICAgcC5jMSA9IHQwOwogICAgcC5jMiA9IC0zKngwICsgMyp4MSAtIDIqdDAgLSB0MTsKICAgIHAuYzMgPSAyKngwIC0gMip4MSArIHQwICsgdDE7Cn0KCi8vIHN0YW5kYXJkIENhdG11bGwtUm9tIHNwbGluZTogaW50ZXJwb2xhdGUgYmV0d2VlbiB4MSBhbmQgeDIgd2l0aCBwcmV2aW91cy9mb2xsb3dpbmcgcG9pbnRzIHgxL3g0Ci8vICh3ZSBkb24ndCBuZWVkIHRoaXMgaGVyZSwgYnV0IGl0J3MgZm9yIGlsbHVzdHJhdGlvbikKdm9pZCBJbml0Q2F0bXVsbFJvbShmbG9hdCB4MCwgZmxvYXQgeDEsIGZsb2F0IHgyLCBmbG9hdCB4MywgQ3ViaWNQb2x5ICZwKQp7CgkvLyBDYXRtdWxsLVJvbSB3aXRoIHRlbnNpb24gMC41CiAgICBJbml0Q3ViaWNQb2x5KHgxLCB4MiwgMC41ZiooeDIteDApLCAwLjVmKih4My14MSksIHApOwp9CgovLyBjb21wdXRlIGNvZWZmaWNpZW50cyBmb3IgYSBub251bmlmb3JtIENhdG11bGwtUm9tIHNwbGluZQp2b2lkIEluaXROb251bmlmb3JtQ2F0bXVsbFJvbShmbG9hdCB4MCwgZmxvYXQgeDEsIGZsb2F0IHgyLCBmbG9hdCB4MywgZmxvYXQgZHQwLCBmbG9hdCBkdDEsIGZsb2F0IGR0MiwgQ3ViaWNQb2x5ICZwKQp7CiAgICAvLyBjb21wdXRlIHRhbmdlbnRzIHdoZW4gcGFyYW1ldGVyaXplZCBpbiBbdDEsdDJdCiAgICBmbG9hdCB0MSA9ICh4MSAtIHgwKSAvIGR0MCAtICh4MiAtIHgwKSAvIChkdDAgKyBkdDEpICsgKHgyIC0geDEpIC8gZHQxOwogICAgZmxvYXQgdDIgPSAoeDIgLSB4MSkgLyBkdDEgLSAoeDMgLSB4MSkgLyAoZHQxICsgZHQyKSArICh4MyAtIHgyKSAvIGR0MjsKCiAgICAvLyByZXNjYWxlIHRhbmdlbnRzIGZvciBwYXJhbWV0cml6YXRpb24gaW4gWzAsMV0KICAgIHQxICo9IGR0MTsKICAgIHQyICo9IGR0MTsKCiAgICBJbml0Q3ViaWNQb2x5KHgxLCB4MiwgdDEsIHQyLCBwKTsKfQoKc3RydWN0IFZlYzJECnsKCVZlYzJEKGZsb2F0IF94LCBmbG9hdCBfeSkgOiB4KF94KSwgeShfeSkge30KCWZsb2F0IHgsIHk7Cn07CgpmbG9hdCBWZWNEaXN0U3F1YXJlZChjb25zdCBWZWMyRCYgcCwgY29uc3QgVmVjMkQmIHEpCnsKCWZsb2F0IGR4ID0gcS54IC0gcC54OwoJZmxvYXQgZHkgPSBxLnkgLSBwLnk7CglyZXR1cm4gZHgqZHggKyBkeSpkeTsKfQoKdm9pZCBJbml0Q2VudHJpcGV0YWxDUihjb25zdCBWZWMyRCYgcDAsIGNvbnN0IFZlYzJEJiBwMSwgY29uc3QgVmVjMkQmIHAyLCBjb25zdCBWZWMyRCYgcDMsCglDdWJpY1BvbHkgJnB4LCBDdWJpY1BvbHkgJnB5KQp7CiAgICBmbG9hdCBkdDAgPSBwb3dmKFZlY0Rpc3RTcXVhcmVkKHAwLCBwMSksIDAuMjVmKTsKICAgIGZsb2F0IGR0MSA9IHBvd2YoVmVjRGlzdFNxdWFyZWQocDEsIHAyKSwgMC4yNWYpOwogICAgZmxvYXQgZHQyID0gcG93ZihWZWNEaXN0U3F1YXJlZChwMiwgcDMpLCAwLjI1Zik7CgoJLy8gc2FmZXR5IGNoZWNrIGZvciByZXBlYXRlZCBwb2ludHMKICAgIGlmIChkdDEgPCAxZS00ZikgICAgZHQxID0gMS4wZjsKICAgIGlmIChkdDAgPCAxZS00ZikgICAgZHQwID0gZHQxOwogICAgaWYgKGR0MiA8IDFlLTRmKSAgICBkdDIgPSBkdDE7CgoJSW5pdE5vbnVuaWZvcm1DYXRtdWxsUm9tKHAwLngsIHAxLngsIHAyLngsIHAzLngsIGR0MCwgZHQxLCBkdDIsIHB4KTsKCUluaXROb251bmlmb3JtQ2F0bXVsbFJvbShwMC55LCBwMS55LCBwMi55LCBwMy55LCBkdDAsIGR0MSwgZHQyLCBweSk7Cn0KCgppbnQgbWFpbigpCnsKCVZlYzJEIHAwKDAsMCksIHAxKDEsMSksIHAyKDEuMSwxKSwgcDMoMiwwKTsKCUN1YmljUG9seSBweCwgcHk7CglJbml0Q2VudHJpcGV0YWxDUihwMCwgcDEsIHAyLCBwMywgcHgsIHB5KTsKCWZvciAoaW50IGkgPSAwOyBpIDw9IDEwOyArK2kpCgkJY291dCA8PCBweC5ldmFsKDAuMWYqaSkgPDwgIiAiIDw8IHB5LmV2YWwoMC4xZippKSA8PCBlbmRsOwp9</div>
+				
+				<input type="hidden" name="p1" id="p1" value="7dd1ac65d4c5290a26673f6dbba5e39f"/>
+				<input type="hidden" name="p2" id="p2" value="8"/>
+				<input type="hidden" name="p3" id="p3" value="14"/>
+				<input type="hidden" name="p4" id="p4" value=""/>
+			</div>
+			
+				
+			<!-- status -->
+			<div id="view_status" class="view_box" style="background: #f8f8f8; padding: 3px 5px;">
+				
+						<span>
+																																							<span class="info green" title="Success">Success</span>														
+							<a href="#stdin">#stdin</a>
+														<a href="#stdout">#stdout</a>
+														
+							0s 3296KB
+						</span>
+						
+						<div class="pull-right">
+							<a href="#comments" id="view_comment" title="show comments" class="rel-tooltip"><i class="icon-comment"></i> comments (<fb:comments-count href="https://ideone.com/NoEbVM"/>?</fb:comments-count>)</a>
+						</div>
+			</div>
+
+			                        
+                        			
+				
+			<!-- inputs -->
+			<a name="stdin"></a>
+			<div id="view_stdin" class="view_box">
+				<legend>
+	<span><i class="icon-inbox"></i> stdin</span>
+			<div class="pull-right">
+			<input type="hidden" value="" class="stdin-to-copy" />
+			<span><a id="view_input_copy" class="clipboard-copy-hidden-input" data-copy-from=".stdin-to-copy" style="cursor: pointer;"><i class="icon-docs"></i> copy</a></span>
+		</div>
+	</legend>
+<div id="stdin-text" class="hidden"></div>
+<div><pre style="padding: 5px !important; margin-bottom: 20px !important">Standard input is empty</pre></div>
+			</div>
+					
+			<!-- outputs -->
+			<div id="li_NoEbVM" class="view_box">
+				
+	
+		
+		<a name="stdout"></a>
+	<legend>
+				<span><i class="icon-cog-alt"></i> stdout</span>
+					<div class="pull-right">
+				<input type="hidden" value="1 1
+1.01254 1.00505
+1.02346 1.00902
+1.03316 1.01189
+1.04203 1.01365
+1.05046 1.01428
+1.05886 1.01377
+1.06762 1.0121
+1.07713 1.00926
+1.08779 1.00523
+1.1 1
+" class="stdout-to-copy" />
+				<span><a id="view_output_copy" class="clipboard-copy-hidden-input" data-copy-from=".stdout-to-copy" style="cursor: pointer;"><i class="icon-docs"></i> copy</a></span>
+			</div>
+			</legend>
+	<div>
+		<pre id="output-text" style="padding: 5px !important; margin-bottom: 20px !important">1 1
+1.01254 1.00505
+1.02346 1.00902
+1.03316 1.01189
+1.04203 1.01365
+1.05046 1.01428
+1.05886 1.01377
+1.06762 1.0121
+1.07713 1.00926
+1.08779 1.00523
+1.1 1
+</pre>
+	</div>
+		
+	 
+	
+				</div>
+					
+			<!-- ew. miejsce na reklame -->
+			
+			<!-- komentarze -->
+			<a name="comments"></a>
+			<div id="fb-comments-root" class="hidden"></div>
+						
+			<div id="fb-root"></div>
+			<script>(function(d, s, id) {
+			  var js, fjs = d.getElementsByTagName(s)[0];
+			  if (d.getElementById(id)) return;
+			  js = d.createElement(s); js.id = id;
+			  js.src = "//connect.facebook.net/en_US/all.js#xfbml=1&appId=127237194030782";
+			  fjs.parentNode.insertBefore(js, fjs);
+			}(document, 'script', 'facebook-jssdk'));</script>
+			
+			
+		</div><!-- end of left column -->
+	
+		<!-- right column -->
+		<div class="span4">
+			
+			                        
+<!-- Ideone_S2S_Sidebar_ROS_ATF -->
+<div id="bsa-zone_1620921930965-5_123456"></div>
+
+			
+			<div  class="span4 right-sidebar">
+				<div id="info" class="view_box">
+	
+					<!-- adres -->
+					<legend><i class="icon-external-link"></i> https://ideone.com/NoEbVM</legend>
+					
+										
+					<!-- notatka -->
+					<div class="note">
+												<div class="" style="margin-top: 10px;"></div>
+												<textarea type="text" class="view_note_edit hidden" style="width: 100%; margin-top: 10px;" data-sid="24712304"></textarea>
+						<span class="view_note_actions hidden">
+							<button class="btn btn-mini view_note_actions_save pull-right" type="button">save</button>
+							<button class="btn btn-mini view_note_actions_cancel pull-right" type="button">cancel</button> 
+						</span>
+						<div style="clear: both"></div>
+					</div>
+					
+					<!-- podsumowanie -->
+					<div class="row">
+						<div class="span1">language:</div>
+						<div class="span3"><strong>C++ (gcc 16.2.0)</strong></div>
+					</div>
+					<div class="row">
+						<div class="span1">created:</div>														<div class="span3" id="solution_date"><span class="rel-tooltip" title="2014-06-01 15:38:09 CET">12&nbsp;years&nbsp;ago</span></div>
+					</div>
+					<div class="row">
+						<div class="span1">visibility:</div>
+						<div class="span3">
+							<span><i class="icon-globe"></i> public</span>																												
+							
+							<div style="display: inline; margin-left: 0.5em;">
+								<a href="/faq#visibility-of-a-code" class="help-link rel-tooltip" style="font-size: 14px; padding: 0px; top: 0px" target="_blank" title="Find out about the visibility of the code"><i class="icon-view"></i></a>
+							</div>
+						</div>
+					</div>
+										
+										<br/>
+					
+					<legend><i class="icon-share"></i> Share or Embed source code</legend>
+					
+					<textarea type="text" id="embed_presentation" style="width: 100%; height: auto; border: 1px solid #ccc; padding: 5px; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; resize:none;">&lt;script src=&quot;https://ideone.com/e.js/NoEbVM&quot; type=&quot;text/javascript&quot; &gt;&lt;/script&gt;</textarea>
+					
+					<div id="sharethis">
+						<span class='st_facebook_large' displayText='Facebook'></span>
+						<span class='st_twitter_large' displayText='Tweet'></span>
+						<span class='st_googleplus_large' displayText='Google +'></span>
+						<span class='st_vkontakte_large' displayText='Vkontakte'></span>
+						<span class='st_orkut_large' displayText='Orkut'></span>
+						<span class='st_email_large' displayText='Email'></span>
+						<span class='st_sharethis_large' displayText='ShareThis'></span>
+					</div>
+					
+						
+	<script type="text/javascript">var switchTo7x=true;</script>
+	<script type="text/javascript" src="https://ws.sharethis.com/button/buttons.js" onmouseover=false async>stLight.options({publisher: "af89a205-c66b-4c62-ae6f-ee86d0f1831b", onhover: false});</script>
+	
+	
+					
+					
+					<input type="hidden" name="testable" id="testable" value="1" />
+					<input type="hidden" id="status_code" value="0" />
+					<input type="hidden" id="solution_link" value="NoEbVM" /> <!-- parent link -->
+					<input type="hidden" id="full_link" value="https://ideone.com/NoEbVM" />
+					<input type="hidden" id="max_number" value="" />
+					<input type="hidden" id="max_link" value="" />
+					<input type="hidden" id="edit_solution_link" value="" /> <!-- link najnowszego -->
+					<input type="hidden" id="edit_solution_number" value="" />
+					<input type="hidden" id="executable" value="1" />
+					<input type="hidden" id="compiler" value="1" />
+					<input type="hidden" id="site" value="view" />
+					
+					
+					<br/>
+					
+
+					<a href="http://spoj.com/?utm_campaign=permanent&utm_medium=view-right&utm_source=ideone" target="_blank">
+						<img src="/gfx2/img/spoj.png" style="width: 336px; border: 1px solid #eee;"/>
+					</a>
+
+					<div class="col-md-12 discover-sphere-engine-api">
+	<h4>Discover &gt; <a href="/sphere-engine">Sphere Engine API</a></h4>
+	<p>The brand new service which powers Ideone!</p>
+	
+	<h4>Discover &gt; <a href="/sphere-engine-widget">IDE Widget</a></h4>
+    <p>Widget for compiling and running the source code in a web browser!</p>
+</div>
+					
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</div>
+
+<!-- Modal shortcuts-->
+<div class="modal hide fade" id="editorShortcuts" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Shortcuts</h4>
+      </div>
+      <div class="modal-body">
+      	<div class="shortcuts-editor-label">Global</div>
+        <ul class="shortcuts-editor-list">
+        	<li><span class="key">Ctrl <span class="plus">+</span> Enter</span> <span class="command">run</span></li>
+        </ul>
+        
+        <div class="shortcuts-editor-label">Ace editor</div>
+        <ul class="shortcuts-editor-list">
+        	<li><span class="key">Ctrl <span class="plus">+</span> Enter</span> <span class="command">run</span></li>
+        </ul>
+        
+        <div class="shortcuts-editor-label">Textarea</div>
+        <ul class="shortcuts-editor-list">
+        	<li><span class="key">Ctrl <span class="plus">+</span> Enter</span> <span class="command">run</span></li>
+        </ul>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+
+$(document).ready(function(){
+	$("#view_cmperr_hide").click(function(){
+		$("#view_cmperr_content").hide();
+		$(this).hide();
+		$("#view_cmperr_show").show();
+		return false;
+	});
+	$("#view_cmperr_show").click(function(){
+		$("#view_cmperr_content").show();
+		$(this).hide();
+		$("#view_cmperr_hide").show();
+		return false;
+	});
+});
+
+</script>
+
+		
+				
+			<div id="footer" class="footer shadow-inner-top">
+				<div class="container">
+									<a href="http://sphere-research.com?utm_campaign=permanent&utm_medium=footer&utm_source=ideone" target="_blank">Sphere Research Labs</a>.
+					Ideone is powered by <a href="http://sphere-engine.com/?utm_campaign=permanent&utm_medium=footer&utm_source=ideone" target="_blank">Sphere Engine&trade;</a>
+								
+				<p id="footer-links">
+					<a href="/">Home</a>
+										<a href="https://sphere-engine.com/?utm_campaign=permanent&utm_medium=sphereengine&utm_source=ideone" target="_blank">API</a>
+																<a href="#" data-toggle="modal" data-target="#lang-dialog">Language</a>  
+										<a href="/faq">FAQ</a>
+					<a href="/credits">Credits</a>
+					
+					
+										<span style="margin-left: 20px">
+													desktop				 			<a href="/switch/mobile/L05vRWJWTQ==" class="margin-left">mobile</a>
+									 		</span>
+			 		<br/>
+			 		<a href="/legal-tos">Terms of Service</a>
+			 		<a href="/legal-pp">Privacy Policy</a>
+			 		<a href="/legal-gdpr">GDPR Info</a>
+				</p>
+				
+				<a href="/ideone/Tools/bug/form/1/link/NoEbVM/compiler/1" id="show_bug_dialog" data-toggle="modal" data-target="#bug-dialog">Feedback &amp; Bugs</a>
+					
+				<!-- 
+				<p class="values">0, 0.00s, 0.09s</p>
+				-->
+				
+				<br>
+			    <p><strong>Popular languages:</strong></p>
+			    <p>
+			         <a href="/l/bash">Bash</a>
+                     <a href="/l/pascal">Pascal</a>
+                     <a href="/l/c">C</a>
+                     <a href="/l/perl">Perl</a>
+                     <a href="/l/c-sharp">C#</a>
+                     <a href="/l/php">PHP</a>
+                     <a href="/l/cpp">C++</a>
+                     <a href="/l/pascal">Python</a>
+                     <a href="/l/cpp14">C++14</a>
+                     <a href="/l/python-3">Python3</a>
+                     <a href="/l/haskell">Haskell</a>
+                     <a href="/l/ruby">Ruby</a>
+                     <a href="/l/java">Java</a>
+                     <a href="/l/sqlite">SQLite</a>
+                     <a href="/l/objective-c">Objective-C</a>
+                     <a href="/l/swift">Swift</a>
+                     <a href="/l/vb-net">VB.net</a>
+                     <br/>
+                     <a href="/languages">List of all supported programming languages</a>
+			    </p>
+				
+				</div>
+			</div>
+						
+			
+			
+<div class="modal hide fade" id="bug-dialog" role="dialog" tabindex="-1">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h3>Report bug / make suggestion</h3>
+  </div>
+  <div class="modal-body">
+	<img src="//d2c5ubcnqbm27w.cloudfront.net/gfx/loader.gif" style="width: 14px; height: 14px;" alt="loading..."/>
+  </div>
+  <div class="modal-footer">
+    <a href="#" class="btn" data-dismiss="modal">Close</a>
+    <a href="#" class="btn btn-primary" id="bug-dialog-submit">submit</a>
+  </div>
+</div>
+
+
+<div class="modal hide fade" id="lang-dialog">
+	<div class="modal-header">
+    	<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    	<h3>Choose your language</h3>
+	</div>
+	<div class="modal-body">
+		<ul style="list-style-type: none;">
+			<li><a href="/lang/en"><b>English</b></a></li>
+			<li><a href="/lang/hi">Hindi</a></li>
+			<li><a href="/lang/hu">Hungarian</a></li>
+			<li><a href="/lang/mn">Mongolian</a></li>
+			<li><a href="/lang/pl">Polish</a></li>
+			<li><a href="/lang/ru">Russian</a></li>
+			<li><a href="/lang/es">Spanish</a></li>
+			<li><a href="/lang/zh">Traditional Chinese</a></li>
+					</ul>
+			</div>
+  <div class="modal-footer">
+    <a href="#" class="btn" data-dismiss="modal">close</a>
+  </div>
+</div>
+
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LK6L5KL2NR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+     gtag('config', 'G-LK6L5KL2NR');
+</script>
+
+<script type="text/javascript">
+$(function(){
+	$(document).on('click', '.track', function(){
+		var event = $(this).attr('data-event');
+		var action = $(this).attr('data-action');
+		var value = $(this).attr('data-value');
+//		ga('send', 'event', event, action, value);
+//		console.log(event);
+	});
+});
+</script>
+<!-- Hotjar Tracking Code for http://ideone.com -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:334655,hjsv:5};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'//static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+
+<script>
+</script>
+
+
+<script>
+(function(){
+		if(typeof _bsa !== 'undefined' && _bsa) {
+			  		// format, zoneKey, segment:value, options
+			  		_bsa.init('flexbar', 'CE7D42QN', 'placement:ideonecom');
+					  	}
+})();
+</script>
+
+
+		</div><!-- end of #_container -->
+
+
+<!--
+<script type="text/javascript">
+(function() {
+        var wrc = document.createElement('script'); wrc.type = 'text/javascript'; wrc.async = true; window.rc_utm_source='ideone';
+        wrc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'recruitcoders.com/w4loader.js';
+        var s = document.getElementsByTagName('body')[0]; s.appendChild(wrc);
+})();
+</script>
+-->
+
+
+	</body>
+</html>
+		

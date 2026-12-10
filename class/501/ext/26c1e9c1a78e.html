@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+
+<head>
+	<title>Computing Tangent Space Basis Vectors for an Arbitrary Mesh - Eric Lengyel</title>
+
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Content-Style-Type" content="text/css" />
+	<link rel="stylesheet" type="text/css" href="blog.css" />
+
+	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+<div class="content">
+	<h1>Computing Tangent Space Basis Vectors for an Arbitrary Mesh</h1>
+
+	<p class="date">Eric Lengyel &nbsp;&nbsp;&bull;&nbsp;&nbsp; March 15, 2004</p>
+
+	<p>Modern bump mapping (also known as normal mapping) requires that tangent plane basis vectors be calculated for each vertex in a mesh. This article presents the theory behind the
+	computation of per-vertex tangent spaces for an arbitrary triangle mesh and provides source code that implements the proper mathematics.</p>
+
+	<p>[Edit: this derivation first appeared in <i><a href="https://mathfor3dgameprogramming.com/">Mathematics for 3D Game Programming &amp; Computer Graphics</a></i>, 1st ed., 2001.
+	An updated derivation appears in <i><a href="https://foundationsofgameenginedev.com/#fged2">Foundations of Game Engine Development, Volume 2: Rendering</a></i>, 2019.]</p>
+
+	<h2>Mathematical Derivation</h2>
+
+	<p>We want our tangent space to be aligned such that the <i>x</i> axis corresponds to the <i>u</i> direction in the bump map and the <i>y</i> axis corresponds to the <i>v</i> direction
+	in the bump map. That is, if <b>Q</b> represents a point inside the triangle, we would like to be able to write</p>
+
+	<p class="equation">\(\mathbf Q − \mathbf P_0 = (u − u_0)\mathbf T + (v − v_0)\mathbf B,\)</p>
+
+	<p>where \(\mathbf P_0\) is the position of one of the vertices of the triangle, and \((u_0, v_0)\) are the texture coordinates at that vertex.
+	The vectors <b>T</b> and <b>B</b> are the <i>tangent</i> and <i>bitangent</i> vectors aligned to the texture map, and these are what we&rsquo;d like to calculate.</p>
+
+	<p>Suppose that we have a triangle whose vertex positions are given by the points \(\mathbf P_0,\) \(\mathbf P_1,\) and \(\mathbf P_2,\) and whose corresponding texture
+	coordinates are given by \((u_0, v_0),\) \((u_1, v_1),\) and \((u_2, v_2).\) Our calculations can be made much simpler by working relative to the vertex \(\mathbf P_0,\) so we let</p>
+
+	<p class="equation">\(\mathbf Q_1 = \mathbf P_1 - \mathbf P_0\)<br />
+	\(\mathbf Q_2 = \mathbf P_2 - \mathbf P_0\)</p>
+
+	<p>and</p>
+
+	<p class="equation">\((s_1, t_1) = (u_1 − u_0, v_1 − v_0)\)<br />
+	\((s_2, t_2) = (u_2 − u_0, v_2 − v_0).\)</p>
+
+	<p>We need to solve the following equations for <b>T</b> and <b>B</b>.</p>
+
+	<p class="equation">\(\mathbf Q_1 = s_1 \mathbf T + t_1 \mathbf B\)<br />
+	\(\mathbf Q_2 = s_2 \mathbf T + t_2 \mathbf B\)</p>
+
+	<p>This is a linear system with six unknowns (three for each <b>T</b> and <b>B</b>) and six equations (the <i>x</i>, <i>y</i>, and <i>z</i> components of the two vector equations).
+	We can write this in matrix form as follows.</p>
+
+	<p class="equation">\(\begin{bmatrix}(\mathbf Q_1)_x & (\mathbf Q_1)_y & (\mathbf Q_1)_z \\ (\mathbf Q_2)_x & (\mathbf Q_2)_y & (\mathbf Q_2)_z\end{bmatrix} = \begin{bmatrix}s_1 & t_1 \\ s_2 & t_2\end{bmatrix}\begin{bmatrix}T_x & T_y & T_z \\ B_x & B_y & B_z\end{bmatrix}\)</p>
+
+	<p>Multiplying both sides by the inverse of the \((s, t)\) matrix, we have</p>
+
+	<p class="equation">\(\begin{bmatrix}T_x & T_y & T_z \\ B_x & B_y & B_z\end{bmatrix} = \dfrac{1}{s_1 t_2 - s_2 t_1}\begin{bmatrix}t_2 & -t_1 \\ -s_2 & s_1\end{bmatrix}\begin{bmatrix}(\mathbf Q_1)_x & (\mathbf Q_1)_y & (\mathbf Q_1)_z \\ (\mathbf Q_2)_x & (\mathbf Q_2)_y & (\mathbf Q_2)_z\end{bmatrix}\)</p>
+
+	<p>This gives us the (unnormalized) <b>T</b> and <b>B</b> vectors for the triangle whose vertices are \(\mathbf P_0,\) \(\mathbf P_1,\) and \(\mathbf P_2.\) To find the
+	tangent vectors for a single vertex, we average the tangents for all triangles sharing that vertex in a manner similar to the way in which vertex normals are commonly calculated.
+	In the case that neighboring triangles have discontinuous texture mapping, vertices along the border are generally already duplicated since they have different mapping coordinates anyway.
+	We do not average tangents from such triangles because the result would not accurately represent the orientation of the bump map for either triangle.</p>
+
+	<p>Once we have the normal vector <b>N</b> and the tangent vectors <b>T</b> and <b>B</b> for a vertex, we can transform from tangent space into object space using the matrix</p>
+
+	<p class="equation">\(\begin{bmatrix}T_x & B_x & N_x \\ T_y & B_y & N_y \\ T_z & B_z & N_z\end{bmatrix}.\)</p>
+
+	<p>To transform in the opposite direction (from object space to tangent space—what we want to do to the light direction), we can simply use the inverse of this matrix. It is not necessarily
+	true that the tangent vectors are perpendicular to each other or to the normal vector, so the inverse of this matrix is not generally equal to its transpose. It is safe to assume, however,
+	that the three vectors will at least be close to orthogonal, so using the Gram-Schmidt algorithm to orthogonalize them should not cause any unacceptable distortions. Using this process,
+	new (still unnormalized) tangent vectors \(\mathbf{T'}\) and \(\mathbf{B'}\) are given by</p>
+
+	<p class="equation">\(\mathbf{T'} = \mathbf T - (\mathbf N \cdot \mathbf T)\mathbf N\)<br />
+	\(\mathbf{B'} = \mathbf B − (\mathbf N \cdot \mathbf B)\mathbf N − (\mathbf{T'} \cdot \mathbf B)\mathbf{T'} / \mathbf{T'}^2.\)</p>
+
+	<p>Normalizing these vectors and storing them as the tangent and bitangent for a vertex lets us use the matrix</p>
+
+	<p class="equation">\(\begin{bmatrix}T'_x & T'_y & T'_z \\ B'_x & B'_y & B'_z \\ N'_x & N'_y & N'_z\end{bmatrix}\)<span style="float: right;">(*)</span></p>
+
+	<p>to transform the direction to light from object space into tangent space. Taking the dot product of the transformed light direction with a sample from the bump map then produces the
+	correct Lambertian diffuse lighting value.</p>
+
+	<p>It is not necessary to store an extra array containing the per-vertex bitangent since the cross product \(\mathbf N \times \mathbf{T'}\) can be used to obtain \(m \mathbf{B'},\)
+	where \(m = \pm 1\) represents the handedness of the tangent space. The handedness value must be stored per-vertex since the bitangent \(\mathbf{B'}\) obtained from \(\mathbf N \times \mathbf{T'}\)
+	may point in the wrong direction. The value of <i>m</i> is equal to the determinant of the matrix in Equation (*). You might find it convenient to store the per-vertex tangent vector
+	\(\mathbf{T'}\) as a four-dimensional entity whose <i>w</i> coordinate holds the value of <i>m</i>. Then the bitangent \(\mathbf{B'}\) can be computed using the formula</p>
+
+	<p class="equation">\(\mathbf{B'} = T'_w(\mathbf N \times \mathbf{T'}),\)</p>
+
+	<p>where the cross product ignores the <i>w</i> coordinate. This works nicely for vertex shaders by avoiding the need to specify an additional array containing the per-vertex <i>m</i> values.</p>
+
+	<h2>Bitangent versus Binormal</h2>
+
+	<p>The term <i>binormal</i> is commonly used as the name of the second tangent direction (that is perpendicular to the surface normal and <i>u</i>-aligned tangent direction).
+	This is a misnomer. The term binormal pops up in the study of <b>curves</b> and completes what is known as a Frenet frame about a particular point on a curve. Curves have a single tangent
+	direction and two orthogonal normal directions, hence the terms normal and binormal. When discussing a coordinate frame at a point on a <b>surface</b>, there is one normal direction and two
+	tangent directions, which should be called the tangent and <i>bitangent</i>.</p>
+
+	<h2>Source Code</h2>
+
+	<p>The code below generates a four-component tangent <b>T</b> in which the handedness of the local coordinate system is stored as \(\pm 1\) in the <i>w</i>-coordinate.
+	The bitangent vector <b>B</b> is then given by \(\mathbf B = T_w(\mathbf N \times \mathbf T).\)</p>
+
+<pre class="listing">#include "TSVector4D.h"
+
+struct Triangle
+{
+    unsigned short  index[3];
+};
+
+void CalculateTangentArray(long vertexCount, const Point3D *vertex,
+        const Vector3D *normal, const Point2D *texcoord, long triangleCount,
+        const Triangle *triangle, Vector4D *tangent)
+{
+    Vector3D *tan1 = new Vector3D[vertexCount * 2];
+    Vector3D *tan2 = tan1 + vertexCount;
+    ZeroMemory(tan1, vertexCount * sizeof(Vector3D) * 2);
+    
+    for (long a = 0; a &lt; triangleCount; a++)
+    {
+        long i1 = triangle-&gt;index[0];
+        long i2 = triangle-&gt;index[1];
+        long i3 = triangle-&gt;index[2];
+        
+        const Point3D& v1 = vertex[i1];
+        const Point3D& v2 = vertex[i2];
+        const Point3D& v3 = vertex[i3];
+        
+        const Point2D& w1 = texcoord[i1];
+        const Point2D& w2 = texcoord[i2];
+        const Point2D& w3 = texcoord[i3];
+        
+        float x1 = v2.x - v1.x;
+        float x2 = v3.x - v1.x;
+        float y1 = v2.y - v1.y;
+        float y2 = v3.y - v1.y;
+        float z1 = v2.z - v1.z;
+        float z2 = v3.z - v1.z;
+        
+        float s1 = w2.x - w1.x;
+        float s2 = w3.x - w1.x;
+        float t1 = w2.y - w1.y;
+        float t2 = w3.y - w1.y;
+        
+        float r = 1.0F / (s1 * t2 - s2 * t1);
+        Vector3D sdir((t2 * x1 - t1 * x2) * r, (t2 * y1 - t1 * y2) * r,
+                (t2 * z1 - t1 * z2) * r);
+        Vector3D tdir((s1 * x2 - s2 * x1) * r, (s1 * y2 - s2 * y1) * r,
+                (s1 * z2 - s2 * z1) * r);
+        
+        tan1[i1] += sdir;
+        tan1[i2] += sdir;
+        tan1[i3] += sdir;
+        
+        tan2[i1] += tdir;
+        tan2[i2] += tdir;
+        tan2[i3] += tdir;
+        
+        triangle++;
+    }
+    
+    for (long a = 0; a &lt; vertexCount; a++)
+    {
+        const Vector3D&amp; n = normal[a];
+        const Vector3D&amp; t = tan1[a];
+        
+        // Gram-Schmidt orthogonalize
+        tangent[a] = (t - n * Dot(n, t)).Normalize();
+        
+        // Calculate handedness
+        tangent[a].w = (Dot(Cross(n, t), tan2[a]) &lt; 0.0F) ? -1.0F : 1.0F;
+    }
+    
+    delete[] tan1;
+}</pre>
+
+	<p class="footer"><a href="index.html">Eric Lengyel&rsquo;s Blog</a> &nbsp;&nbsp;&bull;&nbsp;&nbsp; Copyright &copy; 2004</p>
+
+</div>
+</body>
+
+</html>

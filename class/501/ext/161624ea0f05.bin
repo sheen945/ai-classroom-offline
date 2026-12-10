@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en-US">
+    	<head>
+
+		<meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="profile" href="http://gmpg.org/xfn/11">
+        <link rel="pingback" href="https://www.rorydriscoll.com/xmlrpc.php">
+    <title>Frame Rate Independent Damping using Lerp &#8211; CodeItNow</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="CodeItNow &raquo; Feed" href="https://www.rorydriscoll.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="CodeItNow &raquo; Comments Feed" href="https://www.rorydriscoll.com/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="CodeItNow &raquo; Frame Rate Independent Damping using Lerp Comments Feed" href="https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/feed/" />
+<script type="text/javascript">
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.rorydriscoll.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.1.17"}};
+/*! This file is auto-generated */
+!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){var a=String.fromCharCode,e=(p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,e),0,0),i.toDataURL());return p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,t),0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(p&&p.fillText)switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])?!1:!s([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!s([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]);case"emoji":return!s([129777,127995,8205,129778,127999],[129777,127995,8203,129778,127999])}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(e=t.source||{}).concatemoji?c(e.concatemoji):e.wpemoji&&e.twemoji&&(c(e.twemoji),c(e.wpemoji)))}(window,document,window._wpemojiSettings);
+</script>
+<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 0.07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link rel='stylesheet' id='wp-quicklatex-format-css' href='https://www.rorydriscoll.com/wp-content/plugins/wp-quicklatex/css/quicklatex-format.css?ver=6.1.17' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.rorydriscoll.com/wp-includes/css/dist/block-library/style.min.css?ver=6.1.17' type='text/css' media='all' />
+<style id='wp-block-library-theme-inline-css' type='text/css'>
+.wp-block-audio figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio figcaption{color:hsla(0,0%,100%,.65)}.wp-block-audio{margin:0 0 1em}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed figcaption{color:hsla(0,0%,100%,.65)}.wp-block-embed{margin:0 0 1em}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:hsla(0,0%,100%,.65)}.wp-block-image figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-image figcaption{color:hsla(0,0%,100%,.65)}.wp-block-image{margin:0 0 1em}.wp-block-pullquote{border-top:4px solid;border-bottom:4px solid;margin-bottom:1.75em;color:currentColor}.wp-block-pullquote__citation,.wp-block-pullquote cite,.wp-block-pullquote footer{color:currentColor;text-transform:uppercase;font-size:.8125em;font-style:normal}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;position:relative;font-style:normal}.wp-block-quote.has-text-align-right{border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote.has-text-align-center{border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote.is-style-plain{border:none}.wp-block-search .wp-block-search__label{font-weight:700}.wp-block-search__button{border:1px solid #ccc;padding:.375em .625em}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table{margin:"0 0 1em 0"}.wp-block-table thead{border-bottom:3px solid}.wp-block-table tfoot{border-top:3px solid}.wp-block-table td,.wp-block-table th{word-break:normal}.wp-block-table figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table figcaption{color:hsla(0,0%,100%,.65)}.wp-block-video figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video figcaption{color:hsla(0,0%,100%,.65)}.wp-block-video{margin:0 0 1em}.wp-block-template-part.has-background{padding:1.25em 2.375em;margin-top:0;margin-bottom:0}
+</style>
+<link rel='stylesheet' id='classic-theme-styles-css' href='https://www.rorydriscoll.com/wp-includes/css/classic-themes.min.css?ver=1' type='text/css' media='all' />
+<style id='global-styles-inline-css' type='text/css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--duotone--dark-grayscale: url('#wp-duotone-dark-grayscale');--wp--preset--duotone--grayscale: url('#wp-duotone-grayscale');--wp--preset--duotone--purple-yellow: url('#wp-duotone-purple-yellow');--wp--preset--duotone--blue-red: url('#wp-duotone-blue-red');--wp--preset--duotone--midnight: url('#wp-duotone-midnight');--wp--preset--duotone--magenta-yellow: url('#wp-duotone-magenta-yellow');--wp--preset--duotone--purple-green: url('#wp-duotone-purple-green');--wp--preset--duotone--blue-orange: url('#wp-duotone-blue-orange');--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;}:where(.is-layout-flex){gap: 0.5em;}body .is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}body .is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}body .is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}body .is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}body .is-layout-flex{flex-wrap: wrap;align-items: center;}body .is-layout-flex > *{margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+.wp-block-navigation a:where(:not(.wp-element-button)){color: inherit;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}
+.wp-block-pullquote{font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='bxslider-css' href='https://www.rorydriscoll.com/wp-content/themes/acmeblog/assets/library/bxslider/css/jquery.bxslider.min.css?ver=4.2.5' type='text/css' media='all' />
+<link rel='stylesheet' id='acmeblog-googleapis-css' href='//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700%7CLato%3A400%2C700&#038;ver=1.0.1' type='text/css' media='all' />
+<link rel='stylesheet' id='font-awesome-css' href='https://www.rorydriscoll.com/wp-content/themes/acmeblog/assets/library/Font-Awesome/css/font-awesome.min.css?ver=4.7.0' type='text/css' media='all' />
+<link rel='stylesheet' id='acmeblog-style-css' href='https://www.rorydriscoll.com/wp-content/themes/acmeblog/style.css?ver=6.1.17' type='text/css' media='all' />
+<style id='acmeblog-style-inline-css' type='text/css'>
+
+            mark,
+            .comment-form .form-submit input,
+            .slider-section .cat-links a,
+            #calendar_wrap #wp-calendar #today,
+            #calendar_wrap #wp-calendar #today a,
+            .wpcf7-form input.wpcf7-submit:hover,
+            .breadcrumb{
+                background: #dd3333;
+            }
+            a:hover,
+            .header-wrapper .menu li a:hover,
+            .screen-reader-text:focus,
+            .bn-content a:hover,
+            .socials a:hover,
+            .site-title a,
+            .widget_search input#s,
+            .besides-slider .post-title a:hover,
+            .slider-feature-wrap a:hover,
+            .slider-section .bx-controls-direction a,
+            .besides-slider .beside-post:hover .beside-caption,
+            .besides-slider .beside-post:hover .beside-caption a:hover,
+            .featured-desc .above-entry-meta span:hover,
+            .posted-on a:hover,
+            .cat-links a:hover,
+            .comments-link a:hover,
+            .edit-link a:hover,
+            .tags-links a:hover,
+            .byline a:hover,
+            .nav-links a:hover,
+            #acmeblog-breadcrumbs a:hover,
+            .wpcf7-form input.wpcf7-submit,
+            .widget li a:hover,
+            .header-wrapper .menu > li.current-menu-item > a,
+            .header-wrapper .menu > li.current-menu-parent > a,
+            .header-wrapper .menu > li.current_page_parent > a,
+            .header-wrapper .menu > li.current_page_ancestor > a{
+                color: #dd3333;
+            }
+         .nav-links .nav-previous a:hover,
+            .nav-links .nav-next a:hover{
+                border-top: 1px solid #dd3333;
+            }
+            .besides-slider .beside-post{
+                border-bottom: 3px solid #dd3333;
+            }
+            .page-header .page-title,
+            .single .entry-header .entry-title{
+                border-bottom: 1px solid #dd3333;
+            }
+            .page-header .page-title:before,
+            .single .entry-header .entry-title:before{
+                border-bottom: 7px solid #dd3333;
+            }
+            .wpcf7-form input.wpcf7-submit:hover,
+            article.post.sticky,
+            .comment-form .form-submit input,
+            .read-more:hover{
+                border: 2px solid #dd3333;
+            }
+            .breadcrumb::after {
+                border-left: 5px solid #dd3333;
+            }
+            .rtl .breadcrumb::after {
+                border-right: 5px solid #dd3333;
+                border-left:none;
+            }
+            .tagcloud a{
+                border: 1px solid #dd3333;
+            }
+            .widget-title{
+                border-left: 2px solid #dd3333;
+            }
+            .rtl .widget-title {
+                border-right: 5px solid #dd3333;
+                border-left:none;
+            }
+         
+            @media screen and (max-width:992px){
+                .slicknav_btn.slicknav_open{
+                    border: 1px solid #dd3333;
+                }
+                .slicknav_btn.slicknav_open:before{
+                    background: #dd3333;
+                    box-shadow: 0 6px 0 0 #dd3333, 0 12px 0 0 #dd3333;
+                }
+                .slicknav_nav li:hover > a,
+                .slicknav_nav li.current-menu-ancestor a,
+                .slicknav_nav li.current-menu-item  > a,
+                .slicknav_nav li.current_page_item a,
+                .slicknav_nav li.current_page_item .slicknav_item span,
+                .slicknav_nav li .slicknav_item:hover a{
+                    color: #dd3333;
+                }
+            }
+</style>
+<link rel='stylesheet' id='acmeblog-block-front-styles-css' href='https://www.rorydriscoll.com/wp-content/themes/acmeblog/acmethemes/gutenberg/gutenberg-front.css?ver=1.0' type='text/css' media='all' />
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-includes/js/jquery/jquery.min.js?ver=3.6.1' id='jquery-core-js'></script>
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.3.2' id='jquery-migrate-js'></script>
+<!--[if lt IE 9]>
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/themes/acmeblog/assets/library/html5shiv/html5shiv.min.js?ver=3.7.3' id='html5shiv-js'></script>
+<![endif]-->
+<!--[if lt IE 9]>
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/themes/acmeblog/assets/library/respond/respond.min.js?ver=1.1.2' id='respond-js'></script>
+<![endif]-->
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/plugins/wp-quicklatex/js/wp-quicklatex-frontend.js?ver=1.0' id='wp-quicklatex-frontend-js'></script>
+<link rel="https://api.w.org/" href="https://www.rorydriscoll.com/wp-json/" /><link rel="alternate" type="application/json" href="https://www.rorydriscoll.com/wp-json/wp/v2/posts/1150" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.rorydriscoll.com/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://www.rorydriscoll.com/wp-includes/wlwmanifest.xml" />
+<meta name="generator" content="WordPress 6.1.17" />
+<link rel="canonical" href="https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/" />
+<link rel='shortlink' href='https://www.rorydriscoll.com/?p=1150' />
+<link rel="alternate" type="application/json+oembed" href="https://www.rorydriscoll.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.rorydriscoll.com%2F2016%2F03%2F07%2Fframe-rate-independent-damping-using-lerp%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://www.rorydriscoll.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.rorydriscoll.com%2F2016%2F03%2F07%2Fframe-rate-independent-damping-using-lerp%2F&#038;format=xml" />
+<style type="text/css">
+/* <![CDATA[ */
+img.latex { vertical-align: middle; border: none; }
+/* ]]> */
+</style>
+	</head>
+<body class="post-template-default single single-post postid-1150 single-format-standard boxed-layout blog-no-image single-large-image right-sidebar">
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-dark-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0.49803921568627" /><feFuncG type="table" tableValues="0 0.49803921568627" /><feFuncB type="table" tableValues="0 0.49803921568627" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.54901960784314 0.98823529411765" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.71764705882353 0.25490196078431" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-red"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 0.27843137254902" /><feFuncB type="table" tableValues="0.5921568627451 0.27843137254902" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-midnight"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0" /><feFuncG type="table" tableValues="0 0.64705882352941" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-magenta-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.78039215686275 1" /><feFuncG type="table" tableValues="0 0.94901960784314" /><feFuncB type="table" tableValues="0.35294117647059 0.47058823529412" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-green"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.65098039215686 0.40392156862745" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.44705882352941 0.4" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-orange"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.098039215686275 1" /><feFuncG type="table" tableValues="0 0.66274509803922" /><feFuncB type="table" tableValues="0.84705882352941 0.41960784313725" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg>        <div id="page" class="hfeed site">
+            <a class="skip-link screen-reader-text" href="#content" title="link">Skip to content</a>
+            <header id="masthead" class="site-header" role="banner">
+            <div class="wrapper header-wrapper clearfix">
+                <div class="header-container">
+                    <div class="site-branding clearfix">
+                         <div class="date-display acme-col-3">Monday, December 7, 2026</div>                        <div class="site-logo acme-col-3">
+                                                                                            <p class="site-title">
+                                        <a href="https://www.rorydriscoll.com/" rel="home">CodeItNow</a>
+                                    </p>
+                                <!--acmeblog-header-id-display-opt-->
+                        </div><!--site-logo-->
+
+                        <div class="right-header acme-col-3 float-right">
+                            <div class='acme-search-block'><a class='acme-toggle-search fa fa-search' href='#'></a><div class="search-block" id='acmeblog-search-block'>
+    <form action="https://www.rorydriscoll.com" class="searchform" id="searchform" method="get" role="search">
+        <div>
+            <label for="menu-search" class="screen-reader-text"></label>
+                        <input type="text"  placeholder="Search"  class="menu-search" id="menu-search" name="s" value="">
+            <button class="searchsubmit fa fa-search" type="submit" id="searchsubmit"></button>
+        </div>
+    </form>
+</div></div>        <div class="socials">
+                            <a href="http://www.twitter.com/rorydriscoll" class="twitter" data-title="Twitter" target="_blank">
+                    <span class="font-icon-social-twitter"><i class="fa fa-twitter"></i></span>
+                </a>
+                            <a href="http://www.youtube.com/rorydriscoll" class="youtube" data-title="Youtube" target="_blank">
+                    <span class="font-icon-social-youtube"><i class="fa fa-youtube"></i></span>
+                </a>
+                    </div>
+                                </div>
+                    </div>
+                    <nav id="site-navigation" class="main-navigation clearfix" role="navigation">
+                        <div class="header-main-menu clearfix">
+                                                    </div>
+                        <!--slick menu container-->
+                        <div class="responsive-slick-menu clearfix"></div>
+                    </nav>
+                    <!-- #site-navigation -->
+                </div>
+                <!-- .header-container -->
+            </div>
+            <!-- header-wrapper-->
+        </header>
+        <!-- #masthead -->
+            <div class="wrapper content-wrapper clearfix">
+            <div id="content" class="site-content">
+    	<div id="primary" class="content-area">
+		<main id="main" class="site-main" role="main">
+
+		<article id="post-1150" class="post-1150 post type-post status-publish format-standard hentry category-general">
+	<header class="entry-header">
+		<h1 class="entry-title">Frame Rate Independent Damping using Lerp</h1>		<div class="entry-meta">
+			<span class="posted-on"><a href="https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/" rel="bookmark"><i class="fa fa-calendar"></i><time class="entry-date published updated" datetime="2016-03-07T13:18:25-08:00">March 7, 2016</time></a></span><span class="byline"> <span class="author vcard"><a class="url fn n" href="https://www.rorydriscoll.com/author/rory/"><i class="fa fa-user"></i>Rory</a></span></span>		</div><!-- .entry-meta -->
+	</header><!-- .entry-header -->
+		<div class="entry-content">
+		<figure style="width: 300px" class="wp-caption aligncenter"><a href="https://xkcd.com/386/"><img decoding="async" class="" src="https://imgs.xkcd.com/comics/duty_calls.png" alt="" width="300" height="330" /></a><figcaption class="wp-caption-text">Duty Calls</figcaption></figure>
+<blockquote><p>A quick aside for those not familiar with Unity: Each script has three different update functions that can be called. <strong>Update</strong> is called as you would expect, and <strong>LateUpdate</strong> is a version that&#8217;s called well, later on in the frame. Both of these should use the global (yikes) Time.deltaTime to access the variable frame time. <strong>FixedUpdate</strong> uses Time.fixedTimeDelta and runs on a fixed timestep, so can potentially run multiple times per frame.</p></blockquote>
+<h2>The Great Lerping Problem</h2>
+<p>It seems to crop up on the Unity forums <a href="http://answers.unity3d.com/questions/14288/can-someone-explain-how-using-timedeltatime-as-t-i.html">again</a> and <a href="http://answers.unity3d.com/questions/237294/how-the-heck-does-mathflerp-work.html">again</a> and <a href="http://answers.unity3d.com/questions/596973/vector3-lerp-using-timedeltatime.html">again</a> &#8211; the correct usage of linear interpolationÂ for damping a value. You have a value, <strong>a</strong>, and you&#8217;d like to smoothly move it towards another value <strong>b</strong>, so you decide to use linear interpolation with some arbitrary rate <strong>r</strong>. If you do something like this in your variable rate update function (Update or LateUpdate), then you have a problem:</p>
+<pre class="brush: csharp; title: ; notranslate" title="">
+a = Mathf.Lerp(a, b, r);
+</pre>
+<p>This code is broken because it takes a chunk out between <strong>a</strong> and <strong>b</strong> <em>each frame</em> and we know that the frame rate is variable, so the smoothing will also be variable.</p>
+<p>Once you figure this out, perhaps you do some research, and you find in the <a href="http://docs.unity3d.com/400/Documentation/ScriptReference/Vector3.Lerp.html">Unity docs</a> that you should really be doing this:</p>
+<pre class="brush: csharp; title: ; notranslate" title="">
+a = Mathf.Lerp(a, b, r * Time.deltaTime);
+</pre>
+<p>Except, wait, this isn&#8217;t right either&#8230; The interpolation parameter can now potentially go over 1, which is not allowed. This is both wrong and even wronger. So what next?</p>
+<p>Perhaps you decide that you should go back to the original lerp without deltaTime, but this timeÂ put it inside FixedUpdate instead.</p>
+<p>I have some bad news for you&#8230; There is <strong>still</strong>Â a potential problem here. It&#8217;s a bit subtle, but things that run inside FixedUpdate are almost never at the correct state for the current frame since the update rates are different. This means that they require either extrapolation or interpolation to be displayed smoothly. Unity has an option to turn on extrapolation or interpolation for rigid bodies, so if you have this option on and you&#8217;re lerping a rigid body property then lerping will work as you would expect. However, if you&#8217;re lerping a value that isn&#8217;t extrapolated or interpolated then the smoothing is technically smooth as far as FixedUpdate is concerned, but you can still see stuttering on the screen.</p>
+<p>One other problem that cannot be circumvented by using a fixed update is that if you need to change your update rate (for example you want to run physics at 100 Hz) and you use the plain lerp then your smoothing values will all need to be retuned.</p>
+<h2>What Are We Trying To Do?</h2>
+<p>Let&#8217;s simplify things, and look at what we&#8217;re trying to actually achieve here. For now, let&#8217;s assume that we&#8217;re always interpolating towards zero.</p>
+<p>One way of looking at this problem would be to ask how much of the initial value should be remaining after one second. Let&#8217;s say that we have an initial value of 10, and every second we would like to lose half of the current value:</p>
+<p class="ql-center-displayed-equation" style="line-height: 98px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-3a606a49c8e5c9d7cea96ff71e0ee2a1_l3.png" height="98" width="87" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#48;&#41;&#32;&#38;&#61;&#32;&#49;&#48;&#32;&#92;&#92; &#97;&#40;&#49;&#41;&#32;&#38;&#61;&#32;&#53;&#32;&#92;&#92; &#97;&#40;&#50;&#41;&#32;&#38;&#61;&#32;&#50;&#46;&#53;&#32;&#92;&#92; &#97;&#40;&#51;&#41;&#32;&#38;&#61;&#32;&#49;&#46;&#50;&#53; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>Let&#8217;s look at a graph of how this looks over time. We can see that it&#8217;s a nice and smooth curve going from our start value 10 down to almost zero. It will never quite reach zero, but it will get very close.</p>
+<p><a href="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-1.png"><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-1155" src="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-1.png" alt="Decay" width="600" height="371" srcset="https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-1.png 600w, https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-1-300x186.png 300w" sizes="(max-width: 600px) 100vw, 600px" /></a></p>
+<p>Looking at the numberÂ sequence, we can generalize it pretty easily to:</p>
+<p class="ql-center-displayed-equation" style="line-height: 39px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-212aa045a934d4db06cc808ad7dca4be_l3.png" height="39" width="116" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#32;&#43;&#32;&#49;&#41;&#32;&#61;&#32;&#92;&#102;&#114;&#97;&#99;&#123;&#97;&#40;&#116;&#41;&#125;&#123;&#50;&#125; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>Or for an arbitrary rate rate r in the range (0, 1):</p>
+<p class="ql-center-displayed-equation" style="line-height: 18px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-6de2416af3d4bc34942b1e0ffbf1eb0f_l3.png" height="18" width="121" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#32;&#43;&#32;&#49;&#41;&#32;&#61;&#32;&#97;&#40;&#116;&#41;&#32;&#114; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>What happens if we look more than one step ahead of the current value?</p>
+<p class="ql-center-displayed-equation" style="line-height: 102px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-76ed93882642d6a0de0bc1e4ae8f34a3_l3.png" height="102" width="152" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#32;&#43;&#32;&#50;&#41;&#32;&#38;&#61;&#32;&#97;&#40;&#116;&#32;&#43;&#32;&#49;&#41;&#32;&#114;&#32;&#92;&#92; &#38;&#61;&#32;&#97;&#40;&#116;&#41;&#32;&#114;&#94;&#50;&#32;&#92;&#92; &#97;&#40;&#116;&#32;&#43;&#32;&#51;&#41;&#32;&#38;&#61;&#32;&#97;&#40;&#116;&#32;&#43;&#32;&#50;&#41;&#32;&#114;&#32;&#92;&#92; &#38;&#61;&#32;&#97;&#40;&#116;&#41;&#32;&#114;&#94;&#51; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>I hope the pattern is clear here, so we can say even more generally:</p>
+<p class="ql-center-displayed-equation" style="line-height: 18px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-4c30a8bb513b3d97fa4eb516dee61ddf_l3.png" height="18" width="132" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#32;&#43;&#32;&#110;&#41;&#32;&#61;&#32;&#97;&#40;&#116;&#41;&#32;&#92;&#115;&#112;&#97;&#99;&#101;&#32;&#114;&#94;&#110; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>This means that we can take our value at our current time <strong>t</strong> and calculate the value for an arbitrary time in the future <strong>t</strong> + <strong>n</strong>. It&#8217;s crucial to realize here that <strong>n</strong> doesn&#8217;t have to be an integer value, so it&#8217;s quite fine to use deltaTime here. This means that we can now write a frame-rate aware function that will damp to zero and use it inside our variable rate update functions</p>
+<pre class="brush: csharp; title: ; notranslate" title="">
+// Smoothing rate dictates the proportion of source remaining after one second
+//
+public static float Damp(float source, float smoothing, float dt)
+{
+    return source * Mathf.Pow(smoothing, dt);
+}
+
+private void Update()
+{
+    a = Damp(a, 0.5f, Time.deltaTime);
+}
+
+// or
+
+private void FixedUpdate()
+{
+    a = Damp(a, 0.5f, Time.fixedDeltaTime);
+}
+</pre>
+<h2>WhatÂ About B?</h2>
+<p>I hear you &#8211; what if you want to go from a value <strong>a</strong> to a value <strong>b</strong> rather than to zero? The key thing to realise here is that it&#8217;s just a shift of the graph on the y-axis. If we&#8217;re now damping from 20 to 10 then it looks like this:</p>
+<p><a href="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-2.png"><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-1158" src="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-2.png" alt="image (2)" width="600" height="371" srcset="https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-2.png 600w, https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-2-300x186.png 300w" sizes="(max-width: 600px) 100vw, 600px" /></a></p>
+<p>So we need to add damp using (<strong>a</strong> &#8211; <strong>b</strong>) and then add <strong>b</strong> back on afterwards. Let&#8217;s alter our damping function to do this:</p>
+<p class="ql-center-displayed-equation" style="line-height: 71px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-83bf8840a3c1c3f637108e9e7d631819_l3.png" height="71" width="223" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#32;&#43;&#32;&#110;&#41;&#32;&#38;&#61;&#32;&#98;&#32;&#43;&#32;&#40;&#97;&#40;&#116;&#41;&#32;&#45;&#32;&#98;&#41;&#32;&#114;&#94;&#110;&#32;&#92;&#92; &#38;&#61;&#32;&#98;&#32;&#45;&#32;&#98;&#32;&#114;&#94;&#110;&#32;&#43;&#32;&#97;&#40;&#116;&#41;&#32;&#114;&#94;&#110;&#32;&#92;&#92; &#38;&#61;&#32;&#98;&#32;&#40;&#49;&#32;&#45;&#32;&#114;&#94;&#110;&#41;&#32;&#43;&#32;&#97;&#40;&#116;&#41;&#32;&#114;&#94;&#110; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>This should be looking pretty familiar&#8230; It&#8217;s in the same form as a standard Lerp but with an exponent on the rate parameter:</p>
+<pre class="brush: plain; title: ; notranslate" title="">
+a(t + n) = Lerp(b, a(t), Pow(r, n))
+</pre>
+<p>You&#8217;ll probably notice here that the parameters are not in the order you might expect, but this is easy to fix since:</p>
+<pre class="brush: plain; title: ; notranslate" title="">
+Lerp(a, b, t) = Lerp(b, a, 1 - t)
+</pre>
+<p>Therefore:</p>
+<pre class="brush: plain; title: ; notranslate" title="">
+a(t + n) = Lerp(a(t), b, 1 - Pow(r, n))
+</pre>
+<p>We can write this code directly, or probably a better idea is to wrap it up into a function which will do frame-rate aware damping between two arbitrary values:</p>
+<pre class="brush: csharp; title: ; notranslate" title="">
+// Smoothing rate dictates the proportion of source remaining after one second
+//
+public static float Damp(float source, float target, float smoothing, float dt)
+{
+    return Mathf.Lerp(source, target, 1 - Mathf.Pow(smoothing, dt))
+}
+</pre>
+<p>A smoothing rate of zero will give you back the target value (i.e. no smoothing), and a rate of 1 is technically not allowed, but will just give you back the source value (i.e. infinite smoothing). Note that this is the opposite of the way a lerp parameter works, but if you so desire, you can just use additive inverse of the smoothing parameter inside the Pow.</p>
+<h2>Exponential Decay</h2>
+<p>The keen-eyed among you may have looked at the graph and thought that it looks awfully like an exponential decay function. You would be right since it actually <strong>is</strong> an exponential decay function. To see why, let&#8217;s go back to the damping function without <strong>b</strong> in it:</p>
+<p class="ql-center-displayed-equation" style="line-height: 18px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-479850eaf79a648ed8855b03a764689f_l3.png" height="18" width="132" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#32;&#43;&#32;&#110;&#41;&#32;&#61;&#32;&#97;&#40;&#116;&#41;&#32;&#114;&#94;&#110; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>Now let&#8217;s compare this to the formula for exponential decay:</p>
+<p class="ql-center-displayed-equation" style="line-height: 21px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-2d8269da69a72a632f4e0b3a41aad3cf_l3.png" height="21" width="150" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#32;&#43;&#32;&#110;&#41;&#32;&#61;&#32;&#97;&#40;&#116;&#41;&#32;&#101;&#94;&#123;&#45;&#92;&#108;&#97;&#109;&#98;&#100;&#97;&#32;&#110;&#125; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>Let&#8217;s equate these and see what happens</p>
+<p class="ql-center-displayed-equation" style="line-height: 79px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-c31e804bb978057296be81d8efd3603e_l3.png" height="79" width="134" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#97;&#40;&#116;&#41;&#32;&#114;&#94;&#110;&#32;&#38;&#61;&#32;&#97;&#40;&#116;&#41;&#32;&#101;&#94;&#123;&#45;&#92;&#108;&#97;&#109;&#98;&#100;&#97;&#32;&#110;&#125;&#32;&#92;&#92; &#114;&#94;&#110;&#32;&#38;&#61;&#32;&#101;&#94;&#123;&#45;&#92;&#108;&#97;&#109;&#98;&#100;&#97;&#32;&#110;&#125;&#32;&#92;&#92; &#38;&#61;&#32;&#40;&#101;&#94;&#123;&#45;&#92;&#108;&#97;&#109;&#98;&#100;&#97;&#125;&#41;&#94;&#110; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>Therefore</p>
+<p class="ql-center-displayed-equation" style="line-height: 47px;"><span class="ql-right-eqno"> &nbsp; </span><span class="ql-left-eqno"> &nbsp; </span><img decoding="async" loading="lazy" src="https://www.rorydriscoll.com/wp-content/ql-cache/quicklatex.com-5292df413ab46577222c088eb1105de1_l3.png" height="47" width="87" class="ql-img-displayed-equation " alt=" &#92;&#98;&#101;&#103;&#105;&#110;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; &#114;&#32;&#38;&#61;&#32;&#101;&#94;&#123;&#45;&#92;&#108;&#97;&#109;&#98;&#100;&#97;&#125;&#32;&#92;&#92; &#92;&#108;&#97;&#109;&#98;&#100;&#97;&#32;&#38;&#61;&#32;&#45;&#92;&#108;&#110;&#40;&#114;&#41; &#92;&#101;&#110;&#100;&#123;&#97;&#108;&#105;&#103;&#110;&#42;&#125; " title="Rendered by QuickLaTeX.com"/></p>
+<p>So an alternative way of expressing the damping function is to parameterize using lambda. This now has a range between zero and infinity, which nicely expresses the fact that you can never actually reach b when damping.</p>
+<pre class="brush: csharp; title: ; notranslate" title="">
+public static float Damp(float a, float b, float lambda, float dt)
+{
+    return Mathf.Lerp(a, b, 1 - Mathf.Exp(-lambda * dt))
+}
+</pre>
+<p>If you look around at other code, you&#8217;ll see the exponential decay form used commonly, but just know that it&#8217;s just another form of the frame-rate aware Lerp (or the other way around, depending on how you look at it).</p>
+<p>Below is a graph showing both forms of damping with lambda calculated from the smoothing rate accordingly. As you can see, they both perfectly match.</p>
+<p><a rel="attachment wp-att-1165" href="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-5.png"><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-1165" src="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-5.png" alt="image (5)" width="600" height="371" srcset="https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-5.png 600w, https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-5-300x186.png 300w" sizes="(max-width: 600px) 100vw, 600px" /></a></p>
+<p>Finally, here is the same graph, but this time with a random time interval used.</p>
+<p><a rel="attachment wp-att-1166" href="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-4.png"><img decoding="async" loading="lazy" class="aligncenter size-full wp-image-1166" src="http://www.rorydriscoll.com/wp-content/uploads/2016/03/image-4.png" alt="image (4)" width="600" height="371" srcset="https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-4.png 600w, https://www.rorydriscoll.com/wp-content/uploads/2016/03/image-4-300x186.png 300w" sizes="(max-width: 600px) 100vw, 600px" /></a></p>
+<h2>Summary</h2>
+<ul>
+<li>Don&#8217;t use plain Lerp for damping inside Update or FixedUpdate.</li>
+<li>Be careful about using Lerp inside FixedUpdate and be sure that the result will be interpolated or extrapolated.</li>
+<li>Prefer to use a frame-rate aware damping function when possible, even inside FixedUpdate since it will allow you to change the fixed update rate without retuning your damping.</li>
+</ul>
+<p>I hope this clears up some of the confusion over how to use Lerp correctly when damping a value.</p>
+	</div><!-- .entry-content -->
+	<footer class="entry-footer">
+		<span class="cat-links"><i class="fa fa-folder-o"></i><a href="https://www.rorydriscoll.com/category/general/" rel="category tag">General</a></span>	</footer><!-- .entry-footer -->
+</article><!-- #post-## -->
+	<nav class="navigation post-navigation" aria-label="Posts">
+		<h2 class="screen-reader-text">Post navigation</h2>
+		<div class="nav-links"><div class="nav-previous"><a href="https://www.rorydriscoll.com/2013/11/22/physically-based-shading/" rel="prev">Physically-Based Shading</a></div><div class="nav-next"><a href="https://www.rorydriscoll.com/2016/10/14/ai-steering/" rel="next">AI Steering</a></div></div>
+	</nav><div id="comments" class="comments-area">
+
+			<h2 class="comments-title">
+			2 Thoughts to &ldquo;Frame Rate Independent Damping using Lerp&rdquo;        </h2>
+				<ol class="comment-list">
+			        <li        class="comment even thread-even depth-1" id="comment-7719">
+                    <div id="div-comment-7719" class="comment-body clearfix">
+                <div class="comment-author vcard">
+            <img alt='' src='https://secure.gravatar.com/avatar/d480dae7cd8c25261d3e8812839b92f4?s=64&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/d480dae7cd8c25261d3e8812839b92f4?s=128&#038;d=mm&#038;r=g 2x' class='avatar avatar-64 photo' height='64' width='64' loading='lazy' decoding='async'/>            <cite class="fn">Peter Pimley</cite>        </div>
+                <div class="comment-meta commentmetadata">
+            <a href="https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/#comment-7719">
+                <i class="fa fa-clock-o"></i>
+                March 9, 2016 at 1:57 am            </a>
+                    </div>
+        <p>A neat and little-known trick is that if you query Time.deltaTime during FixedUpdate, it will return the Time.fixedDeltaTime value [1].  So generally you can use Time.deltaTime everywhere, and move code between FixedUpdate and Update without having to do a search-and-replace.</p>
+<p>[1] <a href="http://docs.unity3d.com/ScriptReference/Time-deltaTime.html" rel="nofollow ugc">http://docs.unity3d.com/ScriptReference/Time-deltaTime.html</a>  &#8220;When called from inside MonoBehaviour&#8217;s FixedUpdate, returns the fixed framerate delta time.&#8221;</p>
+<p>(This is in version 5.3.1.  It may have changed in the past and it may change in the future)</p>
+        <div class="reply">
+                    </div>
+                    </div>
+        </li><!-- #comment-## -->
+        <li        class="comment odd alt thread-odd thread-alt depth-1" id="comment-7721">
+                    <div id="div-comment-7721" class="comment-body clearfix">
+                <div class="comment-author vcard">
+            <img alt='' src='https://secure.gravatar.com/avatar/45fcf721e5c82e099bc6dd994088fa4f?s=64&#038;d=mm&#038;r=g' srcset='https://secure.gravatar.com/avatar/45fcf721e5c82e099bc6dd994088fa4f?s=128&#038;d=mm&#038;r=g 2x' class='avatar avatar-64 photo' height='64' width='64' loading='lazy' decoding='async'/>            <cite class="fn">Matt Arrington</cite>        </div>
+                <div class="comment-meta commentmetadata">
+            <a href="https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/#comment-7721">
+                <i class="fa fa-clock-o"></i>
+                March 16, 2016 at 9:47 pm            </a>
+                    </div>
+        <p>I&#8217;ve used the log method  you describe. I would like to point out that multiplying by delta time should be ok! All the delta times should sum to 1.0 over a 1 second period, If not then something is seriously wrong with the game engine clock. A simple clamp is needed for the last frame that could  potentially straddle the 1 second mark,  (or what ever duration the leap occurs) Fixed update makes this more accurate  as each time slice is the same value, and the leap should never lag even if  there was a large processing  spike and frame rate dropped .</p>
+        <div class="reply">
+                    </div>
+                    </div>
+        </li><!-- #comment-## -->
+		</ol><!-- .comment-list -->
+				<p class="no-comments">Comments are closed.</p>
+	</div><!-- #comments -->
+		</main><!-- #main -->
+	</div><!-- #primary -->
+    <div id="secondary-right" class="widget-area sidebar secondary-sidebar float-right" role="complementary">
+        <div id="sidebar-section-top" class="widget-area sidebar clearfix">
+			<aside id="categories-118636211" class="widget widget_categories"><h3 class="widget-title"><span>Categories</span></h3>
+			<ul>
+					<li class="cat-item cat-item-17"><a href="https://www.rorydriscoll.com/category/addins/">Addins</a>
+</li>
+	<li class="cat-item cat-item-18"><a href="https://www.rorydriscoll.com/category/ai/">AI</a>
+</li>
+	<li class="cat-item cat-item-16"><a href="https://www.rorydriscoll.com/category/arduino/">Arduino</a>
+</li>
+	<li class="cat-item cat-item-12"><a href="https://www.rorydriscoll.com/category/c-35/">C# 3.5</a>
+</li>
+	<li class="cat-item cat-item-5"><a href="https://www.rorydriscoll.com/category/c/">C++</a>
+</li>
+	<li class="cat-item cat-item-11"><a href="https://www.rorydriscoll.com/category/general/">General</a>
+</li>
+	<li class="cat-item cat-item-13"><a href="https://www.rorydriscoll.com/category/graphics/global-illumination/">Global Illumination</a>
+</li>
+	<li class="cat-item cat-item-8"><a href="https://www.rorydriscoll.com/category/graphics/">Graphics</a>
+</li>
+	<li class="cat-item cat-item-14"><a href="https://www.rorydriscoll.com/category/graphics/global-illumination/irradiance-caching/">Irradiance Caching</a>
+</li>
+	<li class="cat-item cat-item-4"><a href="https://www.rorydriscoll.com/category/mockitnow/">MockItNow</a>
+</li>
+	<li class="cat-item cat-item-1"><a href="https://www.rorydriscoll.com/category/uncategorized/">Uncategorized</a>
+</li>
+			</ul>
+
+			</aside>
+		<aside id="recent-posts-2" class="widget widget_recent_entries">
+		<h3 class="widget-title"><span>Recent Posts</span></h3>
+		<ul>
+											<li>
+					<a href="https://www.rorydriscoll.com/2016/10/14/ai-steering/">AI Steering</a>
+									</li>
+											<li>
+					<a href="https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/" aria-current="page">Frame Rate Independent Damping using Lerp</a>
+									</li>
+											<li>
+					<a href="https://www.rorydriscoll.com/2013/11/22/physically-based-shading/">Physically-Based Shading</a>
+									</li>
+											<li>
+					<a href="https://www.rorydriscoll.com/2012/01/22/derivative-map-artifacts/">Derivative Map Artifacts</a>
+									</li>
+											<li>
+					<a href="https://www.rorydriscoll.com/2012/01/15/derivative-maps-vs-normal-maps/">Derivative Maps vs Normal Maps</a>
+									</li>
+					</ul>
+
+		</aside>        </div>
+    </div>
+        </div><!-- #content -->
+        </div><!-- content-wrapper-->
+            <div class="clearfix"></div>
+        <footer id="colophon" class="site-footer" role="contentinfo">
+            <div class="wrapper footer-wrapper">
+                <div class="footer-copyright border text-center">
+                                            <p>AcmeThemes &copy; 2015</p>
+                                        <div class="site-info">
+                    <a href="https://wordpress.org/">Proudly powered by WordPress</a>
+                    <span class="sep"> | </span>
+                    Theme: AcmeBlog by <a href="http://www.acmethemes.com/" rel="designer">Acme Themes</a>                    </div><!-- .site-info -->
+                </div>
+            </div><!-- footer-wrapper-->
+        </footer><!-- #colophon -->
+            </div><!-- #page -->
+    <script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shCore.js?ver=3.0.9b' id='syntaxhighlighter-core-js'></script>
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushCSharp.js?ver=3.0.9b' id='syntaxhighlighter-brush-csharp-js'></script>
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/scripts/shBrushPlain.js?ver=3.0.9b' id='syntaxhighlighter-brush-plain-js'></script>
+<script type='text/javascript'>
+	(function(){
+		var corecss = document.createElement('link');
+		var themecss = document.createElement('link');
+		var corecssurl = "https://www.rorydriscoll.com/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/styles/shCore.css?ver=3.0.9b";
+		if ( corecss.setAttribute ) {
+				corecss.setAttribute( "rel", "stylesheet" );
+				corecss.setAttribute( "type", "text/css" );
+				corecss.setAttribute( "href", corecssurl );
+		} else {
+				corecss.rel = "stylesheet";
+				corecss.href = corecssurl;
+		}
+		document.head.appendChild( corecss );
+		var themecssurl = "https://www.rorydriscoll.com/wp-content/plugins/syntaxhighlighter/syntaxhighlighter3/styles/shThemeDefault.css?ver=3.0.9b";
+		if ( themecss.setAttribute ) {
+				themecss.setAttribute( "rel", "stylesheet" );
+				themecss.setAttribute( "type", "text/css" );
+				themecss.setAttribute( "href", themecssurl );
+		} else {
+				themecss.rel = "stylesheet";
+				themecss.href = themecssurl;
+		}
+		document.head.appendChild( themecss );
+	})();
+	SyntaxHighlighter.config.strings.expandSource = '+ expand source';
+	SyntaxHighlighter.config.strings.help = '?';
+	SyntaxHighlighter.config.strings.alert = 'SyntaxHighlighter\n\n';
+	SyntaxHighlighter.config.strings.noBrush = 'Can\'t find brush for: ';
+	SyntaxHighlighter.config.strings.brushNotHtmlScript = 'Brush wasn\'t configured for html-script option: ';
+	SyntaxHighlighter.defaults['pad-line-numbers'] = false;
+	SyntaxHighlighter.defaults['toolbar'] = false;
+	SyntaxHighlighter.all();
+
+	// Infinite scroll support
+	if ( typeof( jQuery ) !== 'undefined' ) {
+		jQuery( function( $ ) {
+			$( document.body ).on( 'post-load', function() {
+				SyntaxHighlighter.highlight();
+			} );
+		} );
+	}
+</script>
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/themes/acmeblog/assets/library/bxslider/js/jquery.bxslider.js?ver=4.2.51' id='bxslider-js'></script>
+<script type='text/javascript' src='https://www.rorydriscoll.com/wp-content/themes/acmeblog/assets/js/acmeblog-custom.js?ver=1.0.1' id='acmeblog-custom-js'></script>
+</body>
+</html>

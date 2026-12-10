@@ -1,0 +1,474 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml/"><!-- InstanceBegin template="/Templates/mathsAlgebra.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" --> 
+<title>Maths - Matrix algebra - Inverse 4x4 - Martin Baker</title>
+<script type="text/javascript"><!--
+var last = new Array(16);
+
+function calcResult(input)
+{
+ last[0] = input.m11.value;
+ last[1] = input.m12.value;
+ last[2] = input.m13.value;
+ last[3] = input.m14.value;
+ last[4] = input.m21.value;
+ last[5] = input.m22.value;
+ last[6] = input.m23.value;
+ last[7] = input.m24.value;
+ last[8] = input.m31.value;
+ last[9] = input.m32.value;
+ last[10] = input.m33.value;
+ last[11] = input.m34.value;
+ last[12] = input.m41.value;
+ last[13] = input.m42.value;
+ last[14] = input.m43.value;
+ last[15] = input.m44.value;
+ 
+ det =
+ last[3] * last[6] * last[9] * last[12]-
+ last[2] * last[7] * last[9] * last[12]-
+ last[3] * last[5] * last[10] * last[12]+
+ last[1] * last[7] * last[10] * last[12]+
+ last[2] * last[5] * last[11] * last[12]-
+ last[1] * last[6] * last[11] * last[12]-
+ last[3] * last[6] * last[8] * last[13]+
+ last[2] * last[7] * last[8] * last[13]+
+ last[3] * last[4] * last[10] * last[13]-
+ last[0] * last[7] * last[10] * last[13]-
+ last[2] * last[4] * last[11] * last[13]+
+ last[0] * last[6] * last[11] * last[13]+
+ last[3] * last[5] * last[8] * last[14]-
+ last[1] * last[7] * last[8] * last[14]-
+ last[3] * last[4] * last[9] * last[14]+
+ last[0] * last[7] * last[9] * last[14]+
+ last[1] * last[4] * last[11] * last[14]-
+ last[0] * last[5] * last[11] * last[14]-
+ last[2] * last[5] * last[8] * last[15]+
+ last[1] * last[6] * last[8] * last[15]+
+ last[2] * last[4] * last[9] * last[15]-
+ last[0] * last[6] * last[9] * last[15]-
+ last[1] * last[4] * last[10] * last[15]+
+ last[0] * last[5] * last[10] * last[15]
+ 
+ if (det == 0) {
+   input.result.value = "det=zero";
+   return;
+ }
+ input.result.value = "done";
+
+   input.m11.value = (last[6]*last[11]*last[13] -
+   last[7]*last[10]*last[13] +
+   last[7]*last[9]*last[14] -
+   last[5]*last[11]*last[14] -
+   last[6]*last[9]*last[15] +
+   last[5]*last[10]*last[15])/det;
+   input.m12.value = (last[3]*last[10]*last[13] -
+   last[2]*last[11]*last[13] -
+   last[3]*last[9]*last[14] +
+   last[1]*last[11]*last[14] +
+   last[2]*last[9]*last[15] -
+   last[1]*last[10]*last[15])/det;
+   input.m13.value = (last[2]*last[7]*last[13] -
+   last[3]*last[6]*last[13] +
+   last[3]*last[5]*last[14] -
+   last[1]*last[7]*last[14] -
+   last[2]*last[5]*last[15] +
+   last[1]*last[6]*last[15])/det;
+   input.m14.value = (last[3]*last[6]*last[9] -
+   last[2]*last[7]*last[9] -
+   last[3]*last[5]*last[10] +
+   last[1]*last[7]*last[10] +
+   last[2]*last[5]*last[11] -
+   last[1]*last[6]*last[11])/det;
+   input.m21.value = (last[7]*last[10]*last[12] -
+   last[6]*last[11]*last[12] -
+   last[7]*last[8]*last[14] +
+   last[4]*last[11]*last[14] +
+   last[6]*last[8]*last[15] -
+   last[4]*last[10]*last[15])/det;
+   input.m22.value = (last[2]*last[11]*last[12] -
+   last[3]*last[10]*last[12] +
+   last[3]*last[8]*last[14] -
+   last[0]*last[11]*last[14] -
+   last[2]*last[8]*last[15] +
+   last[0]*last[10]*last[15])/det;
+   input.m23.value = (last[3]*last[6]*last[12] -
+   last[2]*last[7]*last[12] -
+   last[3]*last[4]*last[14] +
+   last[0]*last[7]*last[14] +
+   last[2]*last[4]*last[15] -
+   last[0]*last[6]*last[15])/det;
+   input.m24.value = (last[2]*last[7]*last[8] -
+   last[3]*last[6]*last[8] +
+   last[3]*last[4]*last[10] -
+   last[0]*last[7]*last[10] -
+   last[2]*last[4]*last[11] +
+   last[0]*last[6]*last[11])/det;
+   input.m31.value = (last[5]*last[11]*last[12] -
+   last[7]*last[9]*last[12] +
+   last[7]*last[8]*last[13] -
+   last[4]*last[11]*last[13] -
+   last[5]*last[8]*last[15] +
+   last[4]*last[9]*last[15])/det;
+   input.m32.value = (last[3]*last[9]*last[12] -
+   last[1]*last[11]*last[12] -
+   last[3]*last[8]*last[13] +
+   last[0]*last[11]*last[13] +
+   last[1]*last[8]*last[15] -
+   last[0]*last[9]*last[15])/det;
+   input.m33.value = (last[1]*last[7]*last[12] -
+   last[3]*last[5]*last[12] +
+   last[3]*last[4]*last[13] -
+   last[0]*last[7]*last[13] -
+   last[1]*last[4]*last[15] +
+   last[0]*last[5]*last[15])/det;
+   input.m34.value = (last[3]*last[5]*last[8] -
+   last[1]*last[7]*last[8] -
+   last[3]*last[4]*last[9] +
+   last[0]*last[7]*last[9] +
+   last[1]*last[4]*last[11] -
+   last[0]*last[5]*last[11])/det;
+   input.m41.value = (last[6]*last[9]*last[12] -
+   last[5]*last[10]*last[12] -
+   last[6]*last[8]*last[13] +
+   last[4]*last[10]*last[13] +
+   last[5]*last[8]*last[14] -
+   last[4]*last[9]*last[14])/det;
+   input.m42.value = (last[1]*last[10]*last[12] -
+   last[2]*last[9]*last[12] +
+   last[2]*last[8]*last[13] -
+   last[0]*last[10]*last[13] -
+   last[1]*last[8]*last[14] +
+   last[0]*last[9]*last[14])/det;
+   input.m43.value = (last[2]*last[5]*last[12] -
+   last[1]*last[6]*last[12] -
+   last[2]*last[4]*last[13] +
+   last[0]*last[6]*last[13] +
+   last[1]*last[4]*last[14] -
+   last[0]*last[5]*last[14])/det;
+   input.m44.value = (last[1]*last[6]*last[8] -
+   last[2]*last[5]*last[8] +
+   last[2]*last[4]*last[9] -
+   last[0]*last[6]*last[9] -
+   last[1]*last[4]*last[10] +
+   last[0]*last[5]*last[10])/det;
+}
+
+function back(input)
+{
+ input.m11.value = last[0];
+ input.m12.value = last[1];
+ input.m13.value = last[2];
+ input.m14.value = last[3];
+ input.m21.value = last[4];
+ input.m22.value = last[5];
+ input.m23.value = last[6];
+ input.m24.value = last[7];
+ input.m31.value = last[8];
+ input.m32.value = last[9];
+ input.m33.value = last[10];
+ input.m34.value = last[11];
+ input.m41.value = last[12];
+ input.m42.value = last[13];
+ input.m43.value = last[14];
+ input.m44.value = last[15];
+}
+
+function clr(input)
+{
+ input.result.value = "clear";
+ input.m11.value = "1";
+ input.m12.value = "0";
+ input.m13.value = "0";
+ input.m14.value = "0";
+ input.m21.value = "0";
+ input.m22.value = "1";
+ input.m23.value = "0";
+ input.m24.value = "0";
+ input.m31.value = "0";
+ input.m32.value = "0";
+ input.m33.value = "1";
+ input.m34.value = "0";
+ input.m41.value = "0";
+ input.m42.value = "0";
+ input.m43.value = "0";
+ input.m44.value = "1";
+}
+
+//--></script><!-- InstanceEndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!-- InstanceBeginEditable name="keywords" -->
+<meta name="Keywords" content="maths math matrix algebra inverse four dimention 44 4*4 4D" />
+<!-- InstanceEndEditable -->
+<link href="../../../../../../navigation.css" rel="stylesheet" type="text/css" />
+<!-- InstanceParam name="books" type="boolean" value="true" -->
+<style type="text/css">
+<!--
+.style1 {font-weight: bold}
+-->
+</style>
+
+</head>
+<body>
+<nav>
+<table width="644" border="0" cellspacing="0" id="nav">
+  <tr id="nav">
+  <td id="algebraNavx"><a href="../../../../index.htm" title="algebra" target="_top">algebra</a></td>
+  <td id="geomNav"><a href="../../../../../geometry/index.htm" title="geometry" target="_top">geometry</a></td>
+  <td id="topoNav"><a href="../../../../../topology/index.htm" title="topology" target="_top">topology</a></td>
+  <td id="abstNav"><a href="../../../../../discrete/index.htm" title="abstract maths" target="_top">abstract</a></td>
+  <td id="mathNav"><a href="../../../../../proof/index.htm" title="mathematical proofs" target="_top">proofs</a></td>
+  <td id="softwareNav"><a href="../../../../../../software/index.htm" title="computing mathematical structures" target="_top">computing</a></td>
+  <td id="artNav"><a href="../../../../../../applications/index.htm" title="related topics" target="_top">applications</a></td>
+  <td id="copyrightNav"><a href="../../../../../../site/index.htm" title="about site" target="_top">about site</a></td>
+  </tr>
+</table>
+<!-- InstanceBeginEditable name="banner" -->
+<pre id=nav><img id="nav" src="../../../../../../b/banner25.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="algebraNav"><a href="../../../index.htm" title="index" target="_top"><img src="../../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="algebraNav"><a href="../../../../equations/index.htm" title="equations" target="_top">equations</a></td>
+<td id="algebraNav"><a href="../../../../multidimensional/index.htm" title="multi-dimensional algebra" target="_top">multi-dim</a></td>
+<td id="algebraNav"><a href="../../../../vectors/index.htm" title="vector algbra" target="_top">vector</a></td>
+<td id="algebraNavx"><a href="../../../../matrix/index.htm" title="matrix algbra" target="_top">matrix</a></td>
+<td id="algebraNav"><a href="../../../../realNormedAlgebra/index.htm" title="complex numbers and quaternions" target="_top">complex</a></td>
+<td id="algebraNav"><a href="../../../../clifford/index.htm" title="clifford / goemetric algebra" target="_top">clifford</a></td>
+<td id="algebraNav"><a href="../../../../universal/index.htm" title="universal algebra" target="_top">universal</a></td>
+</table>
+<pre id=nav><img id="nav" src="../../../../../../b/banner54.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="algebraNav"><a href="../../../index.htm" title="index" target="_top"><img src="../../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="algebraNav"><a href="../../../transforms/index.htm" title="transforms" target="_top">transforms</a></td>
+<td id="algebraNav"><a href="../../../arithmetic/index.htm" title="arithmetic" target="_top">arithmetic</a></td>
+<td id="algebraNavx"><a href="../../../functions/index.htm" title="functions" target="_top">functions</a></td>
+<td id="algebraNav"><a href="../../../orthogonal/index.htm" title="orthogonal" target="_top">orthogonal</a></td>
+<td id="algebraNav"><a href="../../../theory/index.htm" title="matrix theory" target="_top">theory</a></td>
+<td id="algebraNav"><a href="../../../resources/index.htm" title="resources" target="_top">resources</a></td>
+<td id="algebraNav"><a href="../../../tensor/index.htm" title="tensor" target="_top">tensors</a></td>
+</tr>
+</table>
+<pre id=nav><img id="nav" src="../../../../../../b/banner45.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="algebraNav"><a href="../../index.htm" title="index" target="_top"><img src="../../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="algebraNav"><a href="../../determinant/index.htm" title="determinant" target="_top">determinant</a></td>
+<td id="algebraNav"><a href="../../eigenv/index.htm" title="eigenvectors and eigenvalues" target="_top">eigenvectors</a></td>
+<td id="algebraNav"><a href="../../trace/index.htm" title="trace martix" target="_top">trace</a></td>
+<td id="algebraNavx"><a href="../../inverse/index.htm" title="inverse" target="_top">inverse</a></td>
+<td id="algebraNav"><a href="../../diagonalise/index.htm" title="diagonalise" target="_top">diagonalise</a></td>
+<td id="algebraNav"><a href="../../skew/index.htm" title="skew symmetric matrix" target="_top">skew</a></td>
+<td id="algebraNav"><a href="../../root/index.htm" title="square root of matrix" target="_top">root</a></td>
+</tr>
+</table>
+<pre id=nav><img id="nav" src="../../../../../../b/banner54.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="algebraNav"><a href="../index.htm" title="index" target="_top"><img src="../../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="algebraNav"><a href="../twoD/index.htm" title="two dimentional" target="_top">2D</a></td>
+<td id="algebraNav"><a href="../threeD/index.htm" title="three dimentional" target="_top">3D</a></td>
+<td id="algebraNavx"><a href="../fourD/index.htm" title="four dimentional" target="_top">4D</a></td>
+<td id="algebraNav"><a href="../transpose/index.htm" title="transpose matrix" target="_top">transpose</a></td>
+<td id="algebraNave">&nbsp;</td>
+<td id="algebraNave">&nbsp;</td>
+<td id="algebraNave">&nbsp;</td>
+</tr>
+</table>
+<!-- InstanceEndEditable -->
+</nav>
+<h1><!-- InstanceBeginEditable name="title" -->Maths - Matrix algebra - Inverse 4&times;4 <!-- InstanceEndEditable --></h1>
+<div id="topContent">
+<!-- InstanceBeginEditable name="contents" -->
+<div id="main">
+<h2>Prerequisites</h2>
+<p>The concepts  are explained here:</p>
+<ul>
+  <li><a href="../index.htm">Inverse Matrix</a></li>
+  <li><a href="../../determinant/index.htm">Determinants</a></li>
+  </ul>
+<p>&nbsp;</p>
+</div>
+<h2>4 dimensional inverse</h2>
+<pre>public final void invert(Matrix4d m1) {
+   m00 = m12*m23*m31 - m13*m22*m31 + m13*m21*m32 - m11*m23*m32 - m12*m21*m33 + m11*m22*m33;
+   m01 = m03*m22*m31 - m02*m23*m31 - m03*m21*m32 + m01*m23*m32 + m02*m21*m33 - m01*m22*m33;
+   m02 = m02*m13*m31 - m03*m12*m31 + m03*m11*m32 - m01*m13*m32 - m02*m11*m33 + m01*m12*m33;
+   m03 = m03*m12*m21 - m02*m13*m21 - m03*m11*m22 + m01*m13*m22 + m02*m11*m23 - m01*m12*m23;
+   m10 = m13*m22*m30 - m12*m23*m30 - m13*m20*m32 + m10*m23*m32 + m12*m20*m33 - m10*m22*m33;
+   m11 = m02*m23*m30 - m03*m22*m30 + m03*m20*m32 - m00*m23*m32 - m02*m20*m33 + m00*m22*m33;
+   m12 = m03*m12*m30 - m02*m13*m30 - m03*m10*m32 + m00*m13*m32 + m02*m10*m33 - m00*m12*m33;
+   m13 = m02*m13*m20 - m03*m12*m20 + m03*m10*m22 - m00*m13*m22 - m02*m10*m23 + m00*m12*m23;
+   m20 = m11*m23*m30 - m13*m21*m30 + m13*m20*m31 - m10*m23*m31 - m11*m20*m33 + m10*m21*m33;
+   m21 = m03*m21*m30 - m01*m23*m30 - m03*m20*m31 + m00*m23*m31 + m01*m20*m33 - m00*m21*m33;
+   m22 = m01*m13*m30 - m03*m11*m30 + m03*m10*m31 - m00*m13*m31 - m01*m10*m33 + m00*m11*m33;
+   m23 = m03*m11*m20 - m01*m13*m20 - m03*m10*m21 + m00*m13*m21 + m01*m10*m23 - m00*m11*m23;
+   m30 = m12*m21*m30 - m11*m22*m30 - m12*m20*m31 + m10*m22*m31 + m11*m20*m32 - m10*m21*m32;
+   m31 = m01*m22*m30 - m02*m21*m30 + m02*m20*m31 - m00*m22*m31 - m01*m20*m32 + m00*m21*m32;
+   m32 = m02*m11*m30 - m01*m12*m30 - m02*m10*m31 + m00*m12*m31 + m01*m10*m32 - m00*m11*m32;
+   m33 = m01*m12*m20 - m02*m11*m20 + m02*m10*m21 - m00*m12*m21 - m01*m10*m22 + m00*m11*m22;
+   scale(1/m1.determinant());
+}
+
+
+
+   public double determinant() {
+   double value;
+   value =
+   m03*m12*m21*m30 - m02*m13*m21*m30 - m03*m11*m22*m30 + m01*m13*m22*m30+
+   m02*m11*m23*m30 - m01*m12*m23*m30 - m03*m12*m20*m31 + m02*m13*m20*m31+
+   m03*m10*m22*m31 - m00*m13*m22*m31 - m02*m10*m23*m31 + m00*m12*m23*m31+
+   m03*m11*m20*m32 - m01*m13*m20*m32 - m03*m10*m21*m32 + m00*m13*m21*m32+
+   m01*m10*m23*m32 - m00*m11*m23*m32 - m02*m11*m20*m33 + m01*m12*m20*m33+
+   m02*m10*m21*m33 - m00*m12*m21*m33 - m01*m10*m22*m33 + m00*m11*m22*m33;
+   return value;
+   }</pre>
+<h2>Speed Optimisation</h2>
+<p>The above program is valid for a general 4&times;4 matrix which will work in all circumstances but when the matrix is being used to represent a combined rotation and translation (as described on <a href="../../../../../geometry/affine/matrix4x4/index.htm">this page</a>) then the matrix carries a lot of redundant information. So if we want to speed up the code on this page then, for this case only, we can take advantage  of this redundant information.</p>
+<ul>
+  <li>to invert a pure rotation then we just take the transpose of the 3x3 part of the matrix.</li>
+  <li> to invert a pure translation the we just negate the translation </li>
+</ul>
+<p>So for a combined rotation and translation then we should be able to combine these but with some compensation for the rotation of the translation direction.</p>
+<h2>Calculator</h2>
+<p>The following calculator allows you to calculate the inverse for a 4&times;4 matrix. Enter the values into the matrix and then press &quot;calc inverse &quot; to display the result: </p>
+<form>
+  <table width="314" border="1">
+        <tr>
+          <td width="94"><input name="m11" type="text" value="1" /></td>
+          <td width="95"><input name="m12" type="text" value="0" /></td>
+          <td width="103"><input name="m13" type="text" value="0" /></td>
+          <td width="103"><input name="m14" type="text" value="0" /></td>
+        </tr>
+        <tr>
+          <td width="94"><input name="m21" type="text" value="0" /></td>
+          <td width="95"><input name="m22" type="text" value="1" /></td>
+          <td width="103"><input name="m23" type="text" value="0" /></td>
+          <td width="103"><input name="m24" type="text" value="0" /></td>
+        </tr>
+        <tr>
+          <td width="94"><input name="m31" type="text" value="0" /></td>
+          <td width="95"><input name="m32" type="text" value="0" /></td>
+          <td width="103"><input name="m33" type="text" value="1" /></td>
+          <td width="103"><input name="m34" type="text" value="0" /></td>
+        </tr>
+        <tr>
+          <td width="94"><input name="m41" type="text" value="0" /></td>
+          <td width="95"><input name="m42" type="text" value="0" /></td>
+          <td width="103"><input name="m43" type="text" value="0" /></td>
+          <td width="103"><input name="m44" type="text" value="1" /></td>
+        </tr>
+        <tr>
+          <td><input type="button" name="Submit" value="calc inverse" onclick="calcResult(this.form)" /></td>
+          <td><input name="result" type="text" id="result" value="ready" /></td>
+          <td><input type="button" name="Back" value="back" onclick="back(this.form)" /></td>
+          <td><input type="button" name="Clear" value="clear" onclick="clr(this.form)" /></td>
+        </tr>
+  </table>
+</form>
+<h2>Code - 4 dimensional inverse</h2>
+<pre>public final void invert(Matrix4d m1) {
+   m00 = m12*m23*m31 - m13*m22*m31 + m13*m21*m32 - m11*m23*m32 - m12*m21*m33 + m11*m22*m33;
+   m01 = m03*m22*m31 - m02*m23*m31 - m03*m21*m32 + m01*m23*m32 + m02*m21*m33 - m01*m22*m33;
+   m02 = m02*m13*m31 - m03*m12*m31 + m03*m11*m32 - m01*m13*m32 - m02*m11*m33 + m01*m12*m33;
+   m03 = m03*m12*m21 - m02*m13*m21 - m03*m11*m22 + m01*m13*m22 + m02*m11*m23 - m01*m12*m23;
+   m10 = m13*m22*m30 - m12*m23*m30 - m13*m20*m32 + m10*m23*m32 + m12*m20*m33 - m10*m22*m33;
+   m11 = m02*m23*m30 - m03*m22*m30 + m03*m20*m32 - m00*m23*m32 - m02*m20*m33 + m00*m22*m33;
+   m12 = m03*m12*m30 - m02*m13*m30 - m03*m10*m32 + m00*m13*m32 + m02*m10*m33 - m00*m12*m33;
+   m13 = m02*m13*m20 - m03*m12*m20 + m03*m10*m22 - m00*m13*m22 - m02*m10*m23 + m00*m12*m23;
+   m20 = m11*m23*m30 - m13*m21*m30 + m13*m20*m31 - m10*m23*m31 - m11*m20*m33 + m10*m21*m33;
+   m21 = m03*m21*m30 - m01*m23*m30 - m03*m20*m31 + m00*m23*m31 + m01*m20*m33 - m00*m21*m33;
+   m22 = m01*m13*m30 - m03*m11*m30 + m03*m10*m31 - m00*m13*m31 - m01*m10*m33 + m00*m11*m33;
+   m23 = m03*m11*m20 - m01*m13*m20 - m03*m10*m21 + m00*m13*m21 + m01*m10*m23 - m00*m11*m23;
+   m30 = m12*m21*m30 - m11*m22*m30 - m12*m20*m31 + m10*m22*m31 + m11*m20*m32 - m10*m21*m32;
+   m31 = m01*m22*m30 - m02*m21*m30 + m02*m20*m31 - m00*m22*m31 - m01*m20*m32 + m00*m21*m32;
+   m32 = m02*m11*m30 - m01*m12*m30 - m02*m10*m31 + m00*m12*m31 + m01*m10*m32 - m00*m11*m32;
+   m33 = m01*m12*m20 - m02*m11*m20 + m02*m10*m21 - m00*m12*m21 - m01*m10*m22 + m00*m11*m22;
+   scale(1/m1.determinant());
+}
+
+
+
+   public double determinant() {
+   double value;
+   value =
+   m03*m12*m21*m30 - m02*m13*m21*m30 - m03*m11*m22*m30 + m01*m13*m22*m30+
+   m02*m11*m23*m30 - m01*m12*m23*m30 - m03*m12*m20*m31 + m02*m13*m20*m31+
+   m03*m10*m22*m31 - m00*m13*m22*m31 - m02*m10*m23*m31 + m00*m12*m23*m31+
+   m03*m11*m20*m32 - m01*m13*m20*m32 - m03*m10*m21*m32 + m00*m13*m21*m32+
+   m01*m10*m23*m32 - m00*m11*m23*m32 - m02*m11*m20*m33 + m01*m12*m20*m33+
+   m02*m10*m21*m33 - m00*m12*m21*m33 - m01*m10*m22*m33 + m00*m11*m22*m33;
+   return value;
+   }&nbsp;</pre>
+<h2>Further Information</h2>
+<ul>
+  <li><a href="../../determinant/fourD/index.htm">Determinants for 4D</a></li>
+  <li><a href="../twoD/index.htm">Inverse matrix for 2D</a></li>
+  <li><a href="../threeD/index.htm">Inverse matrix for 3D</a></li>
+  <li><a href="../../../../../geometry/affine/matrix4x4/index.htm">Use of 4&times;4 matrix to represent combined translation and rotation of solid object</a> </li>
+</ul>
+<!-- InstanceEndEditable -->
+<!-- InstanceBeginEditable name="sidebar" -->
+  <div id="sidebar">
+<h3><a href="https://www.euclideanspace.com/" alt="home" target="_top">EuclideanSpace</a></h3>
+  <p><a href="https://www.euclideanspace.com/" target="_top" class="style2" alt="home">home</a></p>
+<img src="../../../../../images/grid09_150.jpg" alt="grid image" width="226" height="150" /></div><!-- InstanceEndEditable -->
+</div>
+
+<hr />
+<table width="100%" border="0">
+  <tr bgcolor="#FFCC00"> 
+    <td colspan="2"> 
+      <div align="center"><b>metadata block</b></div>    </td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td colspan="2"></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>see also:</b></td>
+    <td> <!-- InstanceBeginEditable name="also" --> 
+      <ul>
+        <li></li>
+      </ul>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>Correspondence about this page</b></td>
+    <td><!-- InstanceBeginEditable name="corr" --> 
+      <ul>
+        <li></li>
+      </ul>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td> 
+      <p><b>Book Shop - <!-- InstanceBeginEditable name="fread" --><a href="books.htm" target="_top">Further reading</a><!-- InstanceEndEditable -->.</b></p>
+      <p>Where I can, I have put links to Amazon for books that are relevant to 
+        the subject, click on the appropriate country flag to get more details 
+        of the book or to buy it from them.</p>    </td>
+    <td><!-- InstanceBeginEditable name="books" --><!-- #BeginLibraryItem "/Library/gamesInJava.lbi" --> 
+<p><a href="https://www.amazon.com/exec/obidos/ASIN/1592730051/martinb-20" target="_top"><img src="../../../../../../Library/1592730051.01.TZZZZZZZ.jpg" border="0" alt="cover" hspace="3" vspace="3" width="73" height="90" /></a> 
+  <a href="https://www.amazon.com/exec/obidos/ASIN/1592730051/martinb-20" target="_top"><img src="../../../../../../Library/us50.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.co.uk/exec/obidos/ASIN/1592730051/martinb-21" target="_top"><img src="../../../../../../Library/amazon-uk-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.de/exec/obidos/ASIN/1592730051/martinb0b-21" target="_top"><img src="../../../../../../Library/amazon-de-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.co.jp/exec/obidos/ASIN/1592730051/martinb-22" target="_top"><img src="../../../../../../Library/amazon-jp-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.fr/exec/obidos/ASIN/1592730051/martinb06-21" target="_top"><img src="../../../../../../Library/amazon-fr-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.ca/exec/obidos/ASIN/1592730051/martinb0e-20"><img src="../../../../../../Library/ca-flag.gif" width="30" height="19" border="0" /></a> 
+  Developing Games in Java</p>
+<!-- #EndLibraryItem --><p><a href="../../../../../standards/books/index.htm">Other Math Books</a></p>
+    <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td> 
+      <p><span class="style1"><a href="../../../../../standards/notation/index.htm">Terminology</a> and <a href="../../../../../standards/notation/index.htm">Notation</a></span></p>
+      <p>Specific to this page here:</p>    </td>
+    <td> <!-- InstanceBeginEditable name="terminolgy" --> 
+      <p>&nbsp;</p>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+</table>
+<p>This site may have errors. Don't use for critical systems.</p>
+<p>Copyright (c) 1998-2026 Martin John Baker - All rights reserved - <a href="../../../../../../site/privacy/index.htm">privacy policy</a>.</p>
+</body>
+<!-- InstanceEnd --></html>

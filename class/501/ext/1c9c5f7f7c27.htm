@@ -1,0 +1,819 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "https://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="https://www.w3.org/1999/xhtml/"><!-- InstanceBegin template="/Templates/mathsGeometry.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" --> 
+<title>Maths - Conversion Matrix to Axis Angle - Martin Baker</title>
+<script type="text/javascript"><!--
+function calculate(input)
+{
+var m00 = parseFloat(input.m00.value);
+var m01 = parseFloat(input.m01.value);
+var m02 = parseFloat(input.m02.value);
+var m10 = parseFloat(input.m10.value);
+var m11 = parseFloat(input.m11.value);
+var m12 = parseFloat(input.m12.value);
+var m20 = parseFloat(input.m20.value);
+var m21 = parseFloat(input.m21.value);
+var m22 = parseFloat(input.m22.value);
+var angle=0;
+var x=1;
+var y=0;
+var z=0;
+var epsilon = 0.01; // margin to allow for rounding errors
+if ((Math.abs(m01-m10) < epsilon) && (Math.abs(m02-m20) < epsilon) && (Math.abs(m12-m21) < epsilon)) {
+		// singularity found
+		// first check for identity matrix which must have +1 for all terms in leading diagonal
+		// and zero in other terms
+		if ((Math.abs(m01+m10) < 0.1) && (Math.abs(m02+m20) < 0.1) && (Math.abs(m12+m21) < 0.1) && (Math.abs(m00+m11+m22-3) < 0.1)) {
+			// this singularity is identity matrix so angle = 0
+			// note epsilon is greater in this case since we only have to distinguish between 0 and 180 degrees
+			input.angle.value=0;
+			input.x.value=1;
+			input.y.value=0;
+			input.z.value=0;
+			input.type.value="singularity at angle = 0 so identity matrix";
+			return; // zero angle, arbitrary axis
+		}
+		// otherwise this singularity is angle = 180
+		angle = Math.PI;
+		var xx = (m00+1)/2;
+		var yy = (m11+1)/2;
+		var zz = (m22+1)/2;
+		var xy = (m01+m10)/4;
+		var xz = (m02+m20)/4;
+		var yz = (m12+m21)/4;
+		if ((xx > yy) && (xx > zz)) { // m[0][0] is the largest diagonal term so base result on this
+			if (xx< epsilon) {
+				x = 0;
+				y = 0.7071;
+				z = 0.7071;
+			} else {
+				x = Math.sqrt(xx);
+				y = xy/x;
+				z = xz/x;
+			}
+		} else if (yy > zz) { // m[1][1] is the largest diagonal term so base result on this
+			if (yy< epsilon) {
+				x = 0.7071;
+				y = 0;
+				z = 0.7071;
+			} else {
+				y = Math.sqrt(yy);
+				x = xy/y;
+				z = yz/y;
+			}	
+		} else { // m[2][2] is the largest diagonal term so base result on this
+			if (zz< epsilon) {
+				x = 0.7071;
+				y = 0.7071;
+				z = 0;
+			} else {
+				z = Math.sqrt(zz);
+				x = xz/z;
+				y = yz/z;
+			}
+		}
+		input.angle.value=angle;
+		input.x.value=x;
+		input.y.value=y;
+		input.z.value=z;
+		input.type.value="singularity at angle = 180";
+		return;
+	}
+	var s = Math.sqrt((m21 - m12)*(m21 - m12)+(m02 - m20)*(m02 - m20)+(m10 - m01)*(m10 - m01)); // used to normalise
+	if (Math.abs(s) < 0.001) {
+	  input.angle.value=" ";
+	  input.x.value=" ";
+	  input.y.value=" ";
+	  input.z.value=" ";
+	  input.type.value="matrix not orthogonal";
+	  return;
+	}
+	if (Math.abs(( m00 + m11 + m22 - 1)/2) > 1) {
+	  input.angle.value=" ";
+	  input.x.value=" ";
+	  input.y.value=" ";
+	  input.z.value=" ";
+	  input.type.value="matrix not normalised";
+	  return;
+	}
+	angle = Math.acos(( m00 + m11 + m22 - 1)/2);
+	x = (m21- m12)/s;
+	y = (m02 - m20)/s;
+	z = (m10 - m01)/s;
+	input.angle.value=angle;
+	input.x.value=x;
+	input.y.value=y;
+	input.z.value=z;
+	input.type.value="not singularity s="+s;
+}
+//--></script><!-- InstanceEndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<!-- InstanceBeginEditable name="keywords" -->
+<meta name="Keywords" content="maths math axis angle matrix rotation conversion" />
+<style type="text/css">
+<!--
+.style1 {font-size: small}
+-->
+</style>
+<!-- InstanceEndEditable -->
+<link href="../../../../../navigation.css" rel="stylesheet" type="text/css" />
+<!-- InstanceParam name="books" type="boolean" value="true" -->
+</head>
+<body>
+<nav>
+<table width="644" border="0" cellspacing="0" id="nav">
+  <tr id="nav">
+  <td id="algebraNav"><a href="../../../../algebra/index.htm" title="algebra" target="_top">algebra</a></td>
+  <td id="geomNavx"><a href="../../../index.htm" title="geometry" target="_top">geometry</a></td>
+  <td id="topoNav"><a href="../../../../topology/index.htm" title="topology" target="_top">topology</a></td>
+  <td id="abstNav"><a href="../../../../discrete/index.htm" title="abstract maths" target="_top">abstract</a></td>
+  <td id="mathNav"><a href="../../../../proof/index.htm" title="mathematical proofs" target="_top">proofs</a></td>
+  <td id="softwareNav"><a href="../../../../../software/index.htm" title="computing mathematical structures" target="_top">computing</a></td>
+  <td id="artNav"><a href="../../../../../applications/index.htm" title="related topics" target="_top">applications</a></td>
+  <td id="copyrightNav"><a href="../../../../../site/index.htm" title="about site" target="_top">about site</a></td>
+  </tr>
+</table>
+<!-- InstanceBeginEditable name="banner" --><pre id=nav><img id="nav" src="../../../../../b/banner25.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+  <td rowspan="2" id="geomNav"><a href="../../../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../space/index.htm" title="spaces" target="_top"><br />space</a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../elements/index.htm" title="elements of geometry" target="_top"><br />
+    elements</a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../algGeom/index.htm" title="algebraic geometry" target="_top">algebraic<br />geometry</a></td>
+  <td colspan="3" id="geomNav"><a href="../../../transform/index.htm">transformations</a></td>
+  <td rowspan="2" id="geomNav"><a href="../../../trig/index.htm" title="trigonometry" target="_top"><br />
+    trigonometry</a></td>
+</tr>
+<tr id="nav">
+<td id="geomNavx"><a href="../../../rotations/index.htm" title="rotation transforms" target="_top">rotation</a></td>
+<td id="geomNav"><a href="../../../affine/index.htm" title="affine transforms" target="_top">affine</a></td>
+<td id="geomNav"><a href="../../../transform/index.htm" title="theory of transforms" target="_top">theory</a></td>
+</tr>
+</table><pre id=nav><img id="nav" src="../../../../../b/banner56.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="geomNav"><a href="../../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="geomNav"><a href="../../angles/index.htm" title="angles" target="_top"><br />
+  angles</a></td>
+<td id="geomNav"><a href="../../euler/index.htm" title="euler" target="_top"><br />
+  euler</a></td>
+<td id="geomNav"><a href="../../axisAngle/index.htm" title="axis angle" target="_top"><br />
+  axis angle</a></td>
+<td id="geomNav"><a href="../../directionCosines/index.htm" title="direction cosines" target="_top">direction cosines</a></td>
+<td id="geomNavx"><a href="../../conversions/index.htm" title="convertions" target="_top"><br />
+  convertions</a></td>
+<td id="geomNav"><a href="../../for/index.htm" title="frame-of-reference" target="_top">frame-of-<br />reference</a></td>
+<td id="geomNav"><a href="../../theory/index.htm" title="theory" target="_top">theory</a></td>
+</tr>
+</table><pre id=nav><img id="nav" src="../../../../../b/banner62.gif"/></pre>
+<table width="644" border="0" cellpadding="0" cellspacing="0" id="nav">
+<tr id="nav">
+<td id="geomNav"><a href="../index.htm" title="index" target="_top"><img src="../../../../../b/upMath.png" alt="up" /></a></td>
+<td id="geomNav"><a href="../angleToMatrix/index.htm" title="axis angle to matrix" target="_top">axis angle to matrix</a></td>
+<td id="geomNav"><a href="../angleToQuaternion/index.htm" title="axis angle to quaternion" target="_top">axis angle to quaternion</a></td>
+<td id="geomNav"><a href="../eulerToMatrix/index.htm" title="euler to matrix" target="_top">euler to matrix</a></td>
+<td id="geomNav"><a href="../eulerToQuaternion/index.htm" title="euler to quaternion" target="_top">euler to quaternion</a></td>
+<td id="geomNav"><a href="../matrixToQuaternion/index.htm" title="matrix to quaternion" target="_top">matrix to quaternion</a></td>
+<td id="geomNav"><a href="../eulerToAngle/index.htm" title="euler to axis angle" target="_top">euler to axis angle</a></td>
+<td id="geomNave">&nbsp;</td>
+</tr><tr id="nav">
+<td id="geomNave">&nbsp;</td>
+<td id="geomNavx"><a href="../matrixToAngle/index.htm" title="matrix to axis angle" target="_top">matrix to axis angle</a></td>
+<td id="geomNav"><a href="../quaternionToAngle/index.htm" title="quaternion to axis angle" target="_top">quaternion to axis angle</a></td>
+<td id="geomNav"><a href="../matrixToEuler/index.htm" title="matrix to euler" target="_top">matrix to euler</a></td>
+<td id="geomNav"><a href="../quaternionToEuler/index.htm" title="quaternion to euler" target="_top">quaternion to euler</a></td>
+<td id="geomNav"><a href="../quaternionToMatrix/index.htm" title="quaternion to matrix" target="_top">quaternion to matrix</a></td>
+<td id="geomNav"><a href="../angleToEuler/index.htm" title="axis angle to euler" target="_top">axis angle to euler</a></td>
+<td id="geomNave">&nbsp;</td>
+</tr>
+</table>
+<!-- InstanceEndEditable -->
+</nav>
+<h1><!-- InstanceBeginEditable name="title" -->Maths - Conversion Matrix to Axis Angle<!-- InstanceEndEditable --></h1>
+<div id="topContent">
+<!-- InstanceBeginEditable name="contents" -->
+<div id="main">
+  <h2>Summary of results</h2>
+  <p>A 3&times;3 matrix has 9 numbers therefore it contains replicated information, so there are many ways to derive the rotation from the numbers, here is a possible conversion: </p>
+<p>angle = acos(( m00 + m11 + m22 - 1)/2)<br />
+  x = (m21 - m12)/&radic;((m21 - m12)<sup>2</sup>+(m02 - m20)<sup>2</sup>+(m10 - 
+  m01)<sup>2</sup>)<br />
+  y = (m02 - m20)/&radic;((m21 - m12)<sup>2</sup>+(m02 - m20)<sup>2</sup>+(m10 - 
+  m01)<sup>2</sup>)<br />
+  z = (m10 - m01)/&radic;((m21 - m12)<sup>2</sup>+(m02 - m20)<sup>2</sup>+(m10 - 
+m01)<sup>2</sup>)</p>
+<p>There are two singularities at angle = 0&deg; and angle = 180&deg;, in 
+  these cases the above formula may not work (as pointed out by <a href="david.htm">David</a>) 
+  so we have to test for these cases separately. At 0&deg; the axis is arbitrary 
+  (any axis will produce the same result), at 180&deg; the axis is still relevant 
+  so we have to calculate it.</p>
+<h2>Derivation of Equations</h2>
+<p>I can think of two methods to derive the equations:</p>
+<ul>
+  <li>Invert <a href="../angleToMatrix/index.htm">Axis-Angle to Matrix</a> equations</li>
+  <li>Convert <a href="../angleToQuaternion/index.htm">Axis-Angle to quaternion</a> then <a href="../quaternionToMatrix/index.htm">convert to Matrix</a> </li>
+</ul>
+<p>I have used both of these and so that I don't interrupt the flow I have put them on <a href="derivation/index.htm">this page</a>.</p>
+<h2>Java Code</h2>
+Here is java code to do conversion, the handling of the singularities at 0&deg; and 180&deg; is explained in the next section below.
+<pre>
+/**
+This requires a pure rotation matrix 'm' as input.
+*/
+public axisAngle toAxisAngle(matrix m) {
+  double angle,x,y,z; // variables for result
+	double epsilon = 0.01; // margin to allow for rounding errors
+	double epsilon2 = 0.1; // margin to distinguish between 0 and 180 degrees
+	// optional check that input is pure rotation, 'isRotationMatrix' is defined at:
+	// https://www.euclideanspace.com/maths/algebra/matrix/orthogonal/rotation/
+	assert isRotationMatrix(m) : &quot;not valid rotation matrix&quot; ;// for debugging
+	if ((Math.abs(m[0][1]-m[1][0])&lt; epsilon)
+	  &amp;&amp; (Math.abs(m[0][2]-m[2][0])&lt; epsilon)
+	  &amp;&amp; (Math.abs(m[1][2]-m[2][1])&lt; epsilon)) {
+		// singularity found
+		// first check for identity matrix which must have +1 for all terms
+		//  in leading diagonaland zero in other terms
+		if ((Math.abs(m[0][1]+m[1][0]) &lt; epsilon2)
+		  &amp;&amp; (Math.abs(m[0][2]+m[2][0]) &lt; epsilon2)
+		  &amp;&amp; (Math.abs(m[1][2]+m[2][1]) &lt; epsilon2)
+		  &amp;&amp; (Math.abs(m[0][0]+m[1][1]+m[2][2]-3) &lt; epsilon2)) {
+			// this singularity is identity matrix so angle = 0
+			return new axisAngle(0,1,0,0); // zero angle, arbitrary axis
+		}
+		// otherwise this singularity is angle = 180
+		angle = Math.PI;
+		double xx = (m[0][0]+1)/2;
+		double yy = (m[1][1]+1)/2;
+		double zz = (m[2][2]+1)/2;
+		double xy = (m[0][1]+m[1][0])/4;
+		double xz = (m[0][2]+m[2][0])/4;
+		double yz = (m[1][2]+m[2][1])/4;
+		if ((xx &gt; yy) &amp;&amp; (xx &gt; zz)) { // m[0][0] is the largest diagonal term
+			if (xx&lt; epsilon) {
+				x = 0;
+				y = 0.7071;
+				z = 0.7071;
+			} else {
+				x = Math.sqrt(xx);
+				y = xy/x;
+				z = xz/x;
+			}
+		} else if (yy &gt; zz) { // m[1][1] is the largest diagonal term
+			if (yy&lt; epsilon) {
+				x = 0.7071;
+				y = 0;
+				z = 0.7071;
+			} else {
+				y = Math.sqrt(yy);
+				x = xy/y;
+				z = yz/y;
+			}	
+		} else { // m[2][2] is the largest diagonal term so base result on this
+			if (zz&lt; epsilon) {
+				x = 0.7071;
+				y = 0.7071;
+				z = 0;
+			} else {
+				z = Math.sqrt(zz);
+				x = xz/z;
+				y = yz/z;
+			}
+		}
+		return new axisAngle(angle,x,y,z); // return 180 deg rotation
+	}
+	// as we have reached here there are no singularities so we can handle normally
+	double s = Math.sqrt((m[2][1] - m[1][2])*(m[2][1] - m[1][2])
+		+(m[0][2] - m[2][0])*(m[0][2] - m[2][0])
+		+(m[1][0] - m[0][1])*(m[1][0] - m[0][1])); // used to normalise
+	if (Math.abs(s) &lt; 0.001) s=1; 
+		// prevent divide by zero, should not happen if matrix is orthogonal and should be
+		// caught by singularity test above, but I've left it in just in case
+	angle = Math.acos(( m[0][0] + m[1][1] + m[2][2] - 1)/2);
+	x = (m[2][1] - m[1][2])/s;
+	y = (m[0][2] - m[2][0])/s;
+	z = (m[1][0] - m[0][1])/s;
+   return new axisAngle(angle,x,y,z);
+}
+</pre>
+<table width="100%" border="1">
+  <tr>
+    <td><p class="style1">Thanks for the following corrections to this code:</p>
+      <ul>
+        <li class="style1"><a href="gene.htm">Gene Gorokhovsky</a>,</li>
+        <li class="style1"><a href="smutny.htm">Vladimir Smutny</a>,</li>
+        <li class="style1"><a href="andreas.htm">Andreas Keil</a>,</li>
+        <li class="style1"><a href="dominik.htm">Dominik Ries</a></li>
+        <li class="style1"><a href="david.htm">David</a></li>
+      </ul></td>
+  </tr>
+</table>
+<h2>Singularities</h2>
+<p>So how can we find this case? When we look at the formula for <a href="../angleToMatrix/index.htm">AxisAngle 
+  to Matrix</a> the asymmetrical component about the leading diagonal is due to 
+  the sin(angle) component.</p>
+<p>So when sin(0)=sin(180) = 0<br />
+  Then the matrix [m]<sup>t</sup> = [m]</p>
+  <p>where:</p>
+  <ul>
+    <li>[m]<sup>t</sup> = transpose of matrix (exchange rows with columns)</li>
+    </ul>
+  <p>Note: the transpose of a normalised matrix represents the inverse transform, so this is saying that rotation by 180&deg; is the same as rotation by -180&deg; and  rotation by 0&deg; is the same as rotation by -0&deg;.</p>
+  <p>So if we test for symmetry:<br />
+  Abs(m01-m10)&lt;0.001 and Abs(m02-m20)&lt;0.001 and Abs(m12-m21)&lt;0.001<br />
+  then <br />
+  Angle = 0&deg; or 180&deg;<br />
+  <br />
+  The angle = 0 case should be easy to find because the matrix will be:<br />
+  1 0 0<br />
+  0 1 0<br />
+0 0 1</p>
+<p>So we can test for this case with:</p>
+<p>Abs(m01+m10)&lt;0.001 and Abs(m02+m20)&lt;0.001 and Abs(m12+m21)&lt;0.001</p>
+<p>At 180&deg; we need to calculate the axis, to do this we go back to the 
+  formula for <a href="../angleToMatrix/index.htm">AxisAngle to Matrix</a><br />
+  c = cos(180) = -1<br />
+  s = sin (180) = 0<br />
+t = 1-c = 2</p>
+<p>so the matrix is:</p>
+<table border="1">
+  <tr> 
+    <td>2*x*x-1</td>
+    <td>2*x*y</td>
+    <td>2*x*z</td>
+  </tr>
+  <tr> 
+    <td>2*x*y</td>
+    <td>2*y*y -1</td>
+    <td>2*y*z</td>
+  </tr>
+  <tr> 
+    <td>2*x*z</td>
+    <td>2*y*z</td>
+    <td>2*z*z*-1</td>
+  </tr>
+</table>
+<p>so we can calculate the axis terms x,y and z using the leading diagonal terms:<br />
+  x = &plusmn;&radic;((m00+1)/2)<br />
+  y = &plusmn;&radic;((m11+1)/2)<br />
+z = &plusmn;&radic;((m22+1)/2)</p>
+<p>There are a couple of problems with this:</p>
+<ul>
+  <li>The result of the square root may be positive or negative so we need more information to know which is the case.</li>
+  <li>If the values are very close to zero then rounding errors may flip the sign.</li>
+</ul>
+<p>To get round these problems  we only use one of the diagonal tems and calculate the other terms relative to that. This means that it does not matter if we choose positive or negative for the first term we calculate. To understand this we must remember that we are are working with the specific case of rotation by 180&deg; (&pi; radians)  which is the same as -180&deg; (-&pi;), reversing the angle is the same as reversing the axis, so if x,y,z is the axis we want then -x,-y,-z is also valid. So it is only the relative signs of these terms that matter and we can get these from the non diagonal terms of the matrix.</p>
+<p>So, for instance, we can calculate the axis from the first column of the matrix: </p>
+<pre>x = Math.sqrt((m[0][0]+1)/2); // since m00= 2*x*x-1
+y = m[0][1]/(2*x); // since m01= 2*x*y
+z = m[0][2]/(2*x); // since m02= 2*x*z</pre>
+<p>This will only work if m[0][0]+1 &gt;0, that is m[0][0] &gt; -1, therefore make sure that we are taking the root of a positive number and to minimise any rounding errors we compare the diagonal terms and use only the column containing the highest diagonal term.</p>
+<p>Also to  minimise rounding errors we use the average of opposite terms, because: m[0][1]=m[1][0]=m[0][1]+m[1][0])/2<br />
+Using the average might help if the matrix has become de-orthogonalised due to rounding errors. </p>
+<pre>x = Math.sqrt((m[0][0]+1)/2);
+y = (m[0][1]+m[1][0])/(4*x);
+z = (m[0][2]+m[2][0])/(4*x);
+</pre>
+<p>So does this avoid any possible problems? (square root of negative or divide by zero). Because terms in a normalised matrix are between +1 and -1 then I think the worst case would be: </p>
+<table border="1">
+  <tr>
+    <td>-1</td>
+    <td>0</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>0</td>
+    <td>-1</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>0</td>
+    <td>0</td>
+    <td>-1</td>
+  </tr>
+</table>
+<p>This could cause divide by zero and any rounding errors could cause root of negative. So we need to test for this condition. </p>
+<h2>Issues</h2>
+<ul>
+  <li>For issues concerning acos <a href="../../../trig/inverse/index.htm">see 
+    here</a>.</li>
+  <li>Most trig functions (except <a href="../../../../../threed/rendering/opengl/index.htm">openGL</a>) 
+    use <a href="../../angles/index.htm">radians not degrees</a>.</li>
+</ul>
+<table border="1" bgcolor="#FFCCFF">
+  <tr> 
+    <td> 
+      <h2>Examples</h2>
+      <p>In order to check if the axis is reversed when we have a minus angle 
+        here are 2 examples, example 1 represents + 30&deg; about the z axis 
+        and example 2 represents - 30 degrees about the z axis, so these examples 
+        should produce either, equal and opposite angles, or equal and opposite 
+        axes.</p>
+      <h3>Example 1</h3>
+      <p>In this example heading is + 30 degrees about the z axis.</p>
+      <table>
+        <tr> 
+          <td>matrix =</td>
+          <td> 
+            <table border="1">
+              <tr> 
+                <td >cos(heading) = 0.866</td>
+                <td >sin(heading) = 0.5</td>
+                <td >0</td>
+              </tr>
+              <tr> 
+                <td >-sin(heading) = -0.5</td>
+                <td >cos(heading) = 0.866</td>
+                <td >0</td>
+              </tr>
+              <tr> 
+                <td >0</td>
+                <td >0</td>
+                <td >1</td>
+              </tr>
+            </table>          </td>
+        </tr>
+      </table>
+      <p>angle = acos ( ( m00 + m11 + m22 - 1)/2)</p>
+      <p>angle = acos ( ( 0.866 + 0.866 + 1 - 1)/2)</p>
+      <p>angle = acos ( 0.866 )</p>
+      <p>angle = 30 degrees</p>
+      <p>x = (m21 - m12) = 0 - 0 =0<br />
+        y = (m02 - m20) = 0 - 0 =0<br />
+      z = (m10 - m01) = -0.5 - 0.5 = -1</p>
+      <h3>example 2</h3>
+      <p>now the same example with heading = -30 degrees about the z axis.</p>
+      <table>
+        <tr> 
+          <td>matrix =</td>
+          <td> 
+            <table border="1">
+              <tr> 
+                <td >cos(heading) = 0.866</td>
+                <td >sin(heading) = -0.5</td>
+                <td >0</td>
+              </tr>
+              <tr> 
+                <td >-sin(heading) = 0.5</td>
+                <td >cos(heading) = 0.866</td>
+                <td >0</td>
+              </tr>
+              <tr> 
+                <td >0</td>
+                <td >0</td>
+                <td >1</td>
+              </tr>
+            </table>          </td>
+        </tr>
+      </table>
+      <p>angle = 30 degrees</p>
+      <p>x = (m21 - m12) = 0 - 0 =0<br />
+        y = (m02 - m20) = 0 - 0 =0<br />
+      z = (m10 - m01) = 0.5 + 0.5 = 1</p>
+      <p>So reversing the angle reverses the axis instead of the angle. However 
+        these are equivalent (we can reverse both the angle and axis and still 
+        represent the same rotation). So this is equivalent to -30&deg; about 
+        z = -1 axis.</p>
+      <p>This gives me some confidence that whatever quadrant the rotation is 
+        in the above formula will convert this correctly to the correct axis angle.</p>
+      <h3>example 3</h3>
+      <table>
+        <tr> 
+          <td>matrix =</td>
+          <td> 
+            <table border="1">
+              <tr> 
+                <td >0.96608673169969</td>
+                <td >-0.25800404198456</td>
+                <td >-0.01050433974302</td>
+              </tr>
+              <tr> 
+                <td >0.25673182392846</td>
+                <td >0.95537412871306</td>
+                <td >0.14611312318926</td>
+              </tr>
+              <tr> 
+                <td >-0.02766220194012</td>
+                <td >-0.14385474794174</td>
+                <td >0.98921211783846</td>
+              </tr>
+            </table>          </td>
+        </tr>
+      </table>
+      <p> angle = acos ( ( 0.966 + 0.955 + 0.989 - 1)/2)</p>
+      <p>angle = acos (0.955336489125605)</p>
+      <p>angle = 17.3 degrees</p>
+      <p>x = (m21 - m12) = -0.14385474794174 - 0.14611312318926 = -0.289967871131<br />
+        y = (m02 - m20) = -0.01050433974302 + 0.02766220194012 = 0.0171578621971<br />
+      z = (m10 - m01) = 0.25673182392846 + 0.25800404198456 = 0.51473586591302</p>
+      <p>This axis can then be normalised if required.</p>
+      <p>Here I am not sure that the matrix represents a pure rotation? The matrix 
+        is not skew symmetric?</p>
+      <p>Specially m02 and m20 as they are both small and have the same sign. 
+        This leads me to the question about how sensitive the conversion is to 
+        input errors? Perhaps a small error here might put the axis into the wrong 
+        quadrant. And this error would be increased when the axis is normalised. 
+        If the original matrix may not be orthogonal then, perhaps we should use 
+        a different conversion method, depending on the ratio of values in the 
+        leading diagonal as we did here: <a href="../matrixToQuaternion/index.htm">matrix 
+        to quaternion page</a>.</p>    </td>
+  </tr>
+</table>
+<h2>Another Example</h2>
+<table>
+  <tr> 
+    <td>we take the 90 degree rotation from this:</td>
+    <td><img src="../../sampleRotations/rightUp.gif" width="123" height="26" /></td>
+    <td>to this:</td>
+    <td><img src="../../sampleRotations/rightForward.gif" width="123" height="74" /></td>
+  </tr>
+</table>
+<p>As <a href="../../../../algebra/matrix/transforms/index.htm">shown here</a> 
+  the matrix for this rotation is: </p>
+<table>
+  <tr> 
+    <td>[R] =</td>
+    <td> 
+      <table border="1">
+        <tr> 
+          <td>1</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr> 
+          <td>0</td>
+          <td>0</td>
+          <td>-1</td>
+        </tr>
+        <tr> 
+          <td>0</td>
+          <td>1</td>
+          <td>0</td>
+        </tr>
+      </table>    </td>
+  </tr>
+</table>
+<p>So using the above result:</p>
+<p>angle = acos ( ( m00 + m11 + m22 - 1)/2) = acos (0) = 90 degrees<br />
+  x = (m21 - m12)/&radic;((m21 - m12)<sup>2</sup>+(m02 - m20)<sup>2</sup>+(m10 - 
+  m01)<sup>2</sup>) = 2/&radic;(4) = 1<br />
+  y = (m02 - m20)/&radic;((m21 - m12)<sup>2</sup>+(m02 - m20)<sup>2</sup>+(m10 - 
+  m01)<sup>2</sup>) = 0<br />
+  z = (m10 - m01)/&radic;((m21 - m12)<sup>2</sup>+(m02 - m20)<sup>2</sup>+(m10 - 
+m01)<sup>2</sup>) = 0</p>
+<p><font color="#009900">angle = 90&deg;<br />
+axis = 1,0,0</font></p>
+<p>As you can see <a href="../../axisAngle/index.htm">here</a>, this gives the 
+  result that we are looking for.</p>
+<h2>Angle Calculator and Further examples </h2>
+<p>I have put a <a href="program/index.htm">java applet here</a> which allows the values to be entered and the converted values shown along with a graphical representation of the orientation. </p>
+<p>Also further examples in 90&deg; steps <a href="examples/index.htm">here</a></p>
+<p>Here is a simple javascript calculator, input matrix values then press calculate button: </p>
+<form>
+  <table border="0">
+    <tr>
+      <td><table border="1">
+        <tr>
+          <td><input name="m00" type="text" value="1" /></td>
+          <td><input name="m01" type="text" value="0" /></td>
+          <td><input name="m02" type="text" value="0" /></td>
+          </tr>
+        <tr>
+          <td><input name="m10" type="text" value="0" /></td>
+          <td><input name="m11" type="text" value="1" /></td>
+          <td><input name="m12" type="text" value="0" /></td>
+         </tr>
+         <tr>
+          <td><input name="m20" type="text" value="0" /></td>
+          <td><input name="m21" type="text" value="0" /></td>
+          <td><input name="m22" type="text" value="1" /></td>
+          </tr>
+       </table></td>
+    </tr>
+    <tr>
+      <td><input type="button" name="Calculate" id="Calculate" value="calculate" onclick="calculate(this.form)" />      </td>
+    </tr>
+    <tr>
+      <td><table width="100%" border="1">
+        <tr>
+          <td>axis x </td>
+          <td><input name="x" type="text" value="1" /></td>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td>axis y </td>
+          <td><input name="y" type="text" value="0" /></td>
+          <td>&nbsp;</td>
+        </tr>
+        <tr>
+          <td>axis z </td>
+          <td><input name="z" type="text" value="0" /></td>
+          <td>&nbsp;</td>
+        </tr>
+         <tr>
+          <td>angle</td>
+          <td><input name="angle" type="text" value="0" /></td>
+          <td>radians</td>
+        </tr>
+         <tr>
+          <td>type</td>
+          <td><input name="type" type="text" value="0" /></td>
+          <td> </td>
+        </tr>
+     </table></td>
+    </tr>
+  </table>
+</form>
+ </div>
+<!-- InstanceEndEditable -->
+<!-- InstanceBeginEditable name="sidebar" -->
+  <div id="sidebar">
+<h3><a href="https://www.euclideanspace.com/" alt="home" target="_top">EuclideanSpace</a></h3>
+  <p><a href="https://www.euclideanspace.com/" target="_top" class="style2" alt="home">home</a></p>
+  <h3>Prerequisites</h3>
+  <p>Definition of terms:</p>
+  <ul>
+    <li><a href="../../axisAngle/index.htm">Axis Angle</a></li>
+    <li><a href="../../../../algebra/matrix/index.htm">Matrix</a></li>
+  </ul>also see:<ul>
+    <li><a href="program/index.htm">Matrix to Axis Angle Calculator.</a></li>
+  </ul>
+
+  <!-- #BeginLibraryItem "/Library/bobMathStandards.lbi" -->
+	<h2 class="bobMathHeader">Standards </h2>
+<aside>
+	<div class="sidebarBlock"> 
+	  <p>There are a lot of choices we need to make in mathematics, for example, </p>
+	  <ul>
+	    <li>Left or right handed coordinate systems.</li>
+	    <li>Vector shown as row or column.</li>
+	    <li>Matrix order.</li>
+	    <li>Direction of x,y and z coordinates.</li>
+	    <li>Euler angle order</li>
+	    <li>Direction of positive angles</li>
+	    <li>Choice of basis for bivectors</li>
+	    <li>Etc. etc.</li>
+      </ul>
+	  <p>A lot of these choices are arbitrary as long as we are consistent about it, different authors tend to make different choices and this leads to a lot of confusion. Where standards exist I have tried to follow them (for example x3d and MathML) otherwise I have at least tried to be consistent across the site. I have documented the choices I have made <a href="../../../../standards/index.htm">on this page</a>. </p>
+    </div>
+</aside><!-- #EndLibraryItem --><p><a href="../../../../algebra/matrix/index.htm"><img src="../../../../algebra/matrix/orthogonal/logo150.jpg" width="222" height="150" border="0" /></a></p>
+  <!-- #BeginLibraryItem "/Library/bobMathGoogleAd.lbi" --> <!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/bobMathConformal.lbi" -->
+	<h2 class="bobMathHeader">Conformal Geometry  </h2>
+<aside>
+	<div class="sidebarBlock">
+	  <p> Has many applications including:</p>
+	  <ul>
+	    <li>Represent points, lines, circles, spheres, etc. which may be offset from origin. </li>
+	    <li>Combine these using meet and join.</li>
+	    <li>Representing isometries (translations and rotations) as a single multiplication operation. This can greatly simplify the representation of objects moving in space.</li>
+	    <li><a href="../../../../algebra/clifford/index.htm">Geometric algebra</a> provides a powerful way to represent these quantities.</li>
+      </ul>
+	  <p><img src="../../../space/nonEuclid/conformal/conformalPlane_260.png" alt="conformal geometry" width="260" height="211" /></p>
+	  <p><a href="../../../space/nonEuclid/conformal/index.htm">This page</a> investigates this.</p>
+    </div>
+</aside><!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/bobMathQuaternionPhysical.lbi" -->
+	<h2 class="bobMathHeader">Quaternion Physical Interpretation </h2>
+<aside>
+	<div class="sidebarBlock"> 
+	  <p>We can use quaternion algebra to calculate rotations, but what is the physical interpreation of a quaternion?</p>
+	  <p>As a mathematical construct it does not need to have a physical meaning, but the closest we can get might be to <a href="file:///Z|/geometry/rotations/axisAngle/index.htm">axis 
+      angle</a> representation, where:</p>
+	  <ul>
+        <li>a=angle of rotation.</li>
+	    <li>x,y,z = vector representing axis of rotation.</li>
+      </ul>
+	  <p>To convert this to a quaternion we use:</p>
+	  <p>q = cos(a/2) + i ( x * sin(a/2)) + j (y * sin(a/2)) + k ( z * sin(a/2))</p>
+	  <p>In other words we	use half the angle and multiply the scalar part by cos and the vector part by the sin. </p>
+	  <p><a href="../../../../algebra/realNormedAlgebra/quaternions/geometric/axisAngle/index.htm">This page</a> explains this. </p>
+	</div>
+</aside><!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/bobMath2reflections.lbi" -->
+	<h2 class="bobMathHeader">Rotation as Two Reflections</h2>
+<aside>
+	<div class="sidebarBlock">
+	  <p>If we get two mirrors and put them at 90&deg; to each other we can get a view that has been reflected in both mirrors. The object will appear to have been rotated by 180&deg; which is twice the angle between the mirrors.</p>
+	  <p><img src="../../../affine/reflection/rotated150.png" alt="reflected image" width="150" height="121" /></p>
+	  <p>So 2 reflections in different planes are equivalent to a rotation.</p>
+	  <p><a href="../../theory/as2reflections/index.htm">This page</a> explains this. </p>
+	</div>
+</aside>
+	<!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/bobMatrixVsQuaternion.lbi" -->
+	<h2 class="bobMathHeader">Matrix vs. Quaternion</h2>
+<aside>
+	<div class="sidebarBlock"> 
+	  <p>If you need to work with rotations in your program is it best to use maricies or quaternions? </p>
+	  <h3>Some advantages of quaternions are:</h3>
+	  <ul>
+        <li>Each quaternion only requires 4 scalars whereas a matrix requires 9 scalars.</li>
+	    <li>It is easier to interpolate between quaternions  using SLERP as explained on <a href="../../../../algebra/realNormedAlgebra/quaternions/slerp/index.htm">this page</a>. </li>
+	    <li>Quaternions are easier to normalise than matrices (to cancel out a build up of small rounding errors). </li>
+      </ul>
+	  <h3>Some advantages of matrices are:</h3>
+	  <ul>
+        <li>Transforming a point seems simpler by multiplying a vector by a matrix rather than the sandwich form required for quaternions.</li>
+	    <li>People often find matrices easier to understand than quaternions.</li>
+	    <li>There are more ready built matrix libraries than quaternion libraries. </li>
+      </ul>
+	  <h3>Isometries and Physics</h3>
+	  <p>If we want to model isometries, such as the movement of solid bodies, combining rotation and translation, in one single operation, we need to expand the above algebras to model translations as well as rotations.</p>
+	  <p>To model  isometries we could either:</p>
+	  <ul>
+        <li>Expand matrices to 4x4 as described on <a href="../../../affine/matrix4x4/index.htm">this page</a>.</li>
+	    <li>Expand quaternions to dual quaternions as described on <a href="../../../../algebra/realNormedAlgebra/other/dualQuaternion/index.htm">this page</a>.</li>
+      </ul>
+	  <p>To investigate these issues further see <a href="../../../../discrete/groups/index.htm">This page</a>. </p>
+    </div>
+</aside><!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/bobThreedCarGame.lbi" -->
+	<h2 class="bobMathHeader">Car Racing Game </h2>
+<aside>
+	<div class="sidebarBlock"> 
+	  <p>How do we apply the principles explained on this site? </p>
+	  <p>On <a href="../../../../../threed/games/examples/cars/index.htm">These pages</a> we look at how we might use these ideas to build a car racing game. </p>
+	  <p><a href="../../../../../threed/games/examples/cars/index.htm"><img src="../../../../../threed/games/examples/cars/startStop/carForcesWheelie_150.png" alt="wheelie" width="257" height="150" border="0" /></a></p>
+    </div>
+</aside><!-- #EndLibraryItem --><!-- #BeginLibraryItem "/Library/bobSatelliteDishAim.lbi" -->
+	<h2 class="bobMathHeader">Example Dish Example </h2>
+<aside>
+	<div class="sidebarBlock"> 
+	  <p><a href="../../../../../physics/mechanics/tableTopPhysics/geospatial/satelliteDish.htm"><img src="../../../../../physics/mechanics/tableTopPhysics/geospatial/aimSatellite.gif" alt="satellite" width="357" height="272" border="0" /></a></p>
+	  <p>It is not always apparent that the three angles to specify a rotation are not 
+	    independent of each other and must be applied in a certain order. For example 
+	    imagine that we are aiming a dish at a satellite. The azimuth and elevation 
+	    are independent of each other, for example we can aim south and then elevate 
+	    up by the required inclination, or we can set the elevation and then turn and 
+	    point toward the south. However there is a third angle, we can rotate about 
+	    the line to the satellite, to correctly align with the horizontal and vertically 
+	    polarised signal from the satellite, this third angle is dependant on the others 
+	    so we cant escape from this issue.</p>
+	  <p>When the angles are small, then they are nearly independent of each other, 
+	    for example if we are aiming at a small area of sky.</p>
+	  <p><a href="../../../../../physics/mechanics/tableTopPhysics/geospatial/satelliteDish.htm">Satellite 
+	    Dish Example</a></p>
+    </div>
+</aside><!-- #EndLibraryItem --><p><!-- #BeginLibraryItem "/Library/bobGoogleMatched.lbi" --> 
+	<!-- #EndLibraryItem --></p>
+</div>
+<!-- InstanceEndEditable -->
+</div>
+
+<hr />
+<table width="100%" border="0">
+  <tr bgcolor="#FFCC00"> 
+    <td colspan="2"> 
+      <div align="center"><b>metadata block</b></div>    </td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td colspan="2"></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>see also:</b></td>
+    <td> <!-- InstanceBeginEditable name="also" --> 
+      <ul>
+        <li><a href="../index.htm">other conversions</a></li>
+        <li><a href="../../euler/index.htm">Euler Angles</a></li>
+        <li><a href="../../../../algebra/matrix/index.htm">Matrix</a></li>
+        <li><a href="../../index.htm">Rotations</a></li>
+      </ul>
+      <p>&nbsp;</p>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td><b>Correspondence about this page</b></td>
+    <td><!-- InstanceBeginEditable name="corr" --> 
+      <ul>
+        <li><a href="grant.htm">Correction from Grant Hutchison</a></li>
+        <li> <a href="sven.htm">Sven - discussion of -+ angle issue</a> </li>
+        <li><a href="david.htm">David</a></li>
+        <li><a href="smutny.htm">Vladimir Smutny</a></li>
+        <li> <a href="andreas.htm">Andreas Keil</a></li>
+        <li><a href="dominik.htm">Dominik</a></li>
+        <li><a href="gene.htm">Gene Gorokhovsky</a></li>
+      </ul>
+      <!-- InstanceEndEditable --></td>
+  </tr>
+  <tr bgcolor="#FFCC00" bordercolor="#FF0000"> 
+    <td> 
+      <p><b>Book Shop - <!-- InstanceBeginEditable name="fread" --><a href="books.htm" target="_top">Further reading</a><!-- InstanceEndEditable -->.</b></p>
+      <p>Where I can, I have put links to Amazon for books that are relevant to 
+        the subject, click on the appropriate country flag to get more details 
+        of the book or to buy it from them.</p>    </td>
+    <td><!-- InstanceBeginEditable name="books" --><!-- #BeginLibraryItem "/Library/computerVision3d.lbi" --> 
+<p><a href="https://www.amazon.com/exec/obidos/ASIN/0132611082/martinb-20" target="_top"><img src="../../../../../Library/0132611082.01.TZZZZZZZ.jpg" border="0" alt="cover" hspace="3" vspace="3" width="69" height="90" /></a> 
+  <a href="https://www.amazon.com/exec/obidos/ASIN/0132611082/martinb-20" target="_top"><img src="../../../../../Library/us50.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.co.uk/exec/obidos/ASIN/0132611082/martinb-21" target="_top"><img src="../../../../../Library/amazon-uk-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.de/exec/obidos/ASIN/0132611082/martinb0b-21" target="_top"><img src="../../../../../Library/amazon-de-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.co.jp/exec/obidos/ASIN/0132611082/martinb-22" target="_top"><img src="../../../../../Library/amazon-jp-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.fr/exec/obidos/ASIN/0132611082/martinb06-21" target="_top"><img src="../../../../../Library/amazon-fr-flag-small.gif" width="30" height="19" border="0" /></a> 
+  <a href="https://www.amazon.ca/exec/obidos/ASIN/0132611082/martinb0e-20"><img src="../../../../../Library/ca-flag.gif" width="30" height="19" border="0" /></a> 
+  Introductory Techniques for 3-D Computer Vision by Emanuele Trucco, Alessandro 
+  Verri</p>
+<p>&nbsp;</p>
+<!-- #EndLibraryItem --><!-- InstanceEndEditable --></td>
+  </tr>
+</table>
+<p>This site may have errors. Don't use for critical systems.</p>
+<p>Copyright (c) 1998-2026 Martin John Baker - All rights reserved - <a href="../../../../../site/privacy/index.htm">privacy policy</a>.</p>
+
+</body>
+<!-- InstanceEnd --></html>
