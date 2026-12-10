@@ -28,20 +28,29 @@
   <script src="../../shared-ui/chapter-titlecard.js" defer></script>
   <link rel="stylesheet" href="../../shared-ui/author-watermark.css?v=20261208-demo4">
   <script src="../../shared-ui/author-watermark.js?v=20261208-demo4" defer></script>
-<script id="scm-wm-script">/* 作者水印：申澈明 17683701650 */
+
+<script id="scm-wm-script">/* 作者水印：申澈明 · 17683701650 */
 (function(){
   var T='申澈明 · 17683701650';
+  var CSS='position:fixed;inset:auto 12px 10px auto;margin:0;z-index:2147483647;'
+    +'pointer-events:none;font:12px/1.5 "Microsoft YaHei",system-ui,sans-serif;'
+    +'color:rgba(255,255,255,.92);background:rgba(12,18,32,.55);'
+    +'border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:4px 10px;'
+    +'letter-spacing:.4px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35);';
   function paint(){
     if(document.getElementById('scm-watermark'))return;
     var d=document.createElement('div');
     d.id='scm-watermark';
     d.textContent=T;
-    d.style.cssText='position:fixed;right:12px;bottom:10px;z-index:2147483647;'
-      +'pointer-events:none;font:12px/1.5 "Microsoft YaHei",system-ui,sans-serif;'
-      +'color:rgba(255,255,255,.92);background:rgba(12,18,32,.55);'
-      +'border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:4px 10px;'
-      +'letter-spacing:.4px;white-space:nowrap;';
-    document.documentElement.appendChild(d);
+    d.setAttribute('style',CSS);
+    try{
+      d.setAttribute('popover','manual');
+      document.documentElement.appendChild(d);
+      d.showPopover();
+      d.setAttribute('style',CSS);
+    }catch(e){
+      if(!d.isConnected)document.documentElement.appendChild(d);
+    }
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',paint);}else{paint();}
 })();
