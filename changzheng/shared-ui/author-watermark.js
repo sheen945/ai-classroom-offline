@@ -11,7 +11,7 @@
   window.__lmAuthorWatermarkMounted = true;
 
   var DEFAULT_CONFIG = {
-    authors: ["申何健"],
+    authors: ["申澈明"],
     demoBadge: "演示版",
     note: "此版本为演示版本。如需正式版，请联系申老师。",
     contactLabel: "正式版联系",

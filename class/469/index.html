@@ -33,6 +33,23 @@
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',paint);}else{paint();}
 })();
 </script>
+<script id="byline-fix">/* 署名统一：英文原名 → 申澈明 */
+(function(){
+  var FROM=['@CurtinBuilds','CurtinBuilds'], TO=['申澈明','申澈明'];
+  function fix(){
+    var w=document.createTreeWalker(document.body||document.documentElement,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){
+      var v=n.nodeValue; if(!v||v.indexOf('Curtin')<0)continue;
+      var nv=v; for(var i=0;i<FROM.length;i++) nv=nv.split(FROM[i]).join(TO[i]);
+      if(nv!==v) n.nodeValue=nv;
+    }
+  }
+  var t=null;
+  function sched(){ if(t)return; t=setTimeout(function(){t=null;fix();},400); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sched);else sched();
+  try{ new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();
+</script>
 </head>
   <body>
     <div id="root"></div>
